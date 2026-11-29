@@ -195,7 +195,12 @@ tangent and current residual terms.</p>
 </dl>
 <p>The problem may have <code class="docutils literal notranslate"><span class="pre">problem.dtime</span> <span class="pre">==</span> <span class="pre">0</span></code> during initialization. A custom
 weak form must not divide by <code class="docutils literal notranslate"><span class="pre">dtime</span></code> in that state. Time-dependent terms can
-be omitted until a positive increment is supplied. See
+be omitted until a positive increment is supplied.</p>
+<p>A weak form whose tangent matrix depends on the time step, for instance
+through a rate term discretized as <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">dtime</span></code>, sets the class attribute
+<code class="docutils literal notranslate"><span class="pre">tangent_depends_on_dt</span> <span class="pre">=</span> <span class="pre">True</span></code>. The prediction of an increment reuses the
+matrix of the previous one: with this attribute, the matrix assembled with
+the new time step is used instead when the time step changed. See
 <a class="reference internal" href="examples/custom_weak_forms/navier_stokes.html#sphx-glr-examples-custom-weak-forms-navier-stokes-py"><span class="std std-ref">Transient Navier-Stokes flow around a cylinder with a user weak-form class</span></a>
 (<a class="reference download internal" download="" href="_downloads/e4c8b3bca0848c1ba636c301116217be/navier_stokes.py"><code class="xref download docutils literal notranslate"><span class="pre">navier_stokes.py</span></code></a>)
 for a complete nonlinear example.</p>
