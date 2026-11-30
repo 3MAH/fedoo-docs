@@ -259,6 +259,17 @@ The vector lenght is the number of nodes in the mesh</p></li>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fedoo.Assembly.get_reference_measure_ratio">
+<span class="sig-name descname"><span class="pre">get_reference_measure_ratio</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.Assembly.get_reference_measure_ratio" title="Link to this definition"></a></dt>
+<dd><p>Return the reference-to-current integration measure ratio.</p>
+<p>On a deformed assembly (typically <code class="docutils literal notranslate"><span class="pre">assembly.current</span></code> in UL),
+return <code class="docutils literal notranslate"><span class="pre">dμ0/dμ</span></code> as an array in assembly Gauss-point order. The
+measure is length, area, or volume according to the mesh geometry.
+For axisymmetric meshes it is the meridional area, with the radial
+factor supplied by the weak form. On a reference assembly return 1.0.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fedoo.Assembly.get_strain">
 <span class="sig-name descname"><span class="pre">get_strain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">U</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Node'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlgeom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.Assembly.get_strain" title="Link to this definition"></a></dt>
 <dd><p>Not a static method.

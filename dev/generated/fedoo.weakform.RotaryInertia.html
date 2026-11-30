@@ -159,11 +159,13 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>rotary_inertia</strong> (<em>list</em><em> or </em><em>scalar</em><em> or </em><em>arrays</em><em> of </em><em>gauss point values.</em>) – mass moment of inertia. For 1D meshes, the rotary inertia is understood
+<li><p><strong>rotary_inertia</strong> (<em>list</em><em>, </em><em>scalar</em><em>, or </em><em>array</em><em> of </em><em>nodal</em><em>, </em><em>element</em><em>, or </em><em>Gauss-point values.</em>) – mass moment of inertia. For 1D meshes, the rotary inertia is understood
 per unit of length and for 2D meshes per unit of surface.
 If list, defines the inertia along each axis (generally using local
 coordinate system), e.g in 3D:
-[x_rot_inertia, y_rot_inertia, z_rot_inertia]</p></li>
+[x_rot_inertia, y_rot_inertia, z_rot_inertia]
+It is the inertia of the reference configuration, also with the
+updated Lagrangian formulation.</p></li>
 <li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – name of the WeakForm</p></li>
 <li><p><strong>space</strong> (<em>ModelingSpace</em><em>, </em><em>optional</em>) – Modeling space used to build the weak form. Default to active one.</p></li>
 </ul>

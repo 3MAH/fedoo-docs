@@ -159,9 +159,11 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>density</strong> (<em>scalar</em><em> or </em><em>arrays</em><em> of </em><em>gauss point values.</em>) – Material density. For 1D meshes, this is physically a linear density
+<li><p><strong>density</strong> (<em>scalar</em><em> or </em><em>array</em><em> of </em><em>nodal</em><em>, </em><em>element</em><em>, or </em><em>Gauss-point values.</em>) – Material density. For 1D meshes, this is physically a linear density
 (mass per unit of length) and for 2D meshes an area density (mass per
-unit of surface).</p></li>
+unit of surface). It is the density of the reference configuration:
+with the updated Lagrangian formulation the mass is still integrated
+on the reference volume.</p></li>
 <li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – name of the WeakForm</p></li>
 <li><p><strong>space</strong> (<em>ModelingSpace</em><em>, </em><em>optional</em>) – Modeling space used to build the weak form. Default to active one.</p></li>
 </ul>

@@ -255,43 +255,46 @@ nonlinearities are active, the load is updated during Newton iterations.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.get_node_results.html#fedoo.constraint.DistributedForce.get_node_results" title="fedoo.constraint.DistributedForce.get_node_results"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.get_node_results</span></code></a>(operator, U)</p></td>
 <td><p>Return some node results based on the finite element discretization of a differential operator on a mesh being given the dof results and the type of elements.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.get_strain.html#fedoo.constraint.DistributedForce.get_strain" title="fedoo.constraint.DistributedForce.get_strain"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.get_strain</span></code></a>(U[, Type, nlgeom])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.get_reference_measure_ratio.html#fedoo.constraint.DistributedForce.get_reference_measure_ratio" title="fedoo.constraint.DistributedForce.get_reference_measure_ratio"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.get_reference_measure_ratio</span></code></a>()</p></td>
+<td><p>Return the reference-to-current integration measure ratio.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.get_strain.html#fedoo.constraint.DistributedForce.get_strain" title="fedoo.constraint.DistributedForce.get_strain"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.get_strain</span></code></a>(U[, Type, nlgeom])</p></td>
 <td><p>Not a static method.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.initialize.html#fedoo.constraint.DistributedForce.initialize" title="fedoo.constraint.DistributedForce.initialize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.initialize</span></code></a>(pb)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.initialize.html#fedoo.constraint.DistributedForce.initialize" title="fedoo.constraint.DistributedForce.initialize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.initialize</span></code></a>(pb)</p></td>
 <td><p>Initialize the associated weak form and assemble the global matrix with the elastic matrix.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.integrate_field.html#fedoo.constraint.DistributedForce.integrate_field" title="fedoo.constraint.DistributedForce.integrate_field"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.integrate_field</span></code></a>(field[, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.integrate_field.html#fedoo.constraint.DistributedForce.integrate_field" title="fedoo.constraint.DistributedForce.integrate_field"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.integrate_field</span></code></a>(field[, ...])</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.iter_leaf.html#fedoo.constraint.DistributedForce.iter_leaf" title="fedoo.constraint.DistributedForce.iter_leaf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.iter_leaf</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.iter_leaf.html#fedoo.constraint.DistributedForce.iter_leaf" title="fedoo.constraint.DistributedForce.iter_leaf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.iter_leaf</span></code></a>()</p></td>
 <td><p>Iterate over the leaf assemblies contained in this object.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.operator_apply.html#fedoo.constraint.DistributedForce.operator_apply" title="fedoo.constraint.DistributedForce.operator_apply"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.operator_apply</span></code></a>(wf, nodal_vector)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.operator_apply.html#fedoo.constraint.DistributedForce.operator_apply" title="fedoo.constraint.DistributedForce.operator_apply"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.operator_apply</span></code></a>(wf, nodal_vector)</p></td>
 <td><p>Apply a discrete nodal vector to the trial space of a bilinear operator.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.register_global_dofs.html#fedoo.constraint.DistributedForce.register_global_dofs" title="fedoo.constraint.DistributedForce.register_global_dofs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.register_global_dofs</span></code></a>(pb)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.register_global_dofs.html#fedoo.constraint.DistributedForce.register_global_dofs" title="fedoo.constraint.DistributedForce.register_global_dofs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.register_global_dofs</span></code></a>(pb)</p></td>
 <td><p>Register global DOFs required by the assembly on a problem.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.reset.html#fedoo.constraint.DistributedForce.reset" title="fedoo.constraint.DistributedForce.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.reset</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.reset.html#fedoo.constraint.DistributedForce.reset" title="fedoo.constraint.DistributedForce.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.reset</span></code></a>()</p></td>
 <td><p>reset the assembly to it's initial state.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.set_disp.html#fedoo.constraint.DistributedForce.set_disp" title="fedoo.constraint.DistributedForce.set_disp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.set_disp</span></code></a>(disp)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.set_disp.html#fedoo.constraint.DistributedForce.set_disp" title="fedoo.constraint.DistributedForce.set_disp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.set_disp</span></code></a>(disp)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.set_element_local_frame.html#fedoo.constraint.DistributedForce.set_element_local_frame" title="fedoo.constraint.DistributedForce.set_element_local_frame"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.set_element_local_frame</span></code></a>([...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.set_element_local_frame.html#fedoo.constraint.DistributedForce.set_element_local_frame" title="fedoo.constraint.DistributedForce.set_element_local_frame"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.set_element_local_frame</span></code></a>([...])</p></td>
 <td><p>Define the initial local frame of beam or shell elements.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.set_start.html#fedoo.constraint.DistributedForce.set_start" title="fedoo.constraint.DistributedForce.set_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.set_start</span></code></a>(pb[, t_fact])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.set_start.html#fedoo.constraint.DistributedForce.set_start" title="fedoo.constraint.DistributedForce.set_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.set_start</span></code></a>(pb[, t_fact])</p></td>
 <td><p>Start a new time increment.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.sum.html#fedoo.constraint.DistributedForce.sum" title="fedoo.constraint.DistributedForce.sum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.sum</span></code></a>(*listAssembly[, name])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.sum.html#fedoo.constraint.DistributedForce.sum" title="fedoo.constraint.DistributedForce.sum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.sum</span></code></a>(*listAssembly[, name])</p></td>
 <td><p>Return a new assembly which is a sum of N assembly.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.to_start.html#fedoo.constraint.DistributedForce.to_start" title="fedoo.constraint.DistributedForce.to_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.to_start</span></code></a>(pb)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.to_start.html#fedoo.constraint.DistributedForce.to_start" title="fedoo.constraint.DistributedForce.to_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.to_start</span></code></a>(pb)</p></td>
 <td><p>Reset the assembly to the beginning of the time iteration.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.update.html#fedoo.constraint.DistributedForce.update" title="fedoo.constraint.DistributedForce.update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.update</span></code></a>(pb[, compute])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.constraint.DistributedForce.update.html#fedoo.constraint.DistributedForce.update" title="fedoo.constraint.DistributedForce.update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributedForce.update</span></code></a>(pb[, compute])</p></td>
 <td><p>Update the associated weak form and assemble the global matrix :param - pb: a Problem object containing the Dof values</p></td>
 </tr>
 </tbody>
