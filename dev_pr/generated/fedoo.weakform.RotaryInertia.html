@@ -28,7 +28,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="fedoo.weakform.RotaryInertia.copy" href="fedoo.weakform.RotaryInertia.copy.html" />
-    <link rel="prev" title="fedoo.weakform.Inertia.tangent_depends_on_dt" href="fedoo.weakform.Inertia.tangent_depends_on_dt.html" /> 
+    <link rel="prev" title="fedoo.weakform.Inertia.space" href="fedoo.weakform.Inertia.space.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -103,7 +103,6 @@
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.RotaryInertia.name.html">fedoo.weakform.RotaryInertia.name</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.RotaryInertia.nvar.html">fedoo.weakform.RotaryInertia.nvar</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.RotaryInertia.space.html">fedoo.weakform.RotaryInertia.space</a></li>
-<li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.RotaryInertia.tangent_depends_on_dt.html">fedoo.weakform.RotaryInertia.tangent_depends_on_dt</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.InterfaceForce.html">fedoo.weakform.InterfaceForce</a></li>
@@ -160,11 +159,13 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>rotary_inertia</strong> (<em>list</em><em> or </em><em>scalar</em><em> or </em><em>arrays</em><em> of </em><em>gauss point values.</em>) – mass moment of inertia. For 1D meshes, the rotary inertia is understood
+<li><p><strong>rotary_inertia</strong> (<em>list</em><em>, </em><em>scalar</em><em>, or </em><em>array</em><em> of </em><em>nodal</em><em>, </em><em>element</em><em>, or </em><em>Gauss-point values.</em>) – mass moment of inertia. For 1D meshes, the rotary inertia is understood
 per unit of length and for 2D meshes per unit of surface.
 If list, defines the inertia along each axis (generally using local
 coordinate system), e.g in 3D:
-[x_rot_inertia, y_rot_inertia, z_rot_inertia]</p></li>
+[x_rot_inertia, y_rot_inertia, z_rot_inertia]
+It is the inertia of the reference configuration, also with the
+updated Lagrangian formulation.</p></li>
 <li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – name of the WeakForm</p></li>
 <li><p><strong>space</strong> (<em>ModelingSpace</em><em>, </em><em>optional</em>) – Modeling space used to build the weak form. Default to active one.</p></li>
 </ul>
@@ -241,9 +242,6 @@ coordinate system), e.g in 3D:
 <tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.RotaryInertia.space.html#fedoo.weakform.RotaryInertia.space" title="fedoo.weakform.RotaryInertia.space"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RotaryInertia.space</span></code></a></p></td>
 <td><p>Return the ModelingSpace associated to the WeakForm if defined.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.RotaryInertia.tangent_depends_on_dt.html#fedoo.weakform.RotaryInertia.tangent_depends_on_dt" title="fedoo.weakform.RotaryInertia.tangent_depends_on_dt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RotaryInertia.tangent_depends_on_dt</span></code></a></p></td>
-<td><p>True if the tangent matrix of the weak form depends on the time step (e.g. a rate term discretized as <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">dt</span></code>).</p></td>
-</tr>
 </tbody>
 </table>
 </div></blockquote>
@@ -257,7 +255,7 @@ coordinate system), e.g in 3D:
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="fedoo.weakform.Inertia.tangent_depends_on_dt.html" class="btn btn-neutral float-left" title="fedoo.weakform.Inertia.tangent_depends_on_dt" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fedoo.weakform.Inertia.space.html" class="btn btn-neutral float-left" title="fedoo.weakform.Inertia.space" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="fedoo.weakform.RotaryInertia.copy.html" class="btn btn-neutral float-right" title="fedoo.weakform.RotaryInertia.copy" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
