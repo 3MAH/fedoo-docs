@@ -95,6 +95,7 @@
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.HeatEquation.space.html">fedoo.weakform.HeatEquation.space</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.HeatCapacity.html">fedoo.weakform.HeatCapacity</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.html">fedoo.weakform.PoroMechanicsSimple</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.PoroMechanics.html">fedoo.weakform.PoroMechanics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.BeamEquilibrium.html">fedoo.weakform.BeamEquilibrium</a></li>
@@ -111,6 +112,7 @@
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.ExternalPressure.html">fedoo.weakform.ExternalPressure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.HourglassStiffness.html">fedoo.weakform.HourglassStiffness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.ArtificialDamping.html">fedoo.weakform.ArtificialDamping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../weak_form.html#default-quadrature-by-weak-form">Default quadrature by weak form</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../assembly.html">Class Assembly</a></li>
@@ -157,8 +159,11 @@
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">HeatEquation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">thermal_constitutivelaw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlgeom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.weakform.HeatEquation" title="Link to this definition"></a></dt>
 <dd><p>Weak formulation of the heat equation.</p>
 <p>This weakform defines the spatial conduction operator and declares
-<code class="xref py py-class docutils literal notranslate"><span class="pre">HeatCapacity</span></code> as its storage term. The problem-level time
-integrator determines whether the analysis is steady or transient.</p>
+<a class="reference internal" href="fedoo.weakform.HeatCapacity.html#fedoo.weakform.HeatCapacity" title="fedoo.weakform.HeatCapacity"><code class="xref py py-class docutils literal notranslate"><span class="pre">HeatCapacity</span></code></a> as its storage term. The problem-level time
+integrator determines whether the analysis is steady or transient.
+The built-in capacity is lumped by default. Set
+<code class="docutils literal notranslate"><span class="pre">get_storage().assembly_options[&quot;n_elm_gp&quot;]</span></code> to override its quadrature
+independently of the conduction assembly when using Backward Euler.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
