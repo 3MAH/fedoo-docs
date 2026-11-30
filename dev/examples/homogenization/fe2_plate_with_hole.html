@@ -193,9 +193,8 @@ constitutive law of the macroscopic problem.</p>
 <section id="macroscopic-problem">
 <h2>Macroscopic problem<a class="headerlink" href="#macroscopic-problem" title="Link to this heading"></a></h2>
 <p>The macroscopic weak form uses the <code class="docutils literal notranslate"><span class="pre">FE2</span></code> law. The results of one micro
-cell (here the cell of the 6th integration point) are also saved. They are
-written at each Newton iteration, so several frames correspond to the same
-time increment.</p>
+cell (here the cell of the 6th integration point) are also saved, once per
+converged macroscopic increment.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="s2">"FEM"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"WeakForm"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"macro_space"</span><span class="p">)</span>
 
 <span class="n">macro_assembly</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
