@@ -65,7 +65,6 @@
 <li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="assembly.html">Class Assembly</a></li>
@@ -91,9 +90,8 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="boundary_conditions.html">Boundary conditions and constraints</a></li>
-<li class="toctree-l1"><a class="reference internal" href="poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="post_processing.html">Post-Processing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="heterogeneous.html">Heterogeneous structures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/index.html">Examples</a></li>
 </ul>
@@ -123,9 +121,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p id="module-fedoo.time">Problem-level time integration helpers.</p>
-<section id="time-integration-fedoo-time">
-<h1>Time Integration (<a class="reference internal" href="#module-fedoo.time" title="fedoo.time"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code></a>)<a class="headerlink" href="#time-integration-fedoo-time" title="Link to this heading"></a></h1>
+  <section id="time-integration-fedoo-time">
+<span id="module-fedoo.time"></span><h1>Time Integration (<a class="reference internal" href="#module-fedoo.time" title="fedoo.time"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code></a>)<a class="headerlink" href="#time-integration-fedoo-time" title="Link to this heading"></a></h1>
 <p>The <a class="reference internal" href="#module-fedoo.time" title="fedoo.time"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code></a> module contains time integrators that are attached to a
 problem rather than embedded directly in a weak form. Weak forms describe the
 static equilibrium, storage, and dissipation terms, while the problem selects
@@ -151,8 +148,8 @@ rigid body with contact).</p>
 Set <code class="docutils literal notranslate"><span class="pre">n_elm_gp</span></code> on the spatial assembly or in the spatial weak form’s
 <code class="docutils literal notranslate"><span class="pre">assembly_options</span></code>. Set the storage rule in the storage weak form’s own
 <code class="docutils literal notranslate"><span class="pre">assembly_options</span></code>.</p>
-<p>For transient conduction on a <code class="docutils literal notranslate"><span class="pre">tri6</span></code> mesh, this example uses three points for
-conduction and six for heat capacity:</p>
+<p>For transient conduction on a <code class="docutils literal notranslate"><span class="pre">tri6</span></code> mesh, this example uses three Gauss
+points for conduction and six for heat capacity:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wf</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">HeatEquation</span><span class="p">(</span><span class="n">thermal_material</span><span class="p">)</span>
 <span class="n">wf</span><span class="o">.</span><span class="n">get_storage</span><span class="p">()</span><span class="o">.</span><span class="n">assembly_options</span><span class="p">[</span><span class="s2">"n_elm_gp"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">6</span>
 <span class="n">assembly</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="n">n_elm_gp</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
@@ -161,12 +158,13 @@ conduction and six for heat capacity:</p>
 </pre></div>
 </div>
 <p>Without the capacity override, Backward Euler uses the standard element rule
-(seven points for <code class="docutils literal notranslate"><span class="pre">tri6</span></code>). <code class="docutils literal notranslate"><span class="pre">HeatEquation</span></code> requests lumped capacity by default.
-The matrix lumping option is independent of the choice of quadrature.</p>
+(seven Gauss points for <code class="docutils literal notranslate"><span class="pre">tri6</span></code>). <code class="docutils literal notranslate"><span class="pre">HeatEquation</span></code> requests lumped capacity
+by default. The matrix lumping option is independent of the choice of
+quadrature.</p>
 <p>For mechanical dynamics, pass an <code class="docutils literal notranslate"><span class="pre">Inertia</span></code> weak form to
 <code class="docutils literal notranslate"><span class="pre">StressEquilibrium.set_inertia()</span></code> to override the mass rule. With the
-defaults, plane <code class="docutils literal notranslate"><span class="pre">tri6</span></code> uses three points for stiffness and seven for inertia,
-and <code class="docutils literal notranslate"><span class="pre">tet10</span></code> uses four for stiffness and fifteen for inertia.</p>
+defaults, plane <code class="docutils literal notranslate"><span class="pre">tri6</span></code> uses three Gauss points for stiffness and seven for
+inertia, and <code class="docutils literal notranslate"><span class="pre">tet10</span></code> uses four for stiffness and fifteen for inertia.</p>
 <p>Backward Euler, Newmark, and generalized-alpha share an assembly when its
 element and quadrature match. If the rules differ, the integrator assembles
 the storage term separately. A problem created with a single assembly can

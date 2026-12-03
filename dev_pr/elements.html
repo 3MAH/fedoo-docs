@@ -28,7 +28,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="fedoo.lib_elements.CombinedElement" href="generated/fedoo.lib_elements.CombinedElement.html" />
-    <link rel="prev" title="fedoo.mesh.generate_nodes" href="generated/fedoo.mesh.generate_nodes.html" /> 
+    <link rel="prev" title="FDH5 file layout" href="fdh5.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -64,6 +64,13 @@
 <li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="assembly.html">Class Assembly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="boundary_conditions.html">Boundary conditions and constraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="post_processing.html">Post-Processing</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#standard-geometrical-elements">Standard geometrical elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#specialized-elements">Specialized elements</a></li>
@@ -75,15 +82,6 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="assembly.html">Class Assembly</a></li>
-<li class="toctree-l1"><a class="reference internal" href="time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="boundary_conditions.html">Boundary conditions and constraints</a></li>
-<li class="toctree-l1"><a class="reference internal" href="poromechanics.html">Poromechanics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="post_processing.html">Post-Processing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/index.html">Examples</a></li>
 </ul>
@@ -113,9 +111,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p id="module-fedoo.lib_elements">Element library.</p>
-<section id="element-library-fedoo-lib-elements">
-<h1>Element library (<a class="reference internal" href="#module-fedoo.lib_elements" title="fedoo.lib_elements"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code></a>)<a class="headerlink" href="#element-library-fedoo-lib-elements" title="Link to this heading"></a></h1>
+  <section id="element-library-fedoo-lib-elements">
+<span id="module-fedoo.lib_elements"></span><h1>Element library (<a class="reference internal" href="#module-fedoo.lib_elements" title="fedoo.lib_elements"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code></a>)<a class="headerlink" href="#element-library-fedoo-lib-elements" title="Link to this heading"></a></h1>
 <p>An element type is selected by its name, given as <code class="docutils literal notranslate"><span class="pre">elm_type</span></code> when a mesh
 is built or an assembly is created (<code class="docutils literal notranslate"><span class="pre">&quot;hex8&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hex20&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;tet4&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;tet10&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;quad4&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;quad8&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;tri3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;tri6&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lin2&quot;</span></code>,
@@ -136,8 +133,8 @@ interpolation, for instance quadratic displacement and linear pressure
 <section id="standard-geometrical-elements">
 <span id="element-quadrature"></span><h2>Standard geometrical elements<a class="headerlink" href="#standard-geometrical-elements" title="Link to this heading"></a></h2>
 <p>These elements define the mesh geometry and the default field interpolation.
-The table lists the implemented positive values of <code class="docutils literal notranslate"><span class="pre">n_elm_gp</span></code>. For standard
-finite elements, <code class="docutils literal notranslate"><span class="pre">0</span></code> selects nodal evaluation in APIs that support it.
+The table lists the supported numbers of Gauss points (<code class="docutils literal notranslate"><span class="pre">n_elm_gp</span></code>). For
+standard finite elements, <code class="docutils literal notranslate"><span class="pre">0</span></code> selects nodal evaluation in APIs that support it.
 It is not an integration rule.</p>
 <table class="docutils align-default">
 <colgroup>
@@ -148,8 +145,8 @@ It is not an integration rule.</p>
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Element name</p></th>
-<th class="head"><p>Default points</p></th>
-<th class="head"><p>Available points</p></th>
+<th class="head"><p>Default integration-point count</p></th>
+<th class="head"><p>Available integration-point counts</p></th>
 <th class="head"><p>Purpose and associated weak form</p></th>
 </tr>
 </thead>
@@ -223,7 +220,7 @@ respectively.</p></td>
 <h2>Specialized elements<a class="headerlink" href="#specialized-elements" title="Link to this heading"></a></h2>
 <p>These elements prescribe a field interpolation or a formulation option.
 An element name in the rules column refers to the corresponding standard
-element’s available point counts. In grouped rows, different defaults
+element’s available integration-point counts. In grouped rows, different defaults
 are given in the same order as the element names.</p>
 <table class="docutils align-default">
 <colgroup>
@@ -234,8 +231,8 @@ are given in the same order as the element names.</p>
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Element name</p></th>
-<th class="head"><p>Default points</p></th>
-<th class="head"><p>Available points</p></th>
+<th class="head"><p>Default integration-point count</p></th>
+<th class="head"><p>Available integration-point counts</p></th>
 <th class="head"><p>Purpose and associated weak form</p></th>
 </tr>
 </thead>
@@ -334,8 +331,8 @@ The compatibility aliases remain available for existing input.</p>
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Element name</p></th>
-<th class="head"><p>Default points</p></th>
-<th class="head"><p>Available points</p></th>
+<th class="head"><p>Default integration-point count</p></th>
+<th class="head"><p>Available integration-point counts</p></th>
 <th class="head"><p>Purpose and associated weak form</p></th>
 </tr>
 </thead>
@@ -344,7 +341,7 @@ The compatibility aliases remain available for existing input.</p>
 <td><p>Mesh rule</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tri3</span></code>, <code class="docutils literal notranslate"><span class="pre">quad4</span></code></p></td>
 <td><p>Center interpolation used by <code class="docutils literal notranslate"><span class="pre">ptri3sri</span></code> and <code class="docutils literal notranslate"><span class="pre">pquad4sri</span></code>. The classes
-declare one point. An assembly uses the mesh rule unless a point count is
+declare one Gauss point. An assembly uses the mesh rule unless a count is
 set.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hex8r</span></code></p></td>
@@ -371,23 +368,23 @@ models, use <code class="docutils literal notranslate"><span class="pre">tet10</
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quad4md</span></code>, <code class="docutils literal notranslate"><span class="pre">hex8md</span></code>, <code class="docutils literal notranslate"><span class="pre">wed6md</span></code></p></td>
 <td><p>4, 8, 6</p></td>
-<td><p>Base rules with more than 1 point</p></td>
+<td><p>Base rules with more than 1 Gauss point</p></td>
 <td><p>Constant mean-dilatation projection for <code class="docutils literal notranslate"><span class="pre">StressEquilibrium</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tri6md</span></code>, <code class="docutils literal notranslate"><span class="pre">tet10md</span></code></p></td>
 <td><p>7, 15</p></td>
-<td><p>Base rules with more than 1 point</p></td>
+<td><p>Base rules with more than 1 Gauss point</p></td>
 <td><p>Constant mean-dilatation projection for quadratic simplices in
 <code class="docutils literal notranslate"><span class="pre">StressEquilibrium</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quad8md</span></code>, <code class="docutils literal notranslate"><span class="pre">quad9md</span></code></p></td>
 <td><p>9</p></td>
-<td><p>Base rules with more than 3 points</p></td>
+<td><p>Base rules with more than 3 Gauss points</p></td>
 <td><p>Linear mean-dilatation projection for <code class="docutils literal notranslate"><span class="pre">StressEquilibrium</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hex20md</span></code>, <code class="docutils literal notranslate"><span class="pre">wed15md</span></code>, <code class="docutils literal notranslate"><span class="pre">wed18md</span></code></p></td>
 <td><p>27, 21, 21</p></td>
-<td><p>Base rules with more than 4 points</p></td>
+<td><p>Base rules with more than 4 Gauss points</p></td>
 <td><p>Linear mean-dilatation projection for <code class="docutils literal notranslate"><span class="pre">StressEquilibrium</span></code>.</p></td>
 </tr>
 </tbody>
@@ -396,8 +393,8 @@ models, use <code class="docutils literal notranslate"><span class="pre">tet10</
 Additional interpolation classes and variants generated at runtime are
 outside this list. Users can register additional combined elements.</p>
 <p>A weak form may override the standard default through <code class="docutils literal notranslate"><span class="pre">assembly_options</span></code>.
-For example, <code class="docutils literal notranslate"><span class="pre">StressEquilibrium</span></code> uses one point for plane <code class="docutils literal notranslate"><span class="pre">tri3</span></code> and
-for <code class="docutils literal notranslate"><span class="pre">tet4</span></code>, three for plane <code class="docutils literal notranslate"><span class="pre">tri6</span></code>, and four for <code class="docutils literal notranslate"><span class="pre">tet10</span></code>. Use
+For example, <code class="docutils literal notranslate"><span class="pre">StressEquilibrium</span></code> uses one Gauss point for plane <code class="docutils literal notranslate"><span class="pre">tri3</span></code>
+and for <code class="docutils literal notranslate"><span class="pre">tet4</span></code>, three for plane <code class="docutils literal notranslate"><span class="pre">tri6</span></code>, and four for <code class="docutils literal notranslate"><span class="pre">tet10</span></code>. Use
 <code class="docutils literal notranslate"><span class="pre">Assembly.create(...,</span> <span class="pre">n_elm_gp=...)</span></code> to select an assembly rule explicitly.
 In transient analyses, the storage weak form can specify its own rule.</p>
 <table class="autosummary longtable docutils align-default">
@@ -424,7 +421,7 @@ In transient analyses, the storage weak form can specify its own rule.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="generated/fedoo.mesh.generate_nodes.html" class="btn btn-neutral float-left" title="fedoo.mesh.generate_nodes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fdh5.html" class="btn btn-neutral float-left" title="FDH5 file layout" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="generated/fedoo.lib_elements.CombinedElement.html" class="btn btn-neutral float-right" title="fedoo.lib_elements.CombinedElement" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
