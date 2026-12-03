@@ -64,6 +64,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quick_start.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.StressEquilibrium.html">fedoo.weakform.StressEquilibrium</a></li>
@@ -71,7 +72,6 @@
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.StressEquilibriumRI.html">fedoo.weakform.StressEquilibriumRI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.StressEquilibriumMixed.html">fedoo.weakform.StressEquilibriumMixed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.HeatEquation.html">fedoo.weakform.HeatEquation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.HeatCapacity.html">fedoo.weakform.HeatCapacity</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.html">fedoo.weakform.PoroMechanicsSimple</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.PoroMechanics.html">fedoo.weakform.PoroMechanics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.BeamEquilibrium.html">fedoo.weakform.BeamEquilibrium</a></li>
@@ -84,6 +84,7 @@
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.generalized_strain_operator.html">fedoo.weakform.PlateKirchhoffLoveEquilibrium.generalized_strain_operator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_all.html">fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_all</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_dissipation.html">fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_dissipation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_nodal_vector.html">fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_nodal_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_storage.html">fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_weak_equation.html">fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_weak_equation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.initialize.html">fedoo.weakform.PlateKirchhoffLoveEquilibrium.initialize</a></li>
@@ -112,15 +113,15 @@
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.ExternalPressure.html">fedoo.weakform.ExternalPressure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.HourglassStiffness.html">fedoo.weakform.HourglassStiffness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.ArtificialDamping.html">fedoo.weakform.ArtificialDamping</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../weak_form.html#default-quadrature-by-weak-form">Default quadrature by weak form</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../boundary_conditions.html">Boundary conditions and constraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../post_processing.html">Post-Processing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
 </ul>
@@ -199,46 +200,49 @@ reduced integration internally.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_dissipation.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_dissipation" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_dissipation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.get_dissipation</span></code></a>()</p></td>
 <td><p>Return the optional dissipative provider for a time integrator.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_storage.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_storage" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_storage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.get_storage</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_nodal_vector.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_nodal_vector" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_nodal_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.get_nodal_vector</span></code></a>(...)</p></td>
+<td><p>Internal nodal vector that is not a Gauss-point integral, or 0.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_storage.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_storage" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_storage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.get_storage</span></code></a>()</p></td>
 <td><p>Return the optional storage weakform for a time integrator.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_weak_equation.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_weak_equation" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_weak_equation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.get_weak_equation</span></code></a>(...)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_weak_equation.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_weak_equation" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.get_weak_equation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.get_weak_equation</span></code></a>(...)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.initialize.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.initialize" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.initialize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.initialize</span></code></a>(...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.initialize.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.initialize" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.initialize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.initialize</span></code></a>(...)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.iter_leaf.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.iter_leaf" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.iter_leaf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.iter_leaf</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.iter_leaf.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.iter_leaf" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.iter_leaf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.iter_leaf</span></code></a>()</p></td>
 <td><p>Iterate over the leaf weakforms contained in this object.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.reset.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.reset" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.reset</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.reset.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.reset" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.reset</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_damping.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_damping" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_damping"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.set_damping</span></code></a>([...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_damping.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_damping" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_damping"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.set_damping</span></code></a>([...])</p></td>
 <td><p>Mechanical alias for <code class="docutils literal notranslate"><span class="pre">set_dissipation</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_dissipation.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_dissipation" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_dissipation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.set_dissipation</span></code></a>([...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_dissipation.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_dissipation" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_dissipation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.set_dissipation</span></code></a>([...])</p></td>
 <td><p>Attach a dissipative contribution.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_inertia.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_inertia" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_inertia"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.set_inertia</span></code></a>(...)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_inertia.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_inertia" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_inertia"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.set_inertia</span></code></a>(...)</p></td>
 <td><p>Mechanical alias for <code class="docutils literal notranslate"><span class="pre">set_storage</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_start.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_start" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.set_start</span></code></a>(...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_start.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_start" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.set_start</span></code></a>(...)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_storage.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_storage" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_storage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.set_storage</span></code></a>(storage)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_storage.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_storage" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.set_storage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.set_storage</span></code></a>(storage)</p></td>
 <td><p>Attach a time-storage weakform to this static weakform.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.sum.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.sum" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.sum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.sum</span></code></a>(wf1, wf2)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.sum.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.sum" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.sum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.sum</span></code></a>(wf1, wf2)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.to_start.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.to_start" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.to_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.to_start</span></code></a>(...)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.to_start.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.to_start" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.to_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.to_start</span></code></a>(...)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.update.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.update" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.update</span></code></a>(...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.update.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.update" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.update</span></code></a>(...)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.update_2.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.update_2" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.update_2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.update_2</span></code></a>(...)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PlateKirchhoffLoveEquilibrium.update_2.html#fedoo.weakform.PlateKirchhoffLoveEquilibrium.update_2" title="fedoo.weakform.PlateKirchhoffLoveEquilibrium.update_2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateKirchhoffLoveEquilibrium.update_2</span></code></a>(...)</p></td>
 <td><p>Prepare tangent fields once, after the constitutive state update.</p></td>
 </tr>
 </tbody>

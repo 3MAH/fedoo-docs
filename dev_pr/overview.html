@@ -68,14 +68,16 @@
 <li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="boundary_conditions.html">Boundary conditions and constraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="post_processing.html">Post-Processing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/index.html">Examples</a></li>
 </ul>
@@ -110,9 +112,9 @@
 <section id="about">
 <h2>About<a class="headerlink" href="#about" title="Link to this heading"></a></h2>
 <img alt="_images/fedoo_logos.png" src="_images/fedoo_logos.png" />
-<p>Fedoo is an open-source finite element library written in Python for solid
-and structural mechanics, heat transfer, and poromechanics. Its script-based
-interface gives direct access to meshes, elements,
+<p>Fedoo is an open-source finite element library written in Python. It is focused
+on solid and structural mechanics, with additional support for thermal
+problems. Its script-based interface gives direct access to meshes, elements,
 constitutive laws, weak forms, assemblies, and solution procedures, making it
 suitable for research, teaching, and the development of custom numerical
 models.</p>
@@ -125,9 +127,8 @@ for geometry and mesh generation.</p>
 <section id="main-features">
 <h2>Main features<a class="headerlink" href="#main-features" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><strong>Analysis procedures:</strong> linear and nonlinear static analysis, implicit and
-explicit dynamics, modal analysis, linear buckling, and steady and transient
-heat transfer.</p></li>
+<li><p><strong>Static and transient analyses:</strong> linear and nonlinear solution procedures,
+implicit and explicit time integration, and thermal analyses.</p></li>
 <li><p><strong>Mechanical models:</strong> small and finite strain formulations, elasticity,
 plasticity, hyperelasticity, cohesive laws, beams, shells, solids, and rigid
 bodies.</p></li>
@@ -135,12 +136,11 @@ bodies.</p></li>
 families, reduced integration, and multi-mesh models.</p></li>
 <li><p><strong>Constraints and interactions:</strong> periodic boundary conditions, multi-point
 constraints, mean-value and mean-motion constraints, and 2D/3D contact.</p></li>
-<li><p><strong>Heterogeneous and porous materials:</strong> homogenization with periodic and
-non-periodic boundary conditions, FE² multiscale modeling, and coupled
-deformation and Darcy flow. See <span class="xref std std-doc">specialized_models</span>.</p></li>
-<li><p><strong>Input and output:</strong> mesh readers for common formats, with optional
-meshlane or meshio support. Simulation results can be saved in Fedoo’s
-HDF5-based FDH5 format.</p></li>
+<li><p><strong>Homogenization:</strong> tools for periodic and non-periodic boundary conditions
+and extraction of homogenized quantities.</p></li>
+<li><p><strong>Input and output:</strong> many standard mesh formats can be imported and exported
+through meshlane (or MeshIO). Results can be stored in Fedoo’s FDH5 format,
+which is based on HDF5 and designed for fast reading and writing from Fedoo.</p></li>
 <li><p><strong>Graphical results viewer:</strong> an integrated graphical interface based on
 PyVista provides interactive visualization and inspection of computed
 fields.</p></li>
