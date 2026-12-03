@@ -28,7 +28,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="fedoo.weakform.PoroMechanicsSimple.__getitem__" href="fedoo.weakform.PoroMechanicsSimple.__getitem__.html" />
-    <link rel="prev" title="fedoo.weakform.HeatCapacity.space" href="fedoo.weakform.HeatCapacity.space.html" /> 
+    <link rel="prev" title="fedoo.weakform.HeatEquation.space" href="fedoo.weakform.HeatEquation.space.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -72,12 +72,12 @@
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.StressEquilibriumRI.html">fedoo.weakform.StressEquilibriumRI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.StressEquilibriumMixed.html">fedoo.weakform.StressEquilibriumMixed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.HeatEquation.html">fedoo.weakform.HeatEquation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.HeatCapacity.html">fedoo.weakform.HeatCapacity</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">fedoo.weakform.PoroMechanicsSimple</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.__getitem__.html">fedoo.weakform.PoroMechanicsSimple.__getitem__</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.copy.html">fedoo.weakform.PoroMechanicsSimple.copy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.get_all.html">fedoo.weakform.PoroMechanicsSimple.get_all</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.get_dissipation.html">fedoo.weakform.PoroMechanicsSimple.get_dissipation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.get_nodal_vector.html">fedoo.weakform.PoroMechanicsSimple.get_nodal_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.get_storage.html">fedoo.weakform.PoroMechanicsSimple.get_storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.get_weak_equation.html">fedoo.weakform.PoroMechanicsSimple.get_weak_equation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.initialize.html">fedoo.weakform.PoroMechanicsSimple.initialize</a></li>
@@ -114,7 +114,6 @@
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.ExternalPressure.html">fedoo.weakform.ExternalPressure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.HourglassStiffness.html">fedoo.weakform.HourglassStiffness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.ArtificialDamping.html">fedoo.weakform.ArtificialDamping</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../weak_form.html#default-quadrature-by-weak-form">Default quadrature by weak form</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../assembly.html">Class Assembly</a></li>
@@ -214,49 +213,52 @@ Limitations section of the poromechanics documentation.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.get_dissipation.html#fedoo.weakform.PoroMechanicsSimple.get_dissipation" title="fedoo.weakform.PoroMechanicsSimple.get_dissipation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.get_dissipation</span></code></a>()</p></td>
 <td><p>Return the optional dissipative provider for a time integrator.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.get_storage.html#fedoo.weakform.PoroMechanicsSimple.get_storage" title="fedoo.weakform.PoroMechanicsSimple.get_storage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.get_storage</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.get_nodal_vector.html#fedoo.weakform.PoroMechanicsSimple.get_nodal_vector" title="fedoo.weakform.PoroMechanicsSimple.get_nodal_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.get_nodal_vector</span></code></a>(...)</p></td>
+<td><p>Internal nodal vector that is not a Gauss-point integral, or 0.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.get_storage.html#fedoo.weakform.PoroMechanicsSimple.get_storage" title="fedoo.weakform.PoroMechanicsSimple.get_storage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.get_storage</span></code></a>()</p></td>
 <td><p>Return the optional storage weakform for a time integrator.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.get_weak_equation.html#fedoo.weakform.PoroMechanicsSimple.get_weak_equation" title="fedoo.weakform.PoroMechanicsSimple.get_weak_equation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.get_weak_equation</span></code></a>(...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.get_weak_equation.html#fedoo.weakform.PoroMechanicsSimple.get_weak_equation" title="fedoo.weakform.PoroMechanicsSimple.get_weak_equation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.get_weak_equation</span></code></a>(...)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.initialize.html#fedoo.weakform.PoroMechanicsSimple.initialize" title="fedoo.weakform.PoroMechanicsSimple.initialize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.initialize</span></code></a>(assembly, pb)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.initialize.html#fedoo.weakform.PoroMechanicsSimple.initialize" title="fedoo.weakform.PoroMechanicsSimple.initialize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.initialize</span></code></a>(assembly, pb)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.iter_leaf.html#fedoo.weakform.PoroMechanicsSimple.iter_leaf" title="fedoo.weakform.PoroMechanicsSimple.iter_leaf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.iter_leaf</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.iter_leaf.html#fedoo.weakform.PoroMechanicsSimple.iter_leaf" title="fedoo.weakform.PoroMechanicsSimple.iter_leaf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.iter_leaf</span></code></a>()</p></td>
 <td><p>Iterate over the already flattened list of weakforms.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.reset.html#fedoo.weakform.PoroMechanicsSimple.reset" title="fedoo.weakform.PoroMechanicsSimple.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.reset</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.reset.html#fedoo.weakform.PoroMechanicsSimple.reset" title="fedoo.weakform.PoroMechanicsSimple.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.reset</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.set_damping.html#fedoo.weakform.PoroMechanicsSimple.set_damping" title="fedoo.weakform.PoroMechanicsSimple.set_damping"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.set_damping</span></code></a>([damping])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.set_damping.html#fedoo.weakform.PoroMechanicsSimple.set_damping" title="fedoo.weakform.PoroMechanicsSimple.set_damping"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.set_damping</span></code></a>([damping])</p></td>
 <td><p>Mechanical alias for <code class="docutils literal notranslate"><span class="pre">set_dissipation</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.set_dissipation.html#fedoo.weakform.PoroMechanicsSimple.set_dissipation" title="fedoo.weakform.PoroMechanicsSimple.set_dissipation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.set_dissipation</span></code></a>([...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.set_dissipation.html#fedoo.weakform.PoroMechanicsSimple.set_dissipation" title="fedoo.weakform.PoroMechanicsSimple.set_dissipation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.set_dissipation</span></code></a>([...])</p></td>
 <td><p>Attach a dissipative contribution.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.set_inertia.html#fedoo.weakform.PoroMechanicsSimple.set_inertia" title="fedoo.weakform.PoroMechanicsSimple.set_inertia"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.set_inertia</span></code></a>(...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.set_inertia.html#fedoo.weakform.PoroMechanicsSimple.set_inertia" title="fedoo.weakform.PoroMechanicsSimple.set_inertia"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.set_inertia</span></code></a>(...)</p></td>
 <td><p>Mechanical alias for <code class="docutils literal notranslate"><span class="pre">set_storage</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.set_start.html#fedoo.weakform.PoroMechanicsSimple.set_start" title="fedoo.weakform.PoroMechanicsSimple.set_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.set_start</span></code></a>(assembly, pb)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.set_start.html#fedoo.weakform.PoroMechanicsSimple.set_start" title="fedoo.weakform.PoroMechanicsSimple.set_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.set_start</span></code></a>(assembly, pb)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.set_storage.html#fedoo.weakform.PoroMechanicsSimple.set_storage" title="fedoo.weakform.PoroMechanicsSimple.set_storage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.set_storage</span></code></a>(storage[, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.set_storage.html#fedoo.weakform.PoroMechanicsSimple.set_storage" title="fedoo.weakform.PoroMechanicsSimple.set_storage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.set_storage</span></code></a>(storage[, ...])</p></td>
 <td><p>Attach a time-storage weakform to this static weakform.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.sum.html#fedoo.weakform.PoroMechanicsSimple.sum" title="fedoo.weakform.PoroMechanicsSimple.sum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.sum</span></code></a>(wf1, wf2)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.sum.html#fedoo.weakform.PoroMechanicsSimple.sum" title="fedoo.weakform.PoroMechanicsSimple.sum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.sum</span></code></a>(wf1, wf2)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.to_start.html#fedoo.weakform.PoroMechanicsSimple.to_start" title="fedoo.weakform.PoroMechanicsSimple.to_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.to_start</span></code></a>(assembly, pb)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.to_start.html#fedoo.weakform.PoroMechanicsSimple.to_start" title="fedoo.weakform.PoroMechanicsSimple.to_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.to_start</span></code></a>(assembly, pb)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.update.html#fedoo.weakform.PoroMechanicsSimple.update" title="fedoo.weakform.PoroMechanicsSimple.update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.update</span></code></a>(assembly, pb)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.update.html#fedoo.weakform.PoroMechanicsSimple.update" title="fedoo.weakform.PoroMechanicsSimple.update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.update</span></code></a>(assembly, pb)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.update_2.html#fedoo.weakform.PoroMechanicsSimple.update_2" title="fedoo.weakform.PoroMechanicsSimple.update_2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.update_2</span></code></a>(assembly, pb)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.update_2.html#fedoo.weakform.PoroMechanicsSimple.update_2" title="fedoo.weakform.PoroMechanicsSimple.update_2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.update_2</span></code></a>(assembly, pb)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.__getitem__.html#fedoo.weakform.PoroMechanicsSimple.__getitem__" title="fedoo.weakform.PoroMechanicsSimple.__getitem__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.__getitem__</span></code></a>(item)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.__getitem__.html#fedoo.weakform.PoroMechanicsSimple.__getitem__" title="fedoo.weakform.PoroMechanicsSimple.__getitem__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoroMechanicsSimple.__getitem__</span></code></a>(item)</p></td>
 <td><p></p></td>
 </tr>
 </tbody>
@@ -288,7 +290,7 @@ Limitations section of the poromechanics documentation.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="fedoo.weakform.HeatCapacity.space.html" class="btn btn-neutral float-left" title="fedoo.weakform.HeatCapacity.space" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fedoo.weakform.HeatEquation.space.html" class="btn btn-neutral float-left" title="fedoo.weakform.HeatEquation.space" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="fedoo.weakform.PoroMechanicsSimple.__getitem__.html" class="btn btn-neutral float-right" title="fedoo.weakform.PoroMechanicsSimple.__getitem__" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

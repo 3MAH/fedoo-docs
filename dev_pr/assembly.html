@@ -296,6 +296,29 @@ with the elastic matrix.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.Assembly.lumped_operator_apply">
+<span class="sig-name descname"><span class="pre">lumped_operator_apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodal_vector</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.Assembly.lumped_operator_apply" title="Link to this definition"></a></dt>
+<dd><p>Apply the row-sum lumped matrix of a bilinear operator to a vector.</p>
+<p>The lumped matrix of each term is diagonal, with the sum of the rows
+of its consistent matrix: this is the product computed by the assembly
+for a weak form using <code class="docutils literal notranslate"><span class="pre">mat_lumping</span></code>, without building the matrix.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>wf</strong> (<em>DiffOp</em>) – Bilinear operator (terms without trial function are ignored).</p></li>
+<li><p><strong>nodal_vector</strong> (<em>array_like</em>) – One value per variable and node, in the global DOF order.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Nodal vector with one value per variable and node.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="fedoo.Assembly.n_gauss_points">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">n_gauss_points</span></span><a class="headerlink" href="#fedoo.Assembly.n_gauss_points" title="Link to this definition"></a></dt>
