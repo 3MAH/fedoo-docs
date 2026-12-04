@@ -644,9 +644,10 @@ increment is accepted it holds the source of a null step.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;Wm&quot;]</span></code> and <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;Wt&quot;]</span></code> are the mechanical and
 thermal works kept by Simcoon, <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;Statev&quot;]</span></code> the state
 variables of the law.</p></li>
-<li><p>In finite strain, <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;HeatFlux&quot;]</span></code> and
-<code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;ReferenceHeatFlux&quot;]</span></code> are the spatial heat flux
-<span class="math notranslate nohighlight">\(\mathbf{q}\)</span> and its reference counterpart <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;HeatFlux&quot;]</span></code> is the heat flux <span class="math notranslate nohighlight">\(\mathbf{q}\)</span> at the
+Gauss points, of shape <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">n_gauss_points)</span></code>. In finite strain it is the
+spatial flux, and <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;ReferenceHeatFlux&quot;]</span></code> is its reference
+counterpart <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span>.</p></li>
 </ul>
 </section>
 <section id="validation">
