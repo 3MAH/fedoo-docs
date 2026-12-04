@@ -79,6 +79,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#element-interpolation-equal-order-or-taylor-hood">Element interpolation: equal order or Taylor-Hood</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#fluid-properties-and-permeability-models">Fluid properties and permeability models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#finite-strain-formulation">Finite strain formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#time-integration">Time integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#sign-conventions">Sign conventions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#validation">Validation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#limitations">Limitations</a></li>
@@ -372,6 +373,17 @@ constant per unit current volume (<span class="math notranslate nohighlight">\(J
 volume), Coussy a modulus <span class="math notranslate nohighlight">\(N\)</span> constant per unit reference volume
 (<span class="math notranslate nohighlight">\(\dot p / N\)</span>). Both coincide for incompressible constituents
 (<span class="math notranslate nohighlight">\(1/M = 0\)</span>), which is the classical biphasic model of soft tissues.</p>
+</section>
+<section id="time-integration">
+<h2>Time integration<a class="headerlink" href="#time-integration" title="Link to this heading"></a></h2>
+<p>The fluid mass balance is integrated with a backward-Euler scheme: the
+coupling and storage blocks of the tangent matrix are proportional to
+<span class="math notranslate nohighlight">\(1/\Delta t\)</span>. The time step may change during a computation
+(<code class="docutils literal notranslate"><span class="pre">update_dt=True</span></code>, or successive calls to
+<a class="reference internal" href="generated/fedoo.problem.NonLinear.nlsolve.html#fedoo.problem.NonLinear.nlsolve" title="fedoo.problem.NonLinear.nlsolve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">nlsolve()</span></code></a>): the prediction of an increment
+then uses the matrix assembled with the new time step. With a rate-dependent
+skeleton law, the tangent of the law itself is only updated by the first
+Newton-Raphson iteration.</p>
 </section>
 <section id="sign-conventions">
 <h2>Sign conventions<a class="headerlink" href="#sign-conventions" title="Link to this heading"></a></h2>
