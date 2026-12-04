@@ -1,0 +1,733 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermo-mechanical analysis &mdash; Fedoo 1.2.0 (dev)</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=26864b79" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=6efca38a"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Problem (fedoo.problem)" href="problem.html" />
+    <link rel="prev" title="fedoo.time.TimeEvolution.kind" href="generated/fedoo.time.TimeEvolution.kind.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #24445C" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/fedoo_logos_ss_fond.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<p style="padding: 0.5em 1.618em; margin-bottom: 0;">
+  <a href="https://3mah.github.io/" style="color: #d9d9d9; font-weight: bold; text-decoration: none;">
+    &larr; Back to 3MAH
+  </a>
+</p>
+<hr style="border-color: #4e4e4e; margin: 0.5em 1.618em;">
+
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="assembly.html">Class Assembly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Thermo-mechanical analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#quick-start">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#theory">Theory</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#assumptions-and-notation">Assumptions and notation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#local-equations-in-small-strain">Local equations in small strain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#heat-of-an-increment">Heat of an increment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#weak-forms">Weak forms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#boundary-conditions">Boundary conditions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#discrete-system">Discrete system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#time-integration">Time integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#finite-strain">Finite strain</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#material">Material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#uncoupled-and-staggered-analyses">Uncoupled and staggered analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#thermal-shocks-and-the-lumped-capacity">Thermal shocks and the lumped capacity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#field-convergence">Field convergence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#validation">Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#current-limits">Current limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#examples">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="boundary_conditions.html">Boundary conditions and constraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="poromechanics.html">Poromechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="post_processing.html">Post-Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="heterogeneous.html">Heterogeneous structures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_problems.html">Define user problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/index.html">Examples</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #24445C" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">fedoo</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Thermo-mechanical analysis</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/thermomechanical.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="thermo-mechanical-analysis">
+<h1>Thermo-mechanical analysis<a class="headerlink" href="#thermo-mechanical-analysis" title="Link to this heading"></a></h1>
+<p>fedoo solves the equilibrium of a solid and its heat equation together
+(monolithic coupling). The unknowns are the displacement
+<span class="math notranslate nohighlight">\(\mathbf{u}\)</span> and the absolute temperature <span class="math notranslate nohighlight">\(T\)</span> (variable
+<code class="docutils literal notranslate"><span class="pre">Temp</span></code>). The coupling goes both ways:</p>
+<ul class="simple">
+<li><p>the temperature changes the stress (thermal expansion, temperature
+dependent behaviour);</p></li>
+<li><p>the deformation produces or absorbs heat (thermoelastic effect, dissipation
+of an inelastic law).</p></li>
+</ul>
+<p>The thermo-mechanical constitutive laws are those of Simcoon
+(<code class="docutils literal notranslate"><span class="pre">simcoon.umat_T</span></code>), served by
+<a class="reference internal" href="generated/fedoo.constitutivelaw.SimcoonThermoMechanical.html#fedoo.constitutivelaw.SimcoonThermoMechanical" title="fedoo.constitutivelaw.SimcoonThermoMechanical"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.constitutivelaw.SimcoonThermoMechanical</span></code></a>. Coupled analysis
+supports 3D and plane-strain solids, in small or finite strain.</p>
+<section id="quick-start">
+<h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<p>A coupled problem sums the mechanical and thermal weak forms with the <strong>same
+material instance</strong>. The following script heats the free end of a clamped
+bar:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
+
+<span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"2Dplane"</span><span class="p">)</span>  <span class="c1"># plane strain</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">rectangle_mesh</span><span class="p">(</span><span class="n">nx</span><span class="o">=</span><span class="mi">21</span><span class="p">,</span> <span class="n">ny</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">x_max</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">y_max</span><span class="o">=</span><span class="mf">0.004</span><span class="p">)</span>
+
+<span class="n">rho</span><span class="p">,</span> <span class="n">cp</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">T0</span> <span class="o">=</span> <span class="mf">2700.0</span><span class="p">,</span> <span class="mf">900.0</span><span class="p">,</span> <span class="mf">70e9</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">23e-6</span><span class="p">,</span> <span class="mf">180.0</span><span class="p">,</span> <span class="mf">293.15</span>
+<span class="n">material</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">SimcoonThermoMechanical</span><span class="p">(</span>
+    <span class="s2">"ELISO"</span><span class="p">,</span> <span class="p">[</span><span class="n">rho</span><span class="p">,</span> <span class="n">cp</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">alpha</span><span class="p">],</span> <span class="n">thermal_conductivity</span><span class="o">=</span><span class="n">k</span>
+<span class="p">)</span>
+<span class="n">wf</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="n">material</span><span class="p">)</span> <span class="o">+</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">HeatEquation</span><span class="p">(</span><span class="n">material</span><span class="p">)</span>
+<span class="n">assembly</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">mesh</span><span class="p">)</span>
+
+<span class="n">pb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">NonLinear</span><span class="p">(</span><span class="n">assembly</span><span class="p">)</span>
+<span class="n">pb</span><span class="o">.</span><span class="n">set_time_integrator</span><span class="p">(</span><span class="n">fd</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">FIRST_ORDER</span><span class="p">,</span> <span class="n">fd</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">BackwardEuler</span><span class="p">())</span>
+<span class="n">pb</span><span class="o">.</span><span class="n">set_dof</span><span class="p">(</span><span class="s2">"Temp"</span><span class="p">,</span> <span class="n">T0</span><span class="p">)</span>  <span class="c1"># initial temperature, in kelvin</span>
+
+<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">,</span> <span class="s2">"Temp"</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">start_value</span><span class="o">=</span><span class="n">T0</span><span class="p">)</span>
+<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">,</span> <span class="s2">"Temp"</span><span class="p">,</span> <span class="n">T0</span> <span class="o">+</span> <span class="mi">50</span><span class="p">,</span> <span class="n">start_value</span><span class="o">=</span><span class="n">T0</span><span class="p">)</span>
+
+<span class="n">pb</span><span class="o">.</span><span class="n">nlsolve</span><span class="p">(</span><span class="n">dt</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">tmax</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">update_dt</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">temperature</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_temp</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Four points are specific to a coupled problem:</p>
+<ul class="simple">
+<li><p><strong>One assembly.</strong> Mechanics and heat must be assembled together: call
+<code class="docutils literal notranslate"><span class="pre">fd.Assembly.create</span></code> on the summed weak form. The two weak forms then
+share the Gauss-point state of the material, which carries the coupling
+terms. The same coupled material in two assemblies created separately and
+then added raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Heat and mechanics with two different
+materials (a mechanical law and plain <code class="docutils literal notranslate"><span class="pre">ThermalProperties</span></code> for instance)
+remain possible: the problem is then solved without coupling terms and a
+<code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> says so.</p></li>
+<li><p><strong>Kelvin.</strong> The temperature field and <code class="docutils literal notranslate"><span class="pre">reference_temperature</span></code> are
+absolute temperatures in kelvin, never degrees Celsius: the heat produced
+by the deformation is proportional to the absolute temperature. They must
+stay strictly positive. A nonpositive initial temperature raises
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>; a nonpositive Newton iterate is a failed increment and the
+time step is reduced.</p></li>
+<li><p><strong>Initial temperature.</strong> It is mandatory: without
+<code class="docutils literal notranslate"><span class="pre">pb.set_dof(&quot;Temp&quot;,</span> <span class="pre">T0)</span></code> the initialization raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. A
+prescribed temperature takes <code class="docutils literal notranslate"><span class="pre">start_value</span></code>, otherwise its ramp starts
+from zero.</p></li>
+<li><p><strong>Time integrator.</strong> The heat equation is transient:
+<code class="docutils literal notranslate"><span class="pre">FIRST_ORDER</span></code>/<code class="docutils literal notranslate"><span class="pre">BackwardEuler</span></code> must be attached to the problem, and the
+time is a physical time.</p></li>
+</ul>
+<p>The example <a class="reference internal" href="examples/thermal/thermomechanical_monolithic.html#sphx-glr-examples-thermal-thermomechanical-monolithic-py"><span class="std std-ref">Monolithic thermo-mechanical coupling: heated bar</span></a>
+is the complete version of this script, with its results.</p>
+</section>
+<section id="theory">
+<h2>Theory<a class="headerlink" href="#theory" title="Link to this heading"></a></h2>
+<section id="assumptions-and-notation">
+<h3>Assumptions and notation<a class="headerlink" href="#assumptions-and-notation" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Stresses and strains are positive in tension. Voigt order is
+<code class="docutils literal notranslate"><span class="pre">XX,</span> <span class="pre">YY,</span> <span class="pre">ZZ,</span> <span class="pre">XY,</span> <span class="pre">XZ,</span> <span class="pre">YZ</span></code>.</p></li>
+<li><p>Heat is conducted by Fourier’s law with a constant conductivity. There is
+no volumetric heat source other than the one of the material.</p></li>
+<li><p>Densities, capacities and heat sources are per unit <em>reference</em> volume.</p></li>
+</ul>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 50.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>fedoo</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathbf{u}\)</span></p></td>
+<td><p>displacement</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DispX</span></code>, <code class="docutils literal notranslate"><span class="pre">DispY</span></code>, <code class="docutils literal notranslate"><span class="pre">DispZ</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(T\)</span></p></td>
+<td><p>absolute temperature</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Temp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T_{\mathrm{ref}}\)</span></p></td>
+<td><p>stress-free temperature</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reference_temperature</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\rho\)</span>, <span class="math notranslate nohighlight">\(c_\sigma\)</span></p></td>
+<td><p>density, specific heat at constant stress</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">props[0]</span></code>, <code class="docutils literal notranslate"><span class="pre">props[1]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\boldsymbol{\alpha}\)</span></p></td>
+<td><p>thermal expansion tensor</p></td>
+<td><p>properties of the law</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mathbf{k}\)</span></p></td>
+<td><p>thermal conductivity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">thermal_conductivity</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\eta\)</span></p></td>
+<td><p>entropy per unit volume</p></td>
+<td><p>kept by the law</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(r\)</span></p></td>
+<td><p>heat source per unit volume</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;HeatSource&quot;]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="local-equations-in-small-strain">
+<h3>Local equations in small strain<a class="headerlink" href="#local-equations-in-small-strain" title="Link to this heading"></a></h3>
+<p><strong>Equilibrium and stress.</strong> The stress balances the external loads,
+<span class="math notranslate nohighlight">\(\mathrm{div}\,\boldsymbol{\sigma} = \mathbf{0}\)</span> (plus inertia in
+dynamics), and it is given by the law from the strain, the temperature and
+the internal variables. For a thermoelastic law of stiffness
+<span class="math notranslate nohighlight">\(\mathbf{L}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol{\sigma} = \mathbf{L} : \big( \boldsymbol{\varepsilon}
+- \boldsymbol{\alpha}\, (T - T_{\mathrm{ref}}) \big).\]</div>
+<p><strong>Entropy.</strong> The laws derive from a Gibbs energy, whose temperature
+derivative is the entropy. For a thermoelastic law,</p>
+<div class="math notranslate nohighlight">
+\[\eta = \rho c_\sigma \ln \frac{T}{T_{\mathrm{ref}}}
++ \boldsymbol{\alpha} : \boldsymbol{\sigma}.\]</div>
+<p>The first term is the heat stored by the capacity, the second one is the
+thermoelastic coupling: it is the same tensor <span class="math notranslate nohighlight">\(\boldsymbol{\alpha}\)</span>
+that expands the solid and that makes the deformation exchange heat. The
+capacity <span class="math notranslate nohighlight">\(c_\sigma\)</span> (<code class="docutils literal notranslate"><span class="pre">props[1]</span></code>) is the one at constant stress,
+<span class="math notranslate nohighlight">\(T\, \partial\eta/\partial T\)</span> at fixed stress. At fixed strain the
+capacity is lower,</p>
+<div class="math notranslate nohighlight">
+\[\rho c_\varepsilon = \rho c_\sigma - T\, \boldsymbol{\alpha} : \mathbf{L}
+: \boldsymbol{\alpha},\]</div>
+<p>that is <span class="math notranslate nohighlight">\(\rho c_\sigma - 9 K \alpha^2 T\)</span> for an isotropic solid of bulk
+modulus <span class="math notranslate nohighlight">\(K\)</span> and linear expansion <span class="math notranslate nohighlight">\(\alpha\)</span>. An inelastic law adds
+the contribution of its internal variables to <span class="math notranslate nohighlight">\(\eta\)</span>.</p>
+<p><strong>Heat equation.</strong> With the heat flux of Fourier’s law,
+<span class="math notranslate nohighlight">\(\mathbf{q} = -\mathbf{k}\, \nabla T\)</span>, and the dissipation
+<span class="math notranslate nohighlight">\(\mathcal{D} \geq 0\)</span> of an inelastic law, the balance of entropy reads</p>
+<div class="math notranslate nohighlight">
+\[T \dot\eta = \mathcal{D} - \mathrm{div}\,\mathbf{q}.\]</div>
+<p>For the thermoelastic law this is the usual heat equation with one more
+term, the thermoelastic source:</p>
+<div class="math notranslate nohighlight">
+\[\rho c_\sigma \dot T = \mathrm{div}(\mathbf{k}\, \nabla T)
+- T\, \boldsymbol{\alpha} : \dot{\boldsymbol{\sigma}}.\]</div>
+<p>fedoo writes it as a conduction problem with a heat source given by the law,</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{div}\,\mathbf{q} = r, \qquad r = \mathcal{D} - T \dot\eta.\]</div>
+<p>The source <span class="math notranslate nohighlight">\(r\)</span> <em>includes the thermal storage</em>: the heat equation of a
+coupled material has no separate capacity term.</p>
+<p><strong>What the coupling does.</strong> Without conduction and without dissipation,
+<span class="math notranslate nohighlight">\(\dot\eta = 0\)</span>: an elastic solid loaded quickly changes temperature at
+constant entropy. A tensile stress cools it, a compressive stress heats it
+(Kelvin’s formula, for an isotropic solid):</p>
+<div class="math notranslate nohighlight">
+\[\Delta T \approx -\frac{T\, \alpha\, \Delta(\mathrm{tr}\,\boldsymbol{\sigma})}
+{\rho c_\sigma}.\]</div>
+<p>The effect is small for metals (a fraction of a kelvin under elastic
+loading), which is why the problem is often solved one way only (see
+<a class="reference internal" href="#uncoupled-and-staggered-analyses">Uncoupled and staggered analyses</a>). It is not small when the law
+dissipates: plasticity, viscoelasticity and phase transformation turn
+mechanical work into heat through <span class="math notranslate nohighlight">\(\mathcal{D}\)</span>.</p>
+<p>A coupled problem is nonlinear even with a linear elastic law in small
+strain, because the source is proportional to <span class="math notranslate nohighlight">\(T\)</span>.</p>
+</section>
+<section id="heat-of-an-increment">
+<h3>Heat of an increment<a class="headerlink" href="#heat-of-an-increment" title="Link to this heading"></a></h3>
+<p>The law integrates the source over the time increment. Simcoon returns the
+heat of the increment,</p>
+<div class="math notranslate nohighlight">
+\[R = \Delta\gamma - \bar T\, (\eta_{n+1} - \eta_n), \qquad
+\bar T = \frac{T_{n+1} - T_n}{\ln (T_{n+1} / T_n)},\]</div>
+<p>with <span class="math notranslate nohighlight">\(\Delta\gamma\)</span> the dissipation of the increment and
+<span class="math notranslate nohighlight">\(\bar T\)</span> the logarithmic mean of the temperatures at its two ends.
+fedoo uses the rate <span class="math notranslate nohighlight">\(r = R / \Delta t\)</span>. This discretization has three
+properties:</p>
+<ul class="simple">
+<li><p>the heat stored by a stress-free increment is exactly
+<span class="math notranslate nohighlight">\(\rho c_\sigma (T_{n+1} - T_n)\)</span>, whatever its size: conduction
+conserves the energy;</p></li>
+<li><p>an adiabatic elastic increment keeps the entropy, and a closed elastic
+cycle returns to its initial temperature;</p></li>
+<li><p>in dynamics, the energy balance of the coupled problem converges at second
+order in the time step.</p></li>
+</ul>
+<p>The exactness of the stored heat relies on a capacity <span class="math notranslate nohighlight">\(c_\sigma\)</span> that
+does not depend on the temperature, which is the case of the Simcoon laws.</p>
+</section>
+<section id="weak-forms">
+<h3>Weak forms<a class="headerlink" href="#weak-forms" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(\delta\mathbf{u}\)</span> and <span class="math notranslate nohighlight">\(\delta T\)</span> are the test fields. In small
+strain,</p>
+<div class="math notranslate nohighlight">
+\[\int_\Omega \boldsymbol{\sigma} : \delta\boldsymbol{\varepsilon}\; dV
+= W_{\mathrm{ext}}(\delta\mathbf{u}),\]</div>
+<div class="math notranslate nohighlight">
+\[\int_\Omega \nabla\delta T \cdot \mathbf{k}\, \nabla T\; dV
+- \int_\Omega \delta T\; r\; dV
+= -\int_{\partial\Omega} \delta T\; \mathbf{q} \cdot \mathbf{n}\; dA.\]</div>
+<p>The first equation is <a class="reference internal" href="generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><code class="xref py py-class docutils literal notranslate"><span class="pre">StressEquilibrium</span></code></a>, the
+second one <a class="reference internal" href="generated/fedoo.weakform.HeatEquation.html#fedoo.weakform.HeatEquation" title="fedoo.weakform.HeatEquation"><code class="xref py py-class docutils literal notranslate"><span class="pre">HeatEquation</span></code></a>. The law is evaluated
+once per Gauss point and gives <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}\)</span> to the first and
+<span class="math notranslate nohighlight">\(r\)</span> to the second.</p>
+</section>
+<section id="boundary-conditions">
+<h3>Boundary conditions<a class="headerlink" href="#boundary-conditions" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Prescribed temperature</strong>: a <code class="docutils literal notranslate"><span class="pre">Dirichlet</span></code> condition on <code class="docutils literal notranslate"><span class="pre">Temp</span></code>, with
+<code class="docutils literal notranslate"><span class="pre">start_value</span></code> equal to the temperature at the start of the analysis.</p></li>
+<li><p><strong>Insulated face</strong>: zero flux is the natural condition of the heat
+equation. Nothing has to be prescribed.</p></li>
+<li><p><strong>Prescribed heat flux</strong>: the right-hand side of the heat equation is the
+heat entering the domain per unit time. A <code class="docutils literal notranslate"><span class="pre">Neumann</span></code> value on <code class="docutils literal notranslate"><span class="pre">Temp</span></code> is
+therefore a nodal heat inflow, positive when it heats the solid.</p></li>
+<li><p><strong>Mechanical conditions</strong> are those of any mechanical problem.</p></li>
+</ul>
+</section>
+<section id="discrete-system">
+<h3>Discrete system<a class="headerlink" href="#discrete-system" title="Link to this heading"></a></h3>
+<p>With <span class="math notranslate nohighlight">\(\mathbf{u} = \mathbf{N}_u \mathbf{U}\)</span>,
+<span class="math notranslate nohighlight">\(T = \mathbf{N}_T \mathbf{\Theta}\)</span>,
+<span class="math notranslate nohighlight">\(\boldsymbol{\varepsilon} = \mathbf{B}\mathbf{U}\)</span> and
+<span class="math notranslate nohighlight">\(\nabla T = \mathbf{G}\mathbf{\Theta}\)</span>, each Newton-Raphson iteration
+solves</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix}
+\mathbf{K}_{uu} &amp; \mathbf{K}_{uT} \\
+\mathbf{K}_{Tu} &amp; \mathbf{K}_{TT}
+\end{bmatrix}
+\begin{bmatrix} d\mathbf{U} \\ d\mathbf{\Theta} \end{bmatrix}
+= -
+\begin{bmatrix} \mathbf{R}_u \\ \mathbf{R}_T \end{bmatrix},\end{split}\]</div>
+<p>where the four blocks come from the four tangent operators of the law:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{K}_{uu} = \int \mathbf{B}^T
+\frac{\partial\boldsymbol{\sigma}}{\partial\boldsymbol{\varepsilon}}
+\mathbf{B}\; dV, \qquad
+\mathbf{K}_{uT} = \int \mathbf{B}^T
+\frac{\partial\boldsymbol{\sigma}}{\partial T} \mathbf{N}_T\; dV,\]</div>
+<div class="math notranslate nohighlight">
+\[\mathbf{K}_{Tu} = -\int \mathbf{N}_T^T
+\frac{\partial r}{\partial\boldsymbol{\varepsilon}} \mathbf{B}\; dV, \qquad
+\mathbf{K}_{TT} = \int \mathbf{G}^T \mathbf{k}\, \mathbf{G}\; dV
+- \int \mathbf{N}_T^T \frac{\partial r}{\partial T} \mathbf{N}_T\; dV.\]</div>
+<p>For the thermoelastic law,
+<span class="math notranslate nohighlight">\(\partial\boldsymbol{\sigma}/\partial T = -\mathbf{L} :
+\boldsymbol{\alpha}\)</span> and <span class="math notranslate nohighlight">\(\partial r/\partial\boldsymbol{\varepsilon}
+\approx -(\bar T/\Delta t)\, \mathbf{L} : \boldsymbol{\alpha}\)</span>: the two
+coupling blocks carry the same operator with different factors, and the
+storage <span class="math notranslate nohighlight">\(\rho c_\sigma / \Delta t\)</span> sits in
+<span class="math notranslate nohighlight">\(-\partial r/\partial T\)</span>.</p>
+<p><strong>The system is not symmetric.</strong> Both coupling blocks are assembled, and the
+weak forms of a coupled material set <code class="docutils literal notranslate"><span class="pre">assume_sym</span></code> to <code class="docutils literal notranslate"><span class="pre">False</span></code>. Requesting
+a symmetric assembly raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+<p><strong>Tangent of the law.</strong> The four operators are used as Simcoon supplies them
+(<code class="docutils literal notranslate"><span class="pre">tangent_mode</span></code>: 0 elastic, 1 continuum, 2 algorithmic, the default). They
+are checked against finite differences of the residual for the elastic and
+elastoplastic laws.</p>
+</section>
+<section id="time-integration">
+<h3>Time integration<a class="headerlink" href="#time-integration" title="Link to this heading"></a></h3>
+<p>The transient heat equation is declared on the problem with
+<code class="docutils literal notranslate"><span class="pre">pb.set_time_integrator(fd.time.FIRST_ORDER,</span> <span class="pre">fd.time.BackwardEuler())</span></code>. The
+law owns the local discretization: it receives the strain and temperature
+increments and the time step, and returns the heat of the increment
+described above. A trial evaluation always starts from the committed state;
+when an increment is rejected, the local response is rebuilt for the time
+step of the retry.</p>
+<p>Mechanics is static by default. Undamped Newmark dynamics (the endpoint
+scheme) can be combined with the thermal solve.</p>
+</section>
+<section id="finite-strain">
+<h3>Finite strain<a class="headerlink" href="#finite-strain" title="Link to this heading"></a></h3>
+<p>Select either mechanical formulation; the heat equation is integrated on the
+reference configuration:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mechanical</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="n">material</span><span class="p">,</span> <span class="n">nlgeom</span><span class="o">=</span><span class="s2">"UL"</span><span class="p">)</span>  <span class="c1"># or "TL"</span>
+<span class="n">heat</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">HeatEquation</span><span class="p">(</span><span class="n">material</span><span class="p">)</span>
+<span class="n">assembly</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">mechanical</span> <span class="o">+</span> <span class="n">heat</span><span class="p">,</span> <span class="n">mesh</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Law.</strong> The law runs under Simcoon’s total form for both mechanical
+formulations. With <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> the deformation gradient and
+<span class="math notranslate nohighlight">\(\mathbf{U}\)</span> its right stretch, it works on the material logarithmic
+strain <span class="math notranslate nohighlight">\(\ln \mathbf{U}\)</span> and its conjugate stress:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{T} = \mathbf{L} : \big( \ln \mathbf{U}
+- \boldsymbol{\alpha}\, (T - T_{\mathrm{ref}}) \big).\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">ELISO</span></code> is then the Hencky model, and <code class="docutils literal notranslate"><span class="pre">alpha</span></code> is a <em>logarithmic</em>
+expansion coefficient: a free expansion stretches the solid by
+<span class="math notranslate nohighlight">\(\exp(\alpha\, \Delta T)\)</span>. The mapping from the logarithmic strain is
+total: it handles anisotropic elasticity and stresses that are not coaxial
+with the strain, and it does not depend on a corotational history. Simcoon
+returns <span class="math notranslate nohighlight">\(d\mathbf{S}/d\mathbf{E}\)</span>, <span class="math notranslate nohighlight">\(d\mathbf{S}/dT\)</span> and
+<span class="math notranslate nohighlight">\(dr/d\mathbf{E}\)</span> at fixed deformation gradient, converted for UL
+mechanics. The anisotropy axes are those of the global frame and are not
+convected.</p>
+<p><strong>Heat equation.</strong> The conductivity <span class="math notranslate nohighlight">\(\mathbf{k}\)</span> is a constant scalar
+or symmetric positive-semidefinite tensor, given in the current global axes:
+the spatial flux is <span class="math notranslate nohighlight">\(\mathbf{q} = -\mathbf{k}\, \nabla_x T\)</span>. Its Piola
+transform <span class="math notranslate nohighlight">\(\mathbf{Q} = J \mathbf{F}^{-1} \mathbf{q}\)</span> gives the
+conductivity of the reference configuration,</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{Q} = -\mathbf{K}_0\, \nabla_X T, \qquad
+\mathbf{K}_0 = J\, \mathbf{F}^{-1}\, \mathbf{k}\, \mathbf{F}^{-T},\]</div>
+<p>and the weak form is</p>
+<div class="math notranslate nohighlight">
+\[\int_{\Omega_0} \nabla_X \delta T \cdot \mathbf{K}_0\, \nabla_X T\; dV
+- \int_{\Omega_0} \delta T\; r\; dV
+= -\int_{\partial\Omega_0} \delta T\; \mathbf{Q} \cdot \mathbf{N}\; dA.\]</div>
+<p>The heat source and the density are per unit reference volume: the density
+does not have to be updated as the body deforms, and mechanical inertia uses
+the reference mass too. The derivative of <span class="math notranslate nohighlight">\(\mathbf{K}_0\)</span> with respect
+to the deformation contributes to the temperature-displacement block. When
+the assembly is shared with UL mechanics, the reference gradients and the
+reference quadrature measure are rebuilt from <span class="math notranslate nohighlight">\(\mathbf{F}\)</span>, without a
+second evaluation of the law. The TL and UL formulations assemble the same
+coupled system.</p>
+<p><strong>Options of the heat equation.</strong> With a thermo-mechanical material,
+<code class="docutils literal notranslate"><span class="pre">HeatEquation(nlgeom=None)</span></code> (the default) follows the mechanical geometry
+and uses the reference form when finite strain is active. <code class="docutils literal notranslate"><span class="pre">True</span></code> is an
+alias for <code class="docutils literal notranslate"><span class="pre">&quot;TL&quot;</span></code>. A fixed-geometry heat equation (<code class="docutils literal notranslate"><span class="pre">nlgeom=False</span></code>) is
+rejected in a coupled finite-strain solid. An uncoupled thermal material
+keeps the heat equation of the small-strain case unless <code class="docutils literal notranslate"><span class="pre">nlgeom=&quot;TL&quot;</span></code> is
+given: it is written on the reference configuration, with the conductivity
+and the capacity of the undeformed body, so the deformation does not change
+the conduction. Sharing an assembly with TL or UL mechanics gives the same
+system. A heat-only problem can also use a prescribed deformation gradient
+in <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;F&quot;]</span></code>.</p>
+</section>
+</section>
+<section id="material">
+<h2>Material<a class="headerlink" href="#material" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">props</span></code> are the <em>thermal</em> UMAT properties, not the mechanical UMAT layout:
+the first two are always the reference density and the specific heat at
+constant stress, followed by the properties of the law. Every law of
+<code class="docutils literal notranslate"><span class="pre">umat_T</span></code> is accepted (ELISO, ELIST, ELORT, EPICP, EPKCP, EPJCK, ZENER,
+ZENNK, PRONK and the shape memory alloy laws); Simcoon checks the layout. For
+the elastic laws:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 83.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Law</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">props</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ELISO</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rho,</span> <span class="pre">c_p,</span> <span class="pre">E,</span> <span class="pre">nu,</span> <span class="pre">alpha</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>ELIST</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rho,</span> <span class="pre">c_p,</span> <span class="pre">axis,</span> <span class="pre">EL,</span> <span class="pre">ET,</span> <span class="pre">nuTL,</span> <span class="pre">nuTT,</span> <span class="pre">GLT,</span> <span class="pre">alphaL,</span> <span class="pre">alphaT</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>ELORT</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rho,</span> <span class="pre">c_p,</span> <span class="pre">Ex,</span> <span class="pre">Ey,</span> <span class="pre">Ez,</span> <span class="pre">nuxy,</span> <span class="pre">nuxz,</span> <span class="pre">nuyz,</span> <span class="pre">Gxy,</span> <span class="pre">Gxz,</span> <span class="pre">Gyz,</span> <span class="pre">alphax,</span> <span class="pre">alphay,</span>
+<span class="pre">alphaz</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>ELISO uses one state variable; the other laws require an explicit
+<code class="docutils literal notranslate"><span class="pre">n_statev</span></code>. The expansion of a law is given by its principal coefficients in
+the material axes of the law, which are the global axes: see the limits below.
+The native elastic laws of fedoo (<code class="docutils literal notranslate"><span class="pre">ElasticIsotrop</span></code>, <code class="docutils literal notranslate"><span class="pre">ElasticOrthotropic</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ElasticAnisotropic</span></code>, <code class="docutils literal notranslate"><span class="pre">CompositeUD</span></code>) are purely mechanical and carry no
+thermal coupling. A general anisotropic stiffness (21 constants) and a coupled
+unidirectional ply are not available yet.</p>
+<p><strong>Reference temperature.</strong> Simcoon takes the temperature of each point at
+initialization as the stress-free reference. Give <code class="docutils literal notranslate"><span class="pre">reference_temperature</span></code>
+(in kelvin) to set another one: a body initialized at a different temperature
+is then stressed if it cannot expand.</p>
+<p><strong>Conductivity.</strong> <code class="docutils literal notranslate"><span class="pre">thermal_conductivity</span></code> is given to the material and not
+in <code class="docutils literal notranslate"><span class="pre">props</span></code>: the law returns a local heat balance, not a heat flux.</p>
+</section>
+<section id="uncoupled-and-staggered-analyses">
+<h2>Uncoupled and staggered analyses<a class="headerlink" href="#uncoupled-and-staggered-analyses" title="Link to this heading"></a></h2>
+<p>The coupled material can also be used with a mechanical weak form alone and a
+prescribed temperature in <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;Temp&quot;]</span></code>, or with a heat equation
+alone. A separate thermal-only problem can provide the temperature field or
+its nodal history. The transfer of the history and the synchronization of
+independent problems remain user-managed; there is no staggered driver yet.
+The example
+<a class="reference internal" href="examples/thermal/thermomechanical_weak_coupling_3d.html#sphx-glr-examples-thermal-thermomechanical-weak-coupling-3d-py"><span class="std std-ref">Weakly coupled thermo-mechanical analysis of a gyroid lattice</span></a>
+advances a thermal and a mechanical problem increment by increment.</p>
+<p><a class="reference internal" href="generated/fedoo.constitutivelaw.ThermalProperties.html#fedoo.constitutivelaw.ThermalProperties" title="fedoo.constitutivelaw.ThermalProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThermalProperties</span></code></a> (conductivity, specific
+heat, density) is the material of a heat equation solved alone or next to an
+uncoupled mechanical law.</p>
+</section>
+<section id="thermal-shocks-and-the-lumped-capacity">
+<h2>Thermal shocks and the lumped capacity<a class="headerlink" href="#thermal-shocks-and-the-lumped-capacity" title="Link to this heading"></a></h2>
+<p>The coupled law integrates its heat storage at the Gauss points: the capacity
+matrix is consistent, and backward Euler then violates the discrete maximum
+principle when the time step is smaller than</p>
+<div class="math notranslate nohighlight">
+\[\Delta t &lt; \frac{\rho c \, h^2}{6 k}\]</div>
+<p>with <span class="math notranslate nohighlight">\(h\)</span> the element size (mesh Fourier number
+<span class="math notranslate nohighlight">\(k \Delta t / (\rho c h^2) &lt; 1/6\)</span>). Next to a suddenly heated face the
+temperature drops below its initial value, by up to 28 % of the jump on
+<code class="docutils literal notranslate"><span class="pre">quad4</span></code> and <code class="docutils literal notranslate"><span class="pre">hex8</span></code> elements, and the thermal stress has the wrong sign
+there. Use a larger time step, a finer mesh near the face, or a lumped
+capacity:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">heat</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">HeatEquation</span><span class="p">(</span><span class="n">material</span><span class="p">,</span> <span class="n">lumped_capacity</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The option adds <span class="math notranslate nohighlight">\((\mathbf{M}_L - \mathbf{M}_C)(T - T_n)/\Delta t\)</span> to
+the heat equation, <span class="math notranslate nohighlight">\(\mathbf{M}_L\)</span> being the row-sum lumped and
+<span class="math notranslate nohighlight">\(\mathbf{M}_C\)</span> the consistent capacity matrix of the constant
+<span class="math notranslate nohighlight">\(\rho c_p\)</span> of the material (per unit reference volume in finite strain).
+The tangent matrix contains the same term, so Newton keeps its convergence.
+Uniform temperature increments are not affected.</p>
+<p>Only this constant part of the storage is lumped. Simcoon stores exactly
+<span class="math notranslate nohighlight">\(\rho c_p (T - T_n)\)</span> per increment, so the lumping is complete and a
+jump of any size does not undershoot on linear elements. The
+phase-dependent capacity of the shape memory alloy laws also keeps its
+consistent variation. Elements whose row sums are not all positive (<code class="docutils literal notranslate"><span class="pre">quad8</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hex20</span></code>, <code class="docutils literal notranslate"><span class="pre">tri6</span></code>, <code class="docutils literal notranslate"><span class="pre">tet10</span></code>) keep the consistent capacity and emit a
+<code class="docutils literal notranslate"><span class="pre">UserWarning</span></code>: quadratic elements already undershoot less (none above a
+Fourier number of 0.05).</p>
+<p>An uncoupled <a class="reference internal" href="generated/fedoo.weakform.HeatEquation.html#fedoo.weakform.HeatEquation" title="fedoo.weakform.HeatEquation"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.weakform.HeatEquation</span></code></a> is lumped by default
+(<code class="docutils literal notranslate"><span class="pre">lumped_capacity=False</span></code> selects the consistent capacity).</p>
+</section>
+<section id="field-convergence">
+<h2>Field convergence<a class="headerlink" href="#field-convergence" title="Link to this heading"></a></h2>
+<p>Displacement and temperature residuals have different units (forces and heat
+rates) and very different magnitudes: a single norm would let one field hide
+the other.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Fields</span></code> checks each field independently using:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">norm</span><span class="p">(</span><span class="n">residual_f</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">atol_f</span> <span class="o">+</span> <span class="n">rtol_f</span> <span class="o">*</span> <span class="n">reference_f</span>
+</pre></div>
+</div>
+<p>All fields must pass. The reference defaults to the norm of the reactions and
+applied loads of that field; a fixed nonnegative <code class="docutils literal notranslate"><span class="pre">reference</span></code> can be supplied
+per field. No arbitrary force scale of one is substituted by this criterion: a
+field without reaction nor load (an adiabatic temperature field for instance)
+has a zero reference, and a relative tolerance alone then raises
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: give that field an <code class="docutils literal notranslate"><span class="pre">atol</span></code> or a <code class="docutils literal notranslate"><span class="pre">reference</span></code>.</p>
+<p>An absolute tolerance depends on the units and on the problem, so prefer
+<code class="docutils literal notranslate"><span class="pre">rtol</span></code>. The residual of a field cannot go below the round-off of its
+assembled fluxes, about <code class="docutils literal notranslate"><span class="pre">1e-16</span> <span class="pre">*</span> <span class="pre">|A|</span> <span class="pre">|x|</span></code>; for the heat equation this level
+is proportional to the absolute temperature and to
+<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">L</span> <span class="pre">+</span> <span class="pre">rho</span> <span class="pre">c</span> <span class="pre">V</span> <span class="pre">/</span> <span class="pre">dt</span></code>, so it rises when the time step is cut. <code class="docutils literal notranslate"><span class="pre">Fields</span></code>
+counts a residual under <code class="docutils literal notranslate"><span class="pre">1e3</span></code> times machine precision times <code class="docutils literal notranslate"><span class="pre">|A|</span> <span class="pre">|x|</span></code> as
+converged, whatever <code class="docutils literal notranslate"><span class="pre">atol</span></code> and <code class="docutils literal notranslate"><span class="pre">rtol</span></code>.</p>
+<p>The maximum normalized field error must be below one; the scalar <code class="docutils literal notranslate"><span class="pre">tol</span></code> or
+<code class="docutils literal notranslate"><span class="pre">tol_nr</span></code> does not set the Fields residual threshold. It still bounds the
+residual of nonlinear constraints such as <code class="docutils literal notranslate"><span class="pre">MeanMotion</span></code>. <code class="docutils literal notranslate"><span class="pre">pb.nr_errors</span></code>
+reports the latest per-field errors.</p>
+<p>The default <code class="docutils literal notranslate"><span class="pre">Force</span></code> criterion is also evaluated field by field when the
+problem has displacement and temperature unknowns: the error is the largest of
+the two residual norms, each divided by the reactions and loads of its own
+field, and it is compared to <code class="docutils literal notranslate"><span class="pre">tol</span></code>. A field without reaction nor load takes a
+unit reference, as <code class="docutils literal notranslate"><span class="pre">Force</span></code> always did: <code class="docutils literal notranslate"><span class="pre">tol</span></code> is then an absolute tolerance
+for that field, and <code class="docutils literal notranslate"><span class="pre">Fields</span></code> with an explicit <code class="docutils literal notranslate"><span class="pre">atol</span></code> is the better choice.
+A field whose reactions vanish at the solution (free thermal expansion on
+isostatic supports) converges once its residual reaches the round-off level of
+the assembled fluxes.
+With other free unknowns (rotations, global DOFs) or an MPC mixing the two
+fields, <code class="docutils literal notranslate"><span class="pre">Force</span></code> keeps its single norm.
+Fields must cover every free DOF, including global DOFs, without overlaps.
+MPC forces are reduced before checking the master DOFs of each field. Constraints
+that mix fields with different units are not a supported convergence partition.</p>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pb.get_temp()</span></code> returns the nodal temperature and <code class="docutils literal notranslate"><span class="pre">pb.get_disp()</span></code> the
+displacement.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;Stress&quot;]</span></code> is the Cauchy stress and <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;Strain&quot;]</span></code>
+the strain (logarithmic in finite strain) at the Gauss points;
+<code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;Temp&quot;]</span></code> is the temperature there.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;HeatSourceConverged&quot;]</span></code> is the heat source <span class="math notranslate nohighlight">\(r\)</span> of the
+last converged increment, storage included, per unit reference volume.
+<code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;HeatSource&quot;]</span></code> is the working value of the solver: after an
+increment is accepted it holds the source of a null step.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;Wm&quot;]</span></code> and <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;Wt&quot;]</span></code> are the mechanical and
+thermal works kept by Simcoon, <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;Statev&quot;]</span></code> the state
+variables of the law.</p></li>
+<li><p>In finite strain, <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;HeatFlux&quot;]</span></code> and
+<code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;ReferenceHeatFlux&quot;]</span></code> are the spatial heat flux
+<span class="math notranslate nohighlight">\(\mathbf{q}\)</span> and its reference counterpart <span class="math notranslate nohighlight">\(\mathbf{Q}\)</span>.</p></li>
+</ul>
+</section>
+<section id="validation">
+<h2>Validation<a class="headerlink" href="#validation" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The four tangent blocks against finite differences of the residual, in
+small strain, TL and UL, static and dynamic, with a consistent or lumped
+capacity — <code class="docutils literal notranslate"><span class="pre">tests/test_thermomechanical.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tests/test_thermomechanical_finite_strain.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tests/test_thermomechanical_lumped_capacity.py</span></code>;</p></li>
+<li><p>TL and UL assemble the same coupled system —
+<code class="docutils literal notranslate"><span class="pre">tests/test_thermomechanical_finite_strain.py</span></code>;</p></li>
+<li><p>transient conduction against the decay of a sine profile (first order in
+time), adiabatic cooling under uniaxial stress against Kelvin’s formula,
+steady conduction through a stretched bar —
+<code class="docutils literal notranslate"><span class="pre">tests/test_thermomechanical_analytical.py</span></code>;</p></li>
+<li><p>energy balance in dynamics: exact without expansion, second order in the
+time step with and without conduction —
+<code class="docutils literal notranslate"><span class="pre">tests/test_thermomechanical_analytical.py</span></code>;</p></li>
+<li><p>stress-free thermal expansion in small and finite strain, Hencky stress of
+<code class="docutils literal notranslate"><span class="pre">ELISO</span></code>, reference mass at finite volume change, rigid rotation —
+<code class="docutils literal notranslate"><span class="pre">tests/test_thermomechanical.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tests/test_thermomechanical_finite_strain.py</span></code>;</p></li>
+<li><p>thermal shock: no undershoot with the lumped capacity, undershoot of the
+consistent one below the Fourier bound —
+<code class="docutils literal notranslate"><span class="pre">tests/test_thermomechanical_lumped_capacity.py</span></code>.</p></li>
+</ul>
+</section>
+<section id="current-limits">
+<h2>Current limits<a class="headerlink" href="#current-limits" title="Link to this heading"></a></h2>
+<p>Static mechanics and undamped endpoint Newmark mechanics can be combined with
+the thermal solve. Plane stress, axisymmetry, incompressibility projections,
+damped coupled mechanics and generalized-alpha away from the endpoint are not
+yet supported. These modes raise explicit errors rather than silently dropping
+coupling terms. A staggered coupling driver remains a subsequent step. The
+thermo-mechanical coupling requires Simcoon 2.7.</p>
+<p>A coupled material runs in the global axes: <code class="docutils literal notranslate"><span class="pre">set_local_frame</span></code> raises
+<code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>, so an orthotropic or transversely isotropic law
+cannot be oriented yet. There is no coupling switch (the thermoelastic
+feedback of <code class="docutils literal notranslate"><span class="pre">umat_T</span></code> is always active), no volumetric heat source property
+(use nodal <code class="docutils literal notranslate"><span class="pre">Neumann</span></code> conditions on <code class="docutils literal notranslate"><span class="pre">Temp</span></code>), and the properties are uniform
+over the assembly.</p>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="examples/thermal/thermomechanical_monolithic.html#sphx-glr-examples-thermal-thermomechanical-monolithic-py"><span class="std std-ref">Monolithic thermo-mechanical coupling: heated bar</span></a> —
+monolithic coupling on a heated bar, in small or finite strain;</p></li>
+<li><p><a class="reference internal" href="examples/thermal/thermomechanical_weak_coupling_3d.html#sphx-glr-examples-thermal-thermomechanical-weak-coupling-3d-py"><span class="std std-ref">Weakly coupled thermo-mechanical analysis of a gyroid lattice</span></a> —
+staggered coupling of a thermal and a mechanical problem on a gyroid
+lattice;</p></li>
+<li><p><a class="reference internal" href="examples/thermal/thermal_conduction_2d.html#sphx-glr-examples-thermal-thermal-conduction-2d-py"><span class="std std-ref">Transient heat conduction in a 2D square</span></a> and
+<a class="reference internal" href="examples/thermal/thermal_conduction_3d.html#sphx-glr-examples-thermal-thermal-conduction-3d-py"><span class="std std-ref">Transient heat conduction in a gyroid lattice</span></a> — heat equation
+alone.</p></li>
+</ul>
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="generated/fedoo.constitutivelaw.SimcoonThermoMechanical.html#fedoo.constitutivelaw.SimcoonThermoMechanical" title="fedoo.constitutivelaw.SimcoonThermoMechanical"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.constitutivelaw.SimcoonThermoMechanical</span></code></a></p></li>
+<li><p><a class="reference internal" href="generated/fedoo.constitutivelaw.ThermalProperties.html#fedoo.constitutivelaw.ThermalProperties" title="fedoo.constitutivelaw.ThermalProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.constitutivelaw.ThermalProperties</span></code></a></p></li>
+<li><p><a class="reference internal" href="generated/fedoo.weakform.HeatEquation.html#fedoo.weakform.HeatEquation" title="fedoo.weakform.HeatEquation"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.weakform.HeatEquation</span></code></a></p></li>
+<li><p><a class="reference internal" href="generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.weakform.StressEquilibrium</span></code></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="generated/fedoo.time.TimeEvolution.kind.html" class="btn btn-neutral float-left" title="fedoo.time.TimeEvolution.kind" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="problem.html" class="btn btn-neutral float-right" title="Problem (fedoo.problem)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019, Etienne Prulière.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
