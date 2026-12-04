@@ -83,6 +83,8 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="poromechanics.html">Poromechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/index.html">Examples</a></li>
 </ul>
@@ -320,9 +322,13 @@ explicitly.</p></td>
 </section>
 <section id="internal-variants-and-compatibility-aliases">
 <h2>Internal variants and compatibility aliases<a class="headerlink" href="#internal-variants-and-compatibility-aliases" title="Link to this heading"></a></h2>
-<p>For new models, select the standard element and configure the weak form or
-its quadrature. The weak forms select the internal variants as needed.
-The compatibility aliases remain available for existing input.</p>
+<p>The reduced-integration elements keep the interpolation of their standard
+element with a lower default rule. Select one with <code class="docutils literal notranslate"><span class="pre">elm_type</span></code> in
+<code class="docutils literal notranslate"><span class="pre">Assembly.create</span></code> on a mesh of the standard element, e.g.
+<code class="docutils literal notranslate"><span class="pre">fd.Assembly.create(wf,</span> <span class="pre">mesh,</span> <span class="pre">elm_type=&quot;tet10r&quot;)</span></code> on a <code class="docutils literal notranslate"><span class="pre">tet10</span></code> mesh: the
+stiffness is then under-integrated while inertia and heat capacity keep the
+standard rule of the mesh element. The weak forms select the other internal
+variants as needed.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 22.0%" />
@@ -338,52 +344,59 @@ The compatibility aliases remain available for existing input.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tri3r</span></code>, <code class="docutils literal notranslate"><span class="pre">quad4r</span></code></p></td>
-<td><p>Mesh rule</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">tri3</span></code>, <code class="docutils literal notranslate"><span class="pre">quad4</span></code></p></td>
-<td><p>Center interpolation used by <code class="docutils literal notranslate"><span class="pre">ptri3sri</span></code> and <code class="docutils literal notranslate"><span class="pre">pquad4sri</span></code>. The classes
-declare one Gauss point. An assembly uses the mesh rule unless a count is
-set.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tri3r</span></code>, <code class="docutils literal notranslate"><span class="pre">tri6r</span></code>, <code class="docutils literal notranslate"><span class="pre">tet4r</span></code>, <code class="docutils literal notranslate"><span class="pre">tet10r</span></code></p></td>
+<td><p>1, 3, 1, 4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tri3</span></code>, <code class="docutils literal notranslate"><span class="pre">tri6</span></code>, <code class="docutils literal notranslate"><span class="pre">tet4</span></code>, <code class="docutils literal notranslate"><span class="pre">tet10</span></code></p></td>
+<td><p>Reduced integration of the stiffness on triangles and tetrahedra. These
+rules are exact for the linear elastic stiffness of a straight-sided
+element and leave no zero-energy mode, except <code class="docutils literal notranslate"><span class="pre">tri3r</span></code> in an
+axisymmetric model. <code class="docutils literal notranslate"><span class="pre">tri3r</span></code> is also the center interpolation of
+<code class="docutils literal notranslate"><span class="pre">ptri3sri</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hex8r</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quad4r</span></code></p></td>
+<td><p>Mesh rule</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">quad4</span></code></p></td>
+<td><p>Center interpolation used by <code class="docutils literal notranslate"><span class="pre">pquad4sri</span></code>. The class declares one
+Gauss point. An assembly uses the mesh rule unless a count is set.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hex8r</span></code></p></td>
 <td><p>1</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hex8</span></code></p></td>
 <td><p>Center interpolation used by <code class="docutils literal notranslate"><span class="pre">hex8sri</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tet10r</span></code>, <code class="docutils literal notranslate"><span class="pre">hex20r</span></code></p></td>
-<td><p>4, 14</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">tet10</span></code>, <code class="docutils literal notranslate"><span class="pre">hex20</span></code></p></td>
-<td><p>Existing names for standard interpolation with a lower default. For new
-models, use <code class="docutils literal notranslate"><span class="pre">tet10</span></code> or <code class="docutils literal notranslate"><span class="pre">hex20</span></code> with an explicit <code class="docutils literal notranslate"><span class="pre">n_elm_gp</span></code>.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hex20r</span></code></p></td>
+<td><p>14</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hex20</span></code></p></td>
+<td><p>Standard interpolation with a lower default rule.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quad4hourglass</span></code>, <code class="docutils literal notranslate"><span class="pre">hex8hourglass</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quad4hourglass</span></code>, <code class="docutils literal notranslate"><span class="pre">hex8hourglass</span></code></p></td>
 <td><p>1 in the weak form</p></td>
 <td><p>1 only</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">HourglassStiffness</span></code> terms in <code class="docutils literal notranslate"><span class="pre">StressEquilibriumRI</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quad4sri</span></code>, <code class="docutils literal notranslate"><span class="pre">hex8sri</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quad4sri</span></code>, <code class="docutils literal notranslate"><span class="pre">hex8sri</span></code></p></td>
 <td><p>4, 8</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">quad4</span></code>, <code class="docutils literal notranslate"><span class="pre">hex8</span></code></p></td>
 <td><p>Center interpolation for the auxiliary volumetric operators of
 <code class="docutils literal notranslate"><span class="pre">StressEquilibrium</span></code> with <code class="docutils literal notranslate"><span class="pre">incompressibility='sri'</span></code> or <code class="docutils literal notranslate"><span class="pre">'fbar'</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quad4md</span></code>, <code class="docutils literal notranslate"><span class="pre">hex8md</span></code>, <code class="docutils literal notranslate"><span class="pre">wed6md</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quad4md</span></code>, <code class="docutils literal notranslate"><span class="pre">hex8md</span></code>, <code class="docutils literal notranslate"><span class="pre">wed6md</span></code></p></td>
 <td><p>4, 8, 6</p></td>
 <td><p>Base rules with more than 1 Gauss point</p></td>
 <td><p>Constant mean-dilatation projection for <code class="docutils literal notranslate"><span class="pre">StressEquilibrium</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tri6md</span></code>, <code class="docutils literal notranslate"><span class="pre">tet10md</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tri6md</span></code>, <code class="docutils literal notranslate"><span class="pre">tet10md</span></code></p></td>
 <td><p>7, 15</p></td>
 <td><p>Base rules with more than 1 Gauss point</p></td>
 <td><p>Constant mean-dilatation projection for quadratic simplices in
 <code class="docutils literal notranslate"><span class="pre">StressEquilibrium</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quad8md</span></code>, <code class="docutils literal notranslate"><span class="pre">quad9md</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quad8md</span></code>, <code class="docutils literal notranslate"><span class="pre">quad9md</span></code></p></td>
 <td><p>9</p></td>
 <td><p>Base rules with more than 3 Gauss points</p></td>
 <td><p>Linear mean-dilatation projection for <code class="docutils literal notranslate"><span class="pre">StressEquilibrium</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hex20md</span></code>, <code class="docutils literal notranslate"><span class="pre">wed15md</span></code>, <code class="docutils literal notranslate"><span class="pre">wed18md</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hex20md</span></code>, <code class="docutils literal notranslate"><span class="pre">wed15md</span></code>, <code class="docutils literal notranslate"><span class="pre">wed18md</span></code></p></td>
 <td><p>27, 21, 21</p></td>
 <td><p>Base rules with more than 4 Gauss points</p></td>
 <td><p>Linear mean-dilatation projection for <code class="docutils literal notranslate"><span class="pre">StressEquilibrium</span></code>.</p></td>

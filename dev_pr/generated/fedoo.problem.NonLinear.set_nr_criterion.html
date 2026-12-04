@@ -153,6 +153,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../boundary_conditions.html">Boundary conditions and constraints</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../post_processing.html">Post-Processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../poromechanics.html">Poromechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
 </ul>
@@ -281,6 +283,19 @@ remain active throughout.</p>
 Number of nonproductive iterations before early rejection. Ignored
 when check_early_divergence=False. Does not change the automatic
 tangent or adaptive stiffness triggers, or the immediate spike check.</p></li>
+<li><p>‘auto_tangent_switch_ratio’: float in [0, 1), default = 0.1.
+Automatic material tangent (Simcoon law with tangent_mode=”auto”):
+each increment starts with the continuum tangent and switches to
+the consistent one once the error is below this ratio of its
+reference, or below 10 times the tolerance (quadratic
+convergence near the solution). The reference is 1 at the first
+iteration (the normalized error: a small step switches at once)
+and the error of the first iteration afterwards. The law is
+evaluated once more at the switch, so that the matrix of that
+iteration is already the consistent one. The switch also happens
+when the error stalls, as for beams and shells, and the retry of
+a failed increment starts with the consistent tangent. 0 keeps
+only the stall and retry switches.</p></li>
 </ul>
 </dd>
 </dl>

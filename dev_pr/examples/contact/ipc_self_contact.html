@@ -73,6 +73,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../boundary_conditions.html">Boundary conditions and constraints</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../post_processing.html">Post-Processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../poromechanics.html">Poromechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Examples</a></li>
 </ul>
@@ -120,108 +122,123 @@ and EPICP elasto-plastic material.</p>
 <p class="admonition-title">Note</p>
 <p>Requires <code class="docutils literal notranslate"><span class="pre">ipctk</span></code> and <code class="docutils literal notranslate"><span class="pre">simcoon</span></code>.</p>
 </div>
-<img src="../../_images/sphx_glr_ipc_self_contact_001.png" srcset="../../_images/sphx_glr_ipc_self_contact_001.png" alt="ipc self contact" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Iter 1 - Time: 0.01000 - dt 0.05000 - NR iter: 5 - Err: 0.00241
-Iter 2 - Time: 0.02000 - dt 0.05000 - NR iter: 2 - Err: 0.00403
-Iter 3 - Time: 0.03000 - dt 0.05000 - NR iter: 3 - Err: 0.00394
-Iter 4 - Time: 0.04000 - dt 0.05000 - NR iter: 3 - Err: 0.00257
-Iter 5 - Time: 0.05000 - dt 0.05000 - NR iter: 3 - Err: 0.00247
-Iter 6 - Time: 0.06000 - dt 0.05000 - NR iter: 3 - Err: 0.00190
-Iter 7 - Time: 0.07000 - dt 0.05000 - NR iter: 2 - Err: 0.00447
-Iter 8 - Time: 0.08000 - dt 0.05000 - NR iter: 3 - Err: 0.00288
-Iter 9 - Time: 0.09000 - dt 0.05000 - NR iter: 2 - Err: 0.00274
-Iter 10 - Time: 0.10000 - dt 0.05000 - NR iter: 3 - Err: 0.00222
-Iter 11 - Time: 0.11000 - dt 0.05000 - NR iter: 2 - Err: 0.00162
-Iter 12 - Time: 0.12000 - dt 0.05000 - NR iter: 2 - Err: 0.00400
-Iter 13 - Time: 0.13000 - dt 0.05000 - NR iter: 2 - Err: 0.00421
-Iter 14 - Time: 0.14000 - dt 0.05000 - NR iter: 2 - Err: 0.00375
-Iter 15 - Time: 0.15000 - dt 0.05000 - NR iter: 2 - Err: 0.00347
-Iter 16 - Time: 0.16000 - dt 0.05000 - NR iter: 2 - Err: 0.00319
-Iter 17 - Time: 0.17000 - dt 0.05000 - NR iter: 2 - Err: 0.00297
-Iter 18 - Time: 0.18000 - dt 0.05000 - NR iter: 2 - Err: 0.00285
-Iter 19 - Time: 0.19000 - dt 0.05000 - NR iter: 2 - Err: 0.00278
-Iter 20 - Time: 0.20000 - dt 0.05000 - NR iter: 2 - Err: 0.00288
-Iter 21 - Time: 0.21000 - dt 0.05000 - NR iter: 2 - Err: 0.00309
-Iter 22 - Time: 0.22000 - dt 0.05000 - NR iter: 2 - Err: 0.00362
-Iter 23 - Time: 0.23000 - dt 0.05000 - NR iter: 3 - Err: 0.00282
-Iter 24 - Time: 0.24000 - dt 0.05000 - NR iter: 2 - Err: 0.00155
-Iter 25 - Time: 0.25000 - dt 0.05000 - NR iter: 2 - Err: 0.00276
-Iter 26 - Time: 0.26000 - dt 0.05000 - NR iter: 2 - Err: 0.00316
-Iter 27 - Time: 0.27000 - dt 0.05000 - NR iter: 2 - Err: 0.00326
-Iter 28 - Time: 0.28000 - dt 0.05000 - NR iter: 2 - Err: 0.00384
-Iter 29 - Time: 0.29000 - dt 0.05000 - NR iter: 2 - Err: 0.00403
-Iter 30 - Time: 0.30000 - dt 0.05000 - NR iter: 2 - Err: 0.00477
-Iter 31 - Time: 0.31000 - dt 0.05000 - NR iter: 3 - Err: 0.00138
-Iter 32 - Time: 0.32000 - dt 0.05000 - NR iter: 2 - Err: 0.00127
-Iter 33 - Time: 0.33000 - dt 0.05000 - NR iter: 2 - Err: 0.00143
-Iter 34 - Time: 0.34000 - dt 0.05000 - NR iter: 2 - Err: 0.00148
-Iter 35 - Time: 0.35000 - dt 0.05000 - NR iter: 2 - Err: 0.00162
-Iter 36 - Time: 0.36000 - dt 0.05000 - NR iter: 2 - Err: 0.00188
-Iter 37 - Time: 0.37000 - dt 0.05000 - NR iter: 2 - Err: 0.00278
-Iter 38 - Time: 0.38000 - dt 0.05000 - NR iter: 2 - Err: 0.00420
-Iter 39 - Time: 0.39000 - dt 0.05000 - NR iter: 3 - Err: 0.00352
-Iter 40 - Time: 0.40000 - dt 0.05000 - NR iter: 2 - Err: 0.00311
-Iter 41 - Time: 0.41000 - dt 0.05000 - NR iter: 2 - Err: 0.00303
-Iter 42 - Time: 0.42000 - dt 0.05000 - NR iter: 2 - Err: 0.00298
-Iter 43 - Time: 0.43000 - dt 0.05000 - NR iter: 2 - Err: 0.00296
-Iter 44 - Time: 0.44000 - dt 0.05000 - NR iter: 2 - Err: 0.00257
-Iter 45 - Time: 0.45000 - dt 0.05000 - NR iter: 4 - Err: 0.00133
-Iter 46 - Time: 0.46000 - dt 0.05000 - NR iter: 4 - Err: 0.00226
-Iter 47 - Time: 0.47000 - dt 0.05000 - NR iter: 5 - Err: 0.00194
-Iter 48 - Time: 0.48000 - dt 0.05000 - NR iter: 3 - Err: 0.00214
-Iter 49 - Time: 0.49000 - dt 0.05000 - NR iter: 3 - Err: 0.00242
-Iter 50 - Time: 0.50000 - dt 0.05000 - NR iter: 3 - Err: 0.00218
-Iter 51 - Time: 0.51000 - dt 0.05000 - NR iter: 3 - Err: 0.00202
-Iter 52 - Time: 0.52000 - dt 0.05000 - NR iter: 3 - Err: 0.00380
-Iter 53 - Time: 0.53000 - dt 0.05000 - NR iter: 3 - Err: 0.00213
-Iter 54 - Time: 0.54000 - dt 0.05000 - NR iter: 3 - Err: 0.00192
-Iter 55 - Time: 0.55000 - dt 0.05000 - NR iter: 3 - Err: 0.00159
-Iter 56 - Time: 0.56000 - dt 0.05000 - NR iter: 3 - Err: 0.00162
-Iter 57 - Time: 0.57000 - dt 0.05000 - NR iter: 3 - Err: 0.00122
-Iter 58 - Time: 0.58000 - dt 0.05000 - NR iter: 3 - Err: 0.00178
-Iter 59 - Time: 0.59000 - dt 0.05000 - NR iter: 3 - Err: 0.00171
-Iter 60 - Time: 0.60000 - dt 0.05000 - NR iter: 2 - Err: 0.00281
-Iter 61 - Time: 0.61000 - dt 0.05000 - NR iter: 2 - Err: 0.00219
-Iter 62 - Time: 0.62000 - dt 0.05000 - NR iter: 3 - Err: 0.00203
-Iter 63 - Time: 0.63000 - dt 0.05000 - NR iter: 2 - Err: 0.00196
-Iter 64 - Time: 0.64000 - dt 0.05000 - NR iter: 2 - Err: 0.00469
-Iter 65 - Time: 0.65000 - dt 0.05000 - NR iter: 3 - Err: 0.00187
-Iter 66 - Time: 0.66000 - dt 0.05000 - NR iter: 3 - Err: 0.00202
-Iter 67 - Time: 0.67000 - dt 0.05000 - NR iter: 2 - Err: 0.00187
-Iter 68 - Time: 0.68000 - dt 0.05000 - NR iter: 3 - Err: 0.00215
-Iter 69 - Time: 0.69000 - dt 0.05000 - NR iter: 2 - Err: 0.00275
-Iter 70 - Time: 0.70000 - dt 0.05000 - NR iter: 2 - Err: 0.00336
-Iter 71 - Time: 0.71000 - dt 0.05000 - NR iter: 2 - Err: 0.00332
-Iter 72 - Time: 0.72000 - dt 0.05000 - NR iter: 3 - Err: 0.00231
-Iter 73 - Time: 0.73000 - dt 0.05000 - NR iter: 2 - Err: 0.00333
-Iter 74 - Time: 0.74000 - dt 0.05000 - NR iter: 3 - Err: 0.00410
-Iter 75 - Time: 0.75000 - dt 0.05000 - NR iter: 2 - Err: 0.00355
-Iter 76 - Time: 0.76000 - dt 0.05000 - NR iter: 2 - Err: 0.00387
-Iter 77 - Time: 0.77000 - dt 0.05000 - NR iter: 2 - Err: 0.00390
-Iter 78 - Time: 0.78000 - dt 0.05000 - NR iter: 4 - Err: 0.00364
-Iter 79 - Time: 0.79000 - dt 0.05000 - NR iter: 4 - Err: 0.00288
-Iter 80 - Time: 0.80000 - dt 0.05000 - NR iter: 2 - Err: 0.00359
-Iter 81 - Time: 0.81000 - dt 0.05000 - NR iter: 2 - Err: 0.00478
-Iter 82 - Time: 0.82000 - dt 0.05000 - NR iter: 4 - Err: 0.00320
-Iter 83 - Time: 0.83000 - dt 0.05000 - NR iter: 2 - Err: 0.00463
-Iter 84 - Time: 0.84000 - dt 0.05000 - NR iter: 4 - Err: 0.00355
-Iter 85 - Time: 0.85000 - dt 0.05000 - NR iter: 3 - Err: 0.00381
-Iter 86 - Time: 0.86000 - dt 0.05000 - NR iter: 3 - Err: 0.00410
-Iter 87 - Time: 0.87000 - dt 0.05000 - NR iter: 3 - Err: 0.00363
-Iter 88 - Time: 0.88000 - dt 0.05000 - NR iter: 4 - Err: 0.00391
-Iter 89 - Time: 0.89000 - dt 0.05000 - NR iter: 3 - Err: 0.00446
-Iter 90 - Time: 0.90000 - dt 0.05000 - NR iter: 4 - Err: 0.00329
-Iter 91 - Time: 0.91000 - dt 0.05000 - NR iter: 5 - Err: 0.00419
-Iter 92 - Time: 0.92000 - dt 0.05000 - NR iter: 5 - Err: 0.00443
-Iter 93 - Time: 0.93000 - dt 0.05000 - NR iter: 4 - Err: 0.00329
-Iter 94 - Time: 0.94000 - dt 0.05000 - NR iter: 3 - Err: 0.00440
-Iter 95 - Time: 0.95000 - dt 0.05000 - NR iter: 4 - Err: 0.00322
-Iter 96 - Time: 0.96000 - dt 0.05000 - NR iter: 3 - Err: 0.00466
-Iter 97 - Time: 0.97000 - dt 0.05000 - NR iter: 4 - Err: 0.00345
-Iter 98 - Time: 0.98000 - dt 0.05000 - NR iter: 4 - Err: 0.00453
-Iter 99 - Time: 0.99000 - dt 0.05000 - NR iter: 4 - Err: 0.00430
-Iter 100 - Time: 1.00000 - dt 0.05000 - NR iter: 5 - Err: 0.00364
+<img src="../../_images/sphx_glr_ipc_self_contact_001.png" srcset="../../_images/sphx_glr_ipc_self_contact_001.png" alt="ipc self contact" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Iter 1 - Time: 0.01000 - dt 0.05000 - NR iter: 5 - Err: 0.00025
+Iter 2 - Time: 0.02000 - dt 0.05000 - NR iter: 3 - Err: 0.00398
+Iter 3 - Time: 0.03000 - dt 0.05000 - NR iter: 3 - Err: 0.00383
+Iter 4 - Time: 0.04000 - dt 0.05000 - NR iter: 2 - Err: 0.00444
+Iter 5 - Time: 0.05000 - dt 0.05000 - NR iter: 4 - Err: 0.00098
+Iter 6 - Time: 0.06000 - dt 0.05000 - NR iter: 2 - Err: 0.00319
+Iter 7 - Time: 0.07000 - dt 0.05000 - NR iter: 3 - Err: 0.00412
+Iter 8 - Time: 0.08000 - dt 0.05000 - NR iter: 2 - Err: 0.00252
+Iter 9 - Time: 0.09000 - dt 0.05000 - NR iter: 2 - Err: 0.00492
+Iter 10 - Time: 0.10000 - dt 0.05000 - NR iter: 3 - Err: 0.00411
+Iter 11 - Time: 0.11000 - dt 0.05000 - NR iter: 2 - Err: 0.00228
+Iter 12 - Time: 0.12000 - dt 0.05000 - NR iter: 2 - Err: 0.00277
+Iter 13 - Time: 0.13000 - dt 0.05000 - NR iter: 2 - Err: 0.00325
+Iter 14 - Time: 0.14000 - dt 0.05000 - NR iter: 2 - Err: 0.00359
+Iter 15 - Time: 0.15000 - dt 0.05000 - NR iter: 2 - Err: 0.00334
+Iter 16 - Time: 0.16000 - dt 0.05000 - NR iter: 2 - Err: 0.00316
+Iter 17 - Time: 0.17000 - dt 0.05000 - NR iter: 2 - Err: 0.00281
+Iter 18 - Time: 0.18000 - dt 0.05000 - NR iter: 2 - Err: 0.00298
+Iter 19 - Time: 0.19000 - dt 0.05000 - NR iter: 2 - Err: 0.00304
+Iter 20 - Time: 0.20000 - dt 0.05000 - NR iter: 2 - Err: 0.00319
+Iter 21 - Time: 0.21000 - dt 0.05000 - NR iter: 2 - Err: 0.00323
+Iter 22 - Time: 0.22000 - dt 0.05000 - NR iter: 2 - Err: 0.00330
+Iter 23 - Time: 0.23000 - dt 0.05000 - NR iter: 2 - Err: 0.00483
+Convergence Failed - dt 0.05000 - NR iter: 6 - Err: 0.02573
+Iter 24 - Time: 0.24000 - dt 0.01250 - NR iter: 5 - Err: 0.00272
+Iter 25 - Time: 0.25000 - dt 0.01250 - NR iter: 2 - Err: 0.00254
+Iter 26 - Time: 0.26000 - dt 0.01250 - NR iter: 2 - Err: 0.00232
+Iter 27 - Time: 0.27000 - dt 0.01250 - NR iter: 2 - Err: 0.00288
+Iter 28 - Time: 0.28000 - dt 0.01250 - NR iter: 2 - Err: 0.00284
+Iter 29 - Time: 0.29000 - dt 0.01250 - NR iter: 2 - Err: 0.00310
+Iter 30 - Time: 0.30000 - dt 0.01250 - NR iter: 2 - Err: 0.00317
+Iter 31 - Time: 0.31000 - dt 0.01250 - NR iter: 2 - Err: 0.00288
+Iter 32 - Time: 0.32000 - dt 0.01250 - NR iter: 2 - Err: 0.00262
+Iter 33 - Time: 0.33000 - dt 0.01250 - NR iter: 2 - Err: 0.00251
+Iter 34 - Time: 0.34000 - dt 0.01250 - NR iter: 2 - Err: 0.00242
+Iter 35 - Time: 0.35000 - dt 0.01250 - NR iter: 2 - Err: 0.00234
+Iter 36 - Time: 0.36000 - dt 0.01250 - NR iter: 2 - Err: 0.00319
+Iter 37 - Time: 0.37000 - dt 0.01250 - NR iter: 2 - Err: 0.00480
+Iter 38 - Time: 0.38000 - dt 0.01250 - NR iter: 3 - Err: 0.00205
+Iter 39 - Time: 0.39000 - dt 0.01250 - NR iter: 2 - Err: 0.00185
+Iter 40 - Time: 0.40000 - dt 0.01250 - NR iter: 2 - Err: 0.00186
+Iter 41 - Time: 0.41000 - dt 0.01250 - NR iter: 2 - Err: 0.00236
+Iter 42 - Time: 0.42000 - dt 0.01250 - NR iter: 2 - Err: 0.00244
+Iter 43 - Time: 0.43000 - dt 0.01250 - NR iter: 2 - Err: 0.00223
+Iter 44 - Time: 0.44000 - dt 0.01250 - NR iter: 3 - Err: 0.00043
+Iter 45 - Time: 0.45000 - dt 0.01250 - NR iter: 6 - Err: 0.00264
+Convergence Failed - dt 0.01250 - NR iter: 8 - Err: 0.01249
+Iter 46 - Time: 0.45313 - dt 0.00313 - NR iter: 4 - Err: 0.00192
+Iter 47 - Time: 0.45703 - dt 0.00391 - NR iter: 3 - Err: 0.00081
+Iter 48 - Time: 0.46000 - dt 0.00488 - NR iter: 3 - Err: 0.00298
+Iter 49 - Time: 0.46488 - dt 0.00488 - NR iter: 3 - Err: 0.00120
+Iter 50 - Time: 0.47000 - dt 0.00610 - NR iter: 4 - Err: 0.00046
+Iter 51 - Time: 0.47610 - dt 0.00610 - NR iter: 3 - Err: 0.00056
+Iter 52 - Time: 0.48000 - dt 0.00763 - NR iter: 3 - Err: 0.00074
+Iter 53 - Time: 0.48763 - dt 0.00763 - NR iter: 3 - Err: 0.00084
+Iter 54 - Time: 0.49000 - dt 0.00954 - NR iter: 3 - Err: 0.00057
+Iter 55 - Time: 0.49954 - dt 0.00954 - NR iter: 3 - Err: 0.00125
+Iter 56 - Time: 0.50000 - dt 0.01192 - NR iter: 3 - Err: 0.00312
+Iter 57 - Time: 0.51000 - dt 0.01192 - NR iter: 4 - Err: 0.00248
+Iter 58 - Time: 0.52000 - dt 0.01192 - NR iter: 3 - Err: 0.00350
+Iter 59 - Time: 0.53000 - dt 0.01192 - NR iter: 4 - Err: 0.00058
+Iter 60 - Time: 0.54000 - dt 0.01192 - NR iter: 3 - Err: 0.00172
+Iter 61 - Time: 0.55000 - dt 0.01192 - NR iter: 2 - Err: 0.00202
+Iter 62 - Time: 0.56000 - dt 0.01192 - NR iter: 3 - Err: 0.00194
+Iter 63 - Time: 0.57000 - dt 0.01192 - NR iter: 2 - Err: 0.00391
+Iter 64 - Time: 0.58000 - dt 0.01192 - NR iter: 3 - Err: 0.00132
+Iter 65 - Time: 0.59000 - dt 0.01192 - NR iter: 2 - Err: 0.00242
+Iter 66 - Time: 0.60000 - dt 0.01192 - NR iter: 2 - Err: 0.00234
+Iter 67 - Time: 0.61000 - dt 0.01192 - NR iter: 4 - Err: 0.00080
+Iter 68 - Time: 0.62000 - dt 0.01192 - NR iter: 3 - Err: 0.00207
+Iter 69 - Time: 0.63000 - dt 0.01192 - NR iter: 3 - Err: 0.00247
+Iter 70 - Time: 0.64000 - dt 0.01192 - NR iter: 2 - Err: 0.00344
+Iter 71 - Time: 0.65000 - dt 0.01192 - NR iter: 2 - Err: 0.00187
+Iter 72 - Time: 0.66000 - dt 0.01192 - NR iter: 2 - Err: 0.00154
+Iter 73 - Time: 0.67000 - dt 0.01192 - NR iter: 2 - Err: 0.00150
+Iter 74 - Time: 0.68000 - dt 0.01192 - NR iter: 4 - Err: 0.00040
+Iter 75 - Time: 0.69000 - dt 0.01192 - NR iter: 3 - Err: 0.00391
+Convergence Failed - dt 0.01192 - NR iter: 10 - Err: 0.00546
+Iter 76 - Time: 0.69298 - dt 0.00298 - NR iter: 4 - Err: 0.00180
+Iter 77 - Time: 0.69671 - dt 0.00373 - NR iter: 2 - Err: 0.00084
+Iter 78 - Time: 0.70000 - dt 0.00466 - NR iter: 2 - Err: 0.00036
+Iter 79 - Time: 0.70466 - dt 0.00466 - NR iter: 2 - Err: 0.00071
+Iter 80 - Time: 0.71000 - dt 0.00582 - NR iter: 2 - Err: 0.00077
+Iter 81 - Time: 0.71582 - dt 0.00582 - NR iter: 2 - Err: 0.00091
+Iter 82 - Time: 0.72000 - dt 0.00728 - NR iter: 2 - Err: 0.00094
+Iter 83 - Time: 0.72728 - dt 0.00728 - NR iter: 4 - Err: 0.00395
+Iter 84 - Time: 0.73000 - dt 0.00909 - NR iter: 2 - Err: 0.00098
+Iter 85 - Time: 0.73909 - dt 0.00909 - NR iter: 4 - Err: 0.00411
+Iter 86 - Time: 0.74000 - dt 0.01137 - NR iter: 2 - Err: 0.00126
+Iter 87 - Time: 0.75000 - dt 0.01137 - NR iter: 2 - Err: 0.00194
+Iter 88 - Time: 0.76000 - dt 0.01137 - NR iter: 2 - Err: 0.00260
+Iter 89 - Time: 0.77000 - dt 0.01137 - NR iter: 2 - Err: 0.00271
+Iter 90 - Time: 0.78000 - dt 0.01137 - NR iter: 2 - Err: 0.00307
+Iter 91 - Time: 0.79000 - dt 0.01137 - NR iter: 4 - Err: 0.00231
+Iter 92 - Time: 0.80000 - dt 0.01137 - NR iter: 2 - Err: 0.00323
+Iter 93 - Time: 0.81000 - dt 0.01137 - NR iter: 2 - Err: 0.00170
+Iter 94 - Time: 0.82000 - dt 0.01137 - NR iter: 2 - Err: 0.00284
+Iter 95 - Time: 0.83000 - dt 0.01137 - NR iter: 2 - Err: 0.00467
+Iter 96 - Time: 0.84000 - dt 0.01137 - NR iter: 5 - Err: 0.00101
+Iter 97 - Time: 0.85000 - dt 0.01137 - NR iter: 2 - Err: 0.00151
+Iter 98 - Time: 0.86000 - dt 0.01137 - NR iter: 2 - Err: 0.00197
+Iter 99 - Time: 0.87000 - dt 0.01137 - NR iter: 2 - Err: 0.00373
+Iter 100 - Time: 0.88000 - dt 0.01137 - NR iter: 4 - Err: 0.00179
+Iter 101 - Time: 0.89000 - dt 0.01137 - NR iter: 2 - Err: 0.00210
+Iter 102 - Time: 0.90000 - dt 0.01137 - NR iter: 2 - Err: 0.00414
+Iter 103 - Time: 0.91000 - dt 0.01137 - NR iter: 5 - Err: 0.00247
+Iter 104 - Time: 0.92000 - dt 0.01137 - NR iter: 4 - Err: 0.00480
+Iter 105 - Time: 0.93000 - dt 0.01137 - NR iter: 2 - Err: 0.00470
+Iter 106 - Time: 0.94000 - dt 0.01137 - NR iter: 4 - Err: 0.00075
+Iter 107 - Time: 0.95000 - dt 0.01137 - NR iter: 2 - Err: 0.00288
+Iter 108 - Time: 0.96000 - dt 0.01137 - NR iter: 4 - Err: 0.00055
+Iter 109 - Time: 0.97000 - dt 0.01137 - NR iter: 2 - Err: 0.00142
+Iter 110 - Time: 0.98000 - dt 0.01137 - NR iter: 4 - Err: 0.00115
+Iter 111 - Time: 0.99000 - dt 0.01137 - NR iter: 3 - Err: 0.00301
+Iter 112 - Time: 1.00000 - dt 0.01137 - NR iter: 3 - Err: 0.00348
 
-&lt;pyvista.plotting.plotter.Plotter object at 0x7f0bf5b82170&gt;
+&lt;pyvista.plotting.plotter.Plotter object at 0x7e51332925f0&gt;
 </pre></div>
 </div>
 <div class="line-block">
@@ -292,7 +309,7 @@ Iter 100 - Time: 1.00000 - dt 0.05000 - NR iter: 5 - Err: 0.00364
 <span class="c1"># res.write_movie("results/self_contact_ipc", "Stress", "vm", "Node", framerate=24)</span>
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 10.299 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 23.998 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-contact-ipc-self-contact-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/ca29687c42045e537955453498641fda/ipc_self_contact.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">ipc_self_contact.ipynb</span></code></a></p>

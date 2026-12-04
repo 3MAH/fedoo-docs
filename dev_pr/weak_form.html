@@ -99,6 +99,8 @@
 <li class="toctree-l1"><a class="reference internal" href="boundary_conditions.html">Boundary conditions and constraints</a></li>
 <li class="toctree-l1"><a class="reference internal" href="post_processing.html">Post-Processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="poromechanics.html">Poromechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/index.html">Examples</a></li>
 </ul>
@@ -256,8 +258,9 @@ rules and all available integration-point counts, see <a class="reference intern
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><code class="xref py py-class docutils literal notranslate"><span class="pre">StressEquilibrium</span></code></a></p></td>
-<td><p>Plane <code class="docutils literal notranslate"><span class="pre">tri3</span></code>: 1, plane <code class="docutils literal notranslate"><span class="pre">tri6</span></code>: 3, <code class="docutils literal notranslate"><span class="pre">tet4</span></code>: 1, <code class="docutils literal notranslate"><span class="pre">tet10</span></code>: 4.
-Axisymmetric triangles and other elements use the standard rules.</p></td>
+<td><p>Standard rule of the mesh element. Reduced integration on triangles
+and tetrahedra is selected with the elements <code class="docutils literal notranslate"><span class="pre">tri3r</span></code>, <code class="docutils literal notranslate"><span class="pre">tri6r</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tet4r</span></code> and <code class="docutils literal notranslate"><span class="pre">tet10r</span></code> (<code class="docutils literal notranslate"><span class="pre">elm_type</span></code> in <code class="docutils literal notranslate"><span class="pre">Assembly.create</span></code>).</p></td>
 <td><p>Uses the mesh interpolation for standard displacement equilibrium.
 The <code class="docutils literal notranslate"><span class="pre">incompressibility</span></code> option selects the mean-dilatation or
 center-interpolation variant when available.</p></td>
@@ -269,8 +272,8 @@ center-interpolation variant when available.</p></td>
 selects a separate hourglass element for stabilization.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/fedoo.weakform.Inertia.html#fedoo.weakform.Inertia" title="fedoo.weakform.Inertia"><code class="xref py py-class docutils literal notranslate"><span class="pre">Inertia</span></code></a> and <a class="reference internal" href="generated/fedoo.weakform.RotaryInertia.html#fedoo.weakform.RotaryInertia" title="fedoo.weakform.RotaryInertia"><code class="xref py py-class docutils literal notranslate"><span class="pre">RotaryInertia</span></code></a></p></td>
-<td><p>Standard rule of the inertia element, for example 7 on <code class="docutils literal notranslate"><span class="pre">tri6</span></code>
-and 15 on <code class="docutils literal notranslate"><span class="pre">tet10</span></code>, even with a lower-order stiffness rule.</p></td>
+<td><p>Standard rule of the mesh element, for example 7 on <code class="docutils literal notranslate"><span class="pre">tri6</span></code>
+and 15 on <code class="docutils literal notranslate"><span class="pre">tet10</span></code>, even with a reduced stiffness rule.</p></td>
 <td><p>Solid translational inertia normally uses the mesh element.
 Combined elements such as beams and shells retain their structural
 interpolation.</p></td>
@@ -278,8 +281,8 @@ interpolation.</p></td>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/fedoo.weakform.HeatEquation.html#fedoo.weakform.HeatEquation" title="fedoo.weakform.HeatEquation"><code class="xref py py-class docutils literal notranslate"><span class="pre">HeatEquation</span></code></a> and <a class="reference internal" href="generated/fedoo.weakform.HeatCapacity.html#fedoo.weakform.HeatCapacity" title="fedoo.weakform.HeatCapacity"><code class="xref py py-class docutils literal notranslate"><span class="pre">HeatCapacity</span></code></a></p></td>
 <td><p>Both default to the standard element rule. With Backward Euler,
 capacity can use its own rule when conduction is overridden.</p></td>
-<td><p>Both use the mesh interpolation by default. <code class="docutils literal notranslate"><span class="pre">HeatEquation</span></code>
-requests lumped capacity.</p></td>
+<td><p>Both use the mesh interpolation by default. An uncoupled
+<code class="docutils literal notranslate"><span class="pre">HeatEquation</span></code> requests lumped capacity on linear elements.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/fedoo.weakform.BeamEquilibrium.html#fedoo.weakform.BeamEquilibrium" title="fedoo.weakform.BeamEquilibrium"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamEquilibrium</span></code></a></p></td>
 <td><p>Four Gauss points.</p></td>

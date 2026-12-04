@@ -128,6 +128,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../boundary_conditions.html">Boundary conditions and constraints</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../post_processing.html">Post-Processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../poromechanics.html">Poromechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
 </ul>
@@ -179,13 +181,11 @@ locking should be selected with the incompressibility attribute.</p></li>
 <li><p>The consistent geometric stiffness is enabled automatically for
 finite-strain tangent conversion. Set <code class="docutils literal notranslate"><span class="pre">geometric_stiffness</span></code>
 explicitly to override that default.</p></li>
-<li><p>The default stiffness quadrature uses one point for plane <code class="docutils literal notranslate"><span class="pre">tri3</span></code>
-and for <code class="docutils literal notranslate"><span class="pre">tet4</span></code>, three for plane <code class="docutils literal notranslate"><span class="pre">tri6</span></code>, and four for <code class="docutils literal notranslate"><span class="pre">tet10</span></code>.
-Axisymmetric triangles and thermo-mechanical materials (which share
-their Gauss points with the heat equation) use the standard element
-rules. Override the
-stiffness rule with <code class="docutils literal notranslate"><span class="pre">n_elm_gp</span></code> in <code class="docutils literal notranslate"><span class="pre">Assembly.create</span></code> or in
-<code class="docutils literal notranslate"><span class="pre">assembly_options</span></code>. Inertia has its own quadrature settings.</p></li>
+<li><p>The stiffness uses the standard rule of the mesh element. For
+reduced integration on triangles and tetrahedra, select the element
+<code class="docutils literal notranslate"><span class="pre">tri3r</span></code>, <code class="docutils literal notranslate"><span class="pre">tri6r</span></code>, <code class="docutils literal notranslate"><span class="pre">tet4r</span></code> or <code class="docutils literal notranslate"><span class="pre">tet10r</span></code> with <code class="docutils literal notranslate"><span class="pre">elm_type</span></code> in
+<code class="docutils literal notranslate"><span class="pre">Assembly.create</span></code>, or set <code class="docutils literal notranslate"><span class="pre">n_elm_gp</span></code>. Inertia has its own
+quadrature settings.</p></li>
 </ul>
 </dd>
 </dl>
