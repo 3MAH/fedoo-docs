@@ -64,6 +64,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../quick_start.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
@@ -71,9 +72,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../boundary_conditions.html">Boundary conditions and constraints</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../post_processing.html">Post-Processing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../poromechanics.html">Poromechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../post_processing.html">Post-Processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Examples</a></li>
@@ -167,10 +167,10 @@ Iter 41 - Time: 0.41000 - dt 0.01250 - NR iter: 2 - Err: 0.00236
 Iter 42 - Time: 0.42000 - dt 0.01250 - NR iter: 2 - Err: 0.00244
 Iter 43 - Time: 0.43000 - dt 0.01250 - NR iter: 2 - Err: 0.00223
 Iter 44 - Time: 0.44000 - dt 0.01250 - NR iter: 3 - Err: 0.00043
-Iter 45 - Time: 0.45000 - dt 0.01250 - NR iter: 6 - Err: 0.00264
-Convergence Failed - dt 0.01250 - NR iter: 8 - Err: 0.01249
-Iter 46 - Time: 0.45313 - dt 0.00313 - NR iter: 4 - Err: 0.00192
-Iter 47 - Time: 0.45703 - dt 0.00391 - NR iter: 3 - Err: 0.00081
+Iter 45 - Time: 0.45000 - dt 0.01250 - NR iter: 6 - Err: 0.00268
+Convergence Failed - dt 0.01250 - NR iter: 8 - Err: 0.01216
+Iter 46 - Time: 0.45313 - dt 0.00313 - NR iter: 4 - Err: 0.00190
+Iter 47 - Time: 0.45703 - dt 0.00391 - NR iter: 3 - Err: 0.00077
 Iter 48 - Time: 0.46000 - dt 0.00488 - NR iter: 3 - Err: 0.00298
 Iter 49 - Time: 0.46488 - dt 0.00488 - NR iter: 3 - Err: 0.00120
 Iter 50 - Time: 0.47000 - dt 0.00610 - NR iter: 4 - Err: 0.00046
@@ -186,7 +186,7 @@ Iter 59 - Time: 0.53000 - dt 0.01192 - NR iter: 4 - Err: 0.00058
 Iter 60 - Time: 0.54000 - dt 0.01192 - NR iter: 3 - Err: 0.00172
 Iter 61 - Time: 0.55000 - dt 0.01192 - NR iter: 2 - Err: 0.00202
 Iter 62 - Time: 0.56000 - dt 0.01192 - NR iter: 3 - Err: 0.00194
-Iter 63 - Time: 0.57000 - dt 0.01192 - NR iter: 2 - Err: 0.00391
+Iter 63 - Time: 0.57000 - dt 0.01192 - NR iter: 2 - Err: 0.00390
 Iter 64 - Time: 0.58000 - dt 0.01192 - NR iter: 3 - Err: 0.00132
 Iter 65 - Time: 0.59000 - dt 0.01192 - NR iter: 2 - Err: 0.00242
 Iter 66 - Time: 0.60000 - dt 0.01192 - NR iter: 2 - Err: 0.00234
@@ -215,7 +215,7 @@ Iter 87 - Time: 0.75000 - dt 0.01137 - NR iter: 2 - Err: 0.00194
 Iter 88 - Time: 0.76000 - dt 0.01137 - NR iter: 2 - Err: 0.00260
 Iter 89 - Time: 0.77000 - dt 0.01137 - NR iter: 2 - Err: 0.00271
 Iter 90 - Time: 0.78000 - dt 0.01137 - NR iter: 2 - Err: 0.00307
-Iter 91 - Time: 0.79000 - dt 0.01137 - NR iter: 4 - Err: 0.00231
+Iter 91 - Time: 0.79000 - dt 0.01137 - NR iter: 4 - Err: 0.00230
 Iter 92 - Time: 0.80000 - dt 0.01137 - NR iter: 2 - Err: 0.00323
 Iter 93 - Time: 0.81000 - dt 0.01137 - NR iter: 2 - Err: 0.00170
 Iter 94 - Time: 0.82000 - dt 0.01137 - NR iter: 2 - Err: 0.00284
@@ -238,7 +238,7 @@ Iter 110 - Time: 0.98000 - dt 0.01137 - NR iter: 4 - Err: 0.00115
 Iter 111 - Time: 0.99000 - dt 0.01137 - NR iter: 3 - Err: 0.00301
 Iter 112 - Time: 1.00000 - dt 0.01137 - NR iter: 3 - Err: 0.00348
 
-&lt;pyvista.plotting.plotter.Plotter object at 0x7e51332925f0&gt;
+&lt;pyvista.plotting.plotter.Plotter object at 0x7dbd1bef4d30&gt;
 </pre></div>
 </div>
 <div class="line-block">
@@ -309,7 +309,7 @@ Iter 112 - Time: 1.00000 - dt 0.01137 - NR iter: 3 - Err: 0.00348
 <span class="c1"># res.write_movie("results/self_contact_ipc", "Stress", "vm", "Node", framerate=24)</span>
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 23.998 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 19.955 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-contact-ipc-self-contact-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/ca29687c42045e537955453498641fda/ipc_self_contact.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">ipc_self_contact.ipynb</span></code></a></p>
