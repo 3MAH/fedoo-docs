@@ -474,11 +474,11 @@ and uses the reference form when finite strain is active. <code class="docutils 
 alias for <code class="docutils literal notranslate"><span class="pre">&quot;TL&quot;</span></code>. A fixed-geometry heat equation (<code class="docutils literal notranslate"><span class="pre">nlgeom=False</span></code>) is
 rejected in a coupled finite-strain solid. An uncoupled thermal material
 keeps the heat equation of the small-strain case unless <code class="docutils literal notranslate"><span class="pre">nlgeom=&quot;TL&quot;</span></code> is
-given: its conductivity and capacity are then properties of the
-configuration on which the assembly integrates, the reference one next to TL
-mechanics and the current one next to UL mechanics (same assembly). The two
-models differ by the volume change. A heat-only problem can also use a
-prescribed deformation gradient in <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;F&quot;]</span></code>.</p>
+given: it is written on the reference configuration, with the conductivity
+and the capacity of the undeformed body, so the deformation does not change
+the conduction. Sharing an assembly with TL or UL mechanics gives the same
+system. A heat-only problem can also use a prescribed deformation gradient
+in <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;F&quot;]</span></code>.</p>
 </section>
 </section>
 <section id="material">
