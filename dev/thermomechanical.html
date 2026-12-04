@@ -608,10 +608,20 @@ for that field, and <code class="docutils literal notranslate"><span class="pre"
 A field whose reactions vanish at the solution (free thermal expansion on
 isostatic supports) converges once its residual reaches the round-off level of
 the assembled fluxes.
-With other free unknowns (rotations, global DOFs) or an MPC mixing the two
-fields, <code class="docutils literal notranslate"><span class="pre">Force</span></code> keeps its single norm.
+With other free unknowns (rotations, global DOFs), <code class="docutils literal notranslate"><span class="pre">Force</span></code> checks the
+temperature on one side and every other unknown on the other. With an MPC
+tying the temperature to another field, it keeps its single norm.
 Fields must cover every free DOF, including global DOFs, without overlaps.
-MPC forces are reduced before checking the master DOFs of each field. Constraints
+A field may group several unknowns tied by constraints, with a tuple of names
+as key: with periodic boundary conditions, which tie the displacement to the
+mean strain, use:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pb</span><span class="o">.</span><span class="n">set_nr_criterion</span><span class="p">(</span><span class="s2">"Fields"</span><span class="p">,</span> <span class="n">fields</span><span class="o">=</span><span class="p">{</span>
+    <span class="p">(</span><span class="s2">"Disp"</span><span class="p">,</span> <span class="s2">"MeanStrain"</span><span class="p">):</span> <span class="p">{</span><span class="s2">"rtol"</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">},</span>
+    <span class="s2">"Temp"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"rtol"</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">},</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+<p>MPC forces are reduced before checking the master DOFs of each field. Constraints
 that mix fields with different units are not a supported convergence partition.</p>
 </section>
 <section id="results">

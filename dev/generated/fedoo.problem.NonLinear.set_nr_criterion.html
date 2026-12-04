@@ -205,6 +205,10 @@ Type of convergence test.</p></li>
 <li><p>‘fields’: dict, required for Fields. Maps field names to
 dictionaries containing nonnegative ‘atol’, ‘rtol’, and optional
 ‘reference’. All free DOFs must be covered without overlaps.
+A key is the name of an unknown (“Disp”, “Temp”) or a tuple of
+names checked together as one field, for unknowns tied by
+constraints: (“Disp”, “MeanStrain”) with periodic boundary
+conditions.
 The residual threshold for each field is atol + rtol*reference;
 Fields converges when all normalized errors are below one.
 atol and rtol default to 0 and at least one must be positive.
@@ -223,7 +227,8 @@ the current total force norm is recomputed at each iteration.
 When the problem has displacement and temperature unknowns, the
 Force error is the largest of the two fields, each divided by
 its own norm (forces and heat flows have different units); the
-two errors are stored in pb.nr_errors.
+two errors are stored in pb.nr_errors. Other unknowns
+(rotations, global DOFs) are checked with the displacement.
 A zero norm uses one for that evaluation only,
 making tol an absolute residual tolerance in force units.</p></li>
 <li><p>‘tol’: float, default is 5e-3.
