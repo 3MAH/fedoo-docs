@@ -65,7 +65,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quick_start.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../constitutive_law.html#solid-mechanical-constitutive-laws">Solid mechanical constitutive laws</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="fedoo.constitutivelaw.ElasticIsotrop.html">fedoo.constitutivelaw.ElasticIsotrop</a></li>
@@ -89,10 +88,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../thermomechanical.html">Thermo-mechanical analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../boundary_conditions.html">Boundary conditions and constraints</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../post_processing.html">Post-Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
@@ -128,24 +129,71 @@
 <h1>fedoo.constitutivelaw.FE2<a class="headerlink" href="#fedoo-constitutivelaw-fe2" title="Link to this heading"></a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="fedoo.constitutivelaw.FE2">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">FE2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">assemb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.constitutivelaw.FE2" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">FE2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">assemb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">micro_nr_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.constitutivelaw.FE2" title="Link to this definition"></a></dt>
 <dd><p>FE² constitutive law based on periodic microscopic problems.</p>
 <p>A microscopic finite-element problem is solved at each macroscopic
 integration point. The macroscopic strain is prescribed through the
 problem-level <code class="docutils literal notranslate"><span class="pre">MeanStrain</span></code> degrees of freedom created by
 <code class="xref py py-class docutils literal notranslate"><span class="pre">PeriodicBC</span></code>.</p>
+<p>At each update of the macroscopic problem, every microscopic problem
+starts again from its state at the beginning of the macroscopic
+increment and is loaded up to the current macroscopic strain. The
+microscopic states are committed only when the macroscopic increment has
+converged. The homogenized tangent matrix is computed at the converged
+microscopic state. A cell keeps a separate copy of its macro increment
+start state only when it needs to commit an intermediate micro substep.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>assemb</strong> (<a class="reference internal" href="../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><em>Assembly</em></a><em>, </em><em>str</em><em>, or </em><em>list</em><em> of </em><a class="reference internal" href="../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><em>Assembly</em></a>) – Microscopic assembly, its registered name, or one microscopic
 assembly per macroscopic integration point.</p></li>
 <li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of the constitutive law.</p></li>
+<li><p><strong>micro_nr_options</strong> (<em>mapping</em><em>, </em><em>optional</em>) – Pass the microscopic Newton settings together in a dictionary using
+the keyword-only <code class="docutils literal notranslate"><span class="pre">micro_nr_options</span></code> argument. FE² unpacks the
+dictionary into keyword arguments for each microscopic problem’s
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">set_nr_criterion()</span></code>. Use
+<code class="docutils literal notranslate"><span class="pre">tol</span></code> as the tolerance key inside the dictionary. FE² defaults to
+<code class="docutils literal notranslate"><span class="pre">tol=0.05</span></code> and <code class="docutils literal notranslate"><span class="pre">dt_increase_niter=0</span></code> (once a substep is cut,
+it is kept at the smaller size).</p></li>
 </ul>
 </dd>
 </dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fedoo.constitutivelaw.FE2.use_elastic_lt">
+<span class="sig-name descname"><span class="pre">use_elastic_lt</span></span><a class="headerlink" href="#fedoo.constitutivelaw.FE2.use_elastic_lt" title="Link to this definition"></a></dt>
+<dd><p>If True, the elastic homogenized matrix is used for the prediction of
+each macroscopic increment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool, default=True</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p class="rubric">Notes</p>
+<p>With an algorithmic microscopic tangent and a single substep, the
+homogenized tangent linearizes the macroscopic stress response. If a
+microscopic problem requires several substeps, the tangent linearizes
+only the final substep. A cell that cannot converge above the minimum
+substep size (1e-6 of the macro increment) rejects the macro trial.</p>
+<p>The outputs added to a microscopic problem are written once per converged
+macroscopic increment.</p>
+<p class="rubric">Examples</p>
+<p>Configure the microscopic convergence criterion, tolerance and iteration
+limit together:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">law</span> <span class="o">=</span> <span class="n">fedoo</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">FE2</span><span class="p">(</span>
+    <span class="n">micro_assembly</span><span class="p">,</span>
+    <span class="n">micro_nr_options</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"criterion"</span><span class="p">:</span> <span class="s2">"Displacement"</span><span class="p">,</span>
+        <span class="s2">"tol"</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
+        <span class="s2">"max_subiter"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
 <dl class="py method">
 <dt class="sig sig-object py" id="fedoo.constitutivelaw.FE2.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">assemb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.constitutivelaw.FE2.__init__" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">assemb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">micro_nr_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.constitutivelaw.FE2.__init__" title="Link to this definition"></a></dt>
 <dd><p><strong>Methods</strong></p>
 <blockquote>
 <div><table class="autosummary longtable docutils align-default">

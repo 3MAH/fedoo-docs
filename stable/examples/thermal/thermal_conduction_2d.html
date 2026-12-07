@@ -65,15 +65,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../quick_start.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../boundary_conditions.html">Boundary conditions and constraints</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../post_processing.html">Post-Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Examples</a></li>
@@ -194,19 +195,19 @@ scheme with <span class="math notranslate nohighlight">\(\Delta t = 20\)</span> 
 <span class="n">res</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"Temp"</span><span class="p">)</span>
 </pre></div>
 </div>
-<img src="../../_images/sphx_glr_thermal_conduction_2d_001.png" srcset="../../_images/sphx_glr_thermal_conduction_2d_001.png" alt="thermal conduction 2d" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Iter 1 - Time: 20.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00158
-Iter 2 - Time: 40.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00081
-Iter 3 - Time: 60.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00043
-Iter 4 - Time: 80.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00022
-Iter 5 - Time: 100.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00012
-Iter 6 - Time: 120.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00006
-Iter 7 - Time: 140.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00003
-Iter 8 - Time: 160.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00002
-Iter 9 - Time: 180.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00001
+<img src="../../_images/sphx_glr_thermal_conduction_2d_001.png" srcset="../../_images/sphx_glr_thermal_conduction_2d_001.png" alt="thermal conduction 2d" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Iter 1 - Time: 20.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00000
+Iter 2 - Time: 40.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00000
+Iter 3 - Time: 60.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00000
+Iter 4 - Time: 80.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00000
+Iter 5 - Time: 100.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00000
+Iter 6 - Time: 120.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00000
+Iter 7 - Time: 140.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00000
+Iter 8 - Time: 160.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00000
+Iter 9 - Time: 180.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00000
 Iter 10 - Time: 200.00000 - dt 20.00000 - NR iter: 2 - Err: 0.00000
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.338 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.275 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-thermal-thermal-conduction-2d-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/8abf3d5a1c1ce46c263e01f617223143/thermal_conduction_2d.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">thermal_conduction_2d.ipynb</span></code></a></p>

@@ -29,7 +29,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="fedoo.constitutivelaw.ElasticIsotrop" href="generated/fedoo.constitutivelaw.ElasticIsotrop.html" />
-    <link rel="prev" title="fedoo.lib_elements.get_element" href="generated/fedoo.lib_elements.get_element.html" /> 
+    <link rel="prev" title="fedoo.mesh.generate_nodes" href="generated/fedoo.mesh.generate_nodes.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -65,7 +65,6 @@
 <li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#solid-mechanical-constitutive-laws">Solid mechanical constitutive laws</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="generated/fedoo.constitutivelaw.ElasticIsotrop.html">fedoo.constitutivelaw.ElasticIsotrop</a></li>
@@ -101,6 +100,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#thermal-constitutive-law">Thermal constitutive law</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="generated/fedoo.constitutivelaw.ThermalProperties.html">fedoo.constitutivelaw.ThermalProperties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/fedoo.constitutivelaw.SimcoonThermoMechanical.html">fedoo.constitutivelaw.SimcoonThermoMechanical</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#poromechanics-fluid-properties">Poromechanics fluid properties</a><ul>
@@ -118,10 +118,12 @@
 <li class="toctree-l1"><a class="reference internal" href="weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thermomechanical.html">Thermo-mechanical analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="boundary_conditions.html">Boundary conditions and constraints</a></li>
-<li class="toctree-l1"><a class="reference internal" href="poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="post_processing.html">Post-Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/index.html">Examples</a></li>
@@ -152,9 +154,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p id="module-fedoo.constitutivelaw">Constitutive Law module.</p>
-<section id="constitutive-law-fedoo-constitutivelaw">
-<h1>Constitutive Law (<a class="reference internal" href="#module-fedoo.constitutivelaw" title="fedoo.constitutivelaw"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code></a>)<a class="headerlink" href="#constitutive-law-fedoo-constitutivelaw" title="Link to this heading"></a></h1>
+  <section id="constitutive-law-fedoo-constitutivelaw">
+<span id="module-fedoo.constitutivelaw"></span><h1>Constitutive Law (<a class="reference internal" href="#module-fedoo.constitutivelaw" title="fedoo.constitutivelaw"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code></a>)<a class="headerlink" href="#constitutive-law-fedoo-constitutivelaw" title="Link to this heading"></a></h1>
 <p>The constitutive law module include several classical mechancical
 constitutive laws. These laws are required to create some weak formulations.</p>
 <p>The ConstitutiveLaw library contains the following classes:</p>
@@ -183,7 +184,7 @@ selected formulation. The convention is detailed on
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/fedoo.constitutivelaw.ElastoPlasticity.html#fedoo.constitutivelaw.ElastoPlasticity" title="fedoo.constitutivelaw.ElastoPlasticity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ElastoPlasticity</span></code></a>(young_modulus, ...[, name])</p></td>
 <td><p>Elasto-plastic constitutive law with isotropic hardening.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/fedoo.constitutivelaw.FE2.html#fedoo.constitutivelaw.FE2" title="fedoo.constitutivelaw.FE2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FE2</span></code></a>(assemb[, name])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/fedoo.constitutivelaw.FE2.html#fedoo.constitutivelaw.FE2" title="fedoo.constitutivelaw.FE2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FE2</span></code></a>(assemb[, name, micro_nr_options])</p></td>
 <td><p>FE² constitutive law based on periodic microscopic problems.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/fedoo.constitutivelaw.Simcoon.html#fedoo.constitutivelaw.Simcoon" title="fedoo.constitutivelaw.Simcoon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Simcoon</span></code></a>(umat_name, props[, tangent_mode, ...])</p></td>
@@ -271,6 +272,9 @@ selected formulation. The convention is detailed on
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/fedoo.constitutivelaw.ThermalProperties.html#fedoo.constitutivelaw.ThermalProperties" title="fedoo.constitutivelaw.ThermalProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ThermalProperties</span></code></a>(thermal_conductivity, ...)</p></td>
 <td><p></p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/fedoo.constitutivelaw.SimcoonThermoMechanical.html#fedoo.constitutivelaw.SimcoonThermoMechanical" title="fedoo.constitutivelaw.SimcoonThermoMechanical"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimcoonThermoMechanical</span></code></a>(umat_name, props, ...)</p></td>
+<td><p>Simcoon <code class="docutils literal notranslate"><span class="pre">umat_T</span></code> material, at small or finite strain.</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -356,7 +360,7 @@ shear modulus.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="generated/fedoo.lib_elements.get_element.html" class="btn btn-neutral float-left" title="fedoo.lib_elements.get_element" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="generated/fedoo.mesh.generate_nodes.html" class="btn btn-neutral float-left" title="fedoo.mesh.generate_nodes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="generated/fedoo.constitutivelaw.ElasticIsotrop.html" class="btn btn-neutral float-right" title="fedoo.constitutivelaw.ElasticIsotrop" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

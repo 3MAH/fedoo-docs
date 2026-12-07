@@ -64,7 +64,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quick_start.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.StressEquilibrium.html">fedoo.weakform.StressEquilibrium</a></li>
@@ -73,6 +72,7 @@
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.ImplicitDynamic.copy.html">fedoo.weakform.ImplicitDynamic.copy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.ImplicitDynamic.get_all.html">fedoo.weakform.ImplicitDynamic.get_all</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.ImplicitDynamic.get_dissipation.html">fedoo.weakform.ImplicitDynamic.get_dissipation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.ImplicitDynamic.get_nodal_vector.html">fedoo.weakform.ImplicitDynamic.get_nodal_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.ImplicitDynamic.get_storage.html">fedoo.weakform.ImplicitDynamic.get_storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.ImplicitDynamic.get_weak_equation.html">fedoo.weakform.ImplicitDynamic.get_weak_equation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.ImplicitDynamic.initialize.html">fedoo.weakform.ImplicitDynamic.initialize</a></li>
@@ -93,11 +93,13 @@
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.ImplicitDynamic.nvar.html">fedoo.weakform.ImplicitDynamic.nvar</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.ImplicitDynamic.rayleigh_damping.html">fedoo.weakform.ImplicitDynamic.rayleigh_damping</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.ImplicitDynamic.space.html">fedoo.weakform.ImplicitDynamic.space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fedoo.weakform.ImplicitDynamic.tangent_depends_on_dt.html">fedoo.weakform.ImplicitDynamic.tangent_depends_on_dt</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.StressEquilibriumRI.html">fedoo.weakform.StressEquilibriumRI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.StressEquilibriumMixed.html">fedoo.weakform.StressEquilibriumMixed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.HeatEquation.html">fedoo.weakform.HeatEquation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.HeatCapacity.html">fedoo.weakform.HeatCapacity</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.PoroMechanicsSimple.html">fedoo.weakform.PoroMechanicsSimple</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.PoroMechanics.html">fedoo.weakform.PoroMechanics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.BeamEquilibrium.html">fedoo.weakform.BeamEquilibrium</a></li>
@@ -114,14 +116,17 @@
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.ExternalPressure.html">fedoo.weakform.ExternalPressure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.HourglassStiffness.html">fedoo.weakform.HourglassStiffness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.weakform.ArtificialDamping.html">fedoo.weakform.ArtificialDamping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../weak_form.html#default-quadrature-by-weak-form">Default quadrature by weak form</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../thermomechanical.html">Thermo-mechanical analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../boundary_conditions.html">Boundary conditions and constraints</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../post_processing.html">Post-Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>

@@ -64,11 +64,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quick_start.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../thermomechanical.html">Thermo-mechanical analysis</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../problem.html">Problem (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.problem</span></code>)</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="fedoo.problem.Linear.html">fedoo.problem.Linear</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fedoo.problem.Modal.html">fedoo.problem.Modal</a></li>
@@ -151,8 +151,9 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../boundary_conditions.html">Boundary conditions and constraints</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../post_processing.html">Post-Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../elements.html">Element library (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.lib_elements</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../poromechanics.html">Poromechanics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../heterogeneous.html">Heterogeneous structures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_problems.html">Define user problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
@@ -195,16 +196,39 @@
 pb.nr_parameters dict.</p>
 <dl>
 <dt>Parameter:</dt><dd><ul class="simple">
-<li><p>criterion: str in [‘Displacement’, ‘Force’, ‘Work’],
+<li><p>criterion: str in [‘Displacement’, ‘Force’, ‘Work’, ‘Fields’],
 default = “Displacement”.
 Type of convergence test.</p></li>
 </ul>
 </dd>
 <dt>Optional parameters that can be set as kargs:</dt><dd><ul>
+<li><p>‘fields’: dict, required for Fields. Maps field names to
+dictionaries containing nonnegative ‘atol’, ‘rtol’, and optional
+‘reference’. All free DOFs must be covered without overlaps.
+A key is the name of an unknown (“Disp”, “Temp”) or a tuple of
+names checked together as one field, for unknowns tied by
+constraints: (“Disp”, “MeanStrain”) with periodic boundary
+conditions.
+The residual threshold for each field is atol + rtol*reference;
+Fields converges when all normalized errors are below one.
+atol and rtol default to 0 and at least one must be positive.
+reference defaults to the norm of the reactions and applied
+loads of the field, recomputed at each iteration. It vanishes
+for an unloaded field (e.g. adiabatic temperature): such a
+field needs an atol, rtol alone raises ValueError.
+The errors of each field are stored in pb.nr_errors.
+Scalar tol/tol_nr does not change this residual threshold; it
+still bounds the residual of nonlinear constraints such as
+MeanMotion (10*tol).</p></li>
 <li><p>‘err0’: float or None, default = None.
 The reference error.
 If None (default), err0 is automatically computed. For Force,
 the current total force norm is recomputed at each iteration.
+When the problem has displacement and temperature unknowns, the
+Force error is the largest of the two fields, each divided by
+its own norm (forces and heat flows have different units); the
+two errors are stored in pb.nr_errors. Other unknowns
+(rotations, global DOFs) are checked with the displacement.
 A zero norm uses one for that evaluation only,
 making tol an absolute residual tolerance in force units.</p></li>
 <li><p>‘tol’: float, default is 5e-3.
@@ -259,6 +283,19 @@ remain active throughout.</p>
 Number of nonproductive iterations before early rejection. Ignored
 when check_early_divergence=False. Does not change the automatic
 tangent or adaptive stiffness triggers, or the immediate spike check.</p></li>
+<li><p>‘auto_tangent_switch_ratio’: float in [0, 1), default = 0.1.
+Automatic material tangent (Simcoon law with tangent_mode=”auto”):
+each increment starts with the continuum tangent and switches to
+the consistent one once the error is below this ratio of its
+reference, or below 10 times the tolerance (quadratic
+convergence near the solution). The reference is 1 at the first
+iteration (the normalized error: a small step switches at once)
+and the error of the first iteration afterwards. The law is
+evaluated once more at the switch, so that the matrix of that
+iteration is already the consistent one. The switch also happens
+when the error stalls, as for beams and shells, and the retry of
+a failed increment starts with the consistent tangent. 0 keeps
+only the stall and retry switches.</p></li>
 </ul>
 </dd>
 </dl>
