@@ -371,19 +371,32 @@ material-update interface from which this convention is taken.</p>
 <li><p>the assembly’s initial state-variable values, or zeros when none were
 supplied;</p></li>
 <li><p>identity <code class="docutils literal notranslate"><span class="pre">DR</span></code>;</p></li>
-<li><p>identity <code class="docutils literal notranslate"><span class="pre">F0</span></code> and <code class="docutils literal notranslate"><span class="pre">F1</span></code> for finite strain, or empty deformation-gradient
-arrays for small strain.</p></li>
+<li><p>the assembly’s initial deformation gradient as both <code class="docutils literal notranslate"><span class="pre">F0</span></code> and <code class="docutils literal notranslate"><span class="pre">F1</span></code> in
+finite strain, normally identity, or empty arrays in small strain.</p></li>
 </ul>
-<p>The <code class="docutils literal notranslate"><span class="pre">dtime</span> <span class="pre">==</span> <span class="pre">0</span></code> call is not a physical material increment. It must return
-the initial elastic tangent without advancing irreversible state, accumulating
-work, or evaluating expressions that divide by <code class="docutils literal notranslate"><span class="pre">dtime</span></code>. This tangent is
-stored as <code class="docutils literal notranslate"><span class="pre">ElasticMatrix</span></code> when <code class="docutils literal notranslate"><span class="pre">use_elastic_tangent=True</span></code> and is restored
-at the beginning of each increment for the elastic predictor.</p>
+<p>The initialization call must return the initial elastic tangent without
+advancing irreversible state, accumulating work, or evaluating expressions
+that divide by <code class="docutils literal notranslate"><span class="pre">dtime</span></code>.</p>
 <p>Use <code class="docutils literal notranslate"><span class="pre">start</span></code> to distinguish initialization from integration. All subsequent
 calls pass <code class="docutils literal notranslate"><span class="pre">start=False</span></code>, including Newton corrections of the first
 increment at <code class="docutils literal notranslate"><span class="pre">time</span> <span class="pre">==</span> <span class="pre">0</span></code>. Return the material’s initialized state in
 <code class="docutils literal notranslate"><span class="pre">statev_new</span></code>; Fedoo stores it, with components set through
 <code class="docutils literal notranslate"><span class="pre">set_initial_statev()</span></code> taking precedence.</p>
+</section>
+<section id="safe-elastic-tangent">
+<span id="user-problems-umat-safe-tangent"></span><h4>Safe elastic tangent<a class="headerlink" href="#safe-elastic-tangent" title="Link to this heading"></a></h4>
+<p>With <code class="docutils literal notranslate"><span class="pre">use_elastic_tangent=True</span></code>, a generic <code class="docutils literal notranslate"><span class="pre">MechanicalUMAT</span></code> uses the
+initial elastic tangent as its safe stiffness. In finite strain it stores
+the reference tangent and expresses it in the weak form’s tangent measure
+when needed. <code class="docutils literal notranslate"><span class="pre">NonLinear</span></code> can request this safe tangent on demand for
+elastic prediction or adaptive stiffness.</p>
+<p>If the elastic response varies with deformation, temperature, or material
+history, override <code class="docutils literal notranslate"><span class="pre">get_elastic_tangent(assembly,</span> <span class="pre">pb)</span></code> to evaluate it at the
+committed state without changing the state variables. Return the tangent in
+global axes and in the measure the weak form assembles. For the standard
+finite-strain conversion, this is <code class="docutils literal notranslate"><span class="pre">dS/dE</span></code> in TL and the spatial Lie tangent
+in UL. The Simcoon adapter provides an example of a committed-state query
+using elastic tangent mode on a private copy of the material state.</p>
 </section>
 <section id="initial-state-variables">
 <h4>Initial state variables<a class="headerlink" href="#initial-state-variables" title="Link to this heading"></a></h4>
@@ -479,8 +492,8 @@ kinematics instead of the default corotational strain measure. Such a law
 requires a geometrically nonlinear formulation; <code class="docutils literal notranslate"><span class="pre">F0</span></code> and <code class="docutils literal notranslate"><span class="pre">F1</span></code> remain
 empty in small strain.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">use_elastic_tangent</span></code></dt><dd><p>Control whether the initialization tangent is restored at the beginning of
-each increment.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">use_elastic_tangent</span></code></dt><dd><p>Enable the material’s <a class="reference internal" href="#user-problems-umat-safe-tangent"><span class="std std-ref">safe elastic tangent</span></a>
+for elastic prediction and adaptive stiffness.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">tangent_mode</span></code></dt><dd><p>Select the tangent requested from the callback.</p>
 </dd>
