@@ -103,6 +103,7 @@
 <li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.set_X.html">fedoo.Problem.set_X</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.set_active.html">fedoo.Problem.set_active</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.set_dof.html">fedoo.Problem.set_dof</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.set_reduction_cache.html">fedoo.Problem.set_reduction_cache</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.set_reuse_factorization.html">fedoo.Problem.set_reuse_factorization</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">fedoo.Problem.set_solver</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.solve.html">fedoo.Problem.solve</a></li>
@@ -124,6 +125,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#time-integration">Time integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#non-linear-solver">Non-Linear Solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#overcoming-simulation-instabilities">Overcoming Simulation Instabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../problem.html#other-options">Other options</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../boundary_conditions.html">Boundary conditions and constraints</a></li>
@@ -192,7 +194,7 @@ gradient based on the function scipy.sparse.linalg.cg.</p></li>
 (python-mumps must be installed). This is the recommended direct
 solver on arm64 platforms where pypardiso is not available.
 Unless <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS</span></code> is set, fedoo gives MUMPS at most
-8 threads, and at most the performance cores on Apple chips.
+8 threads, limited further by the detected performance-core count.
 Its analysis (ordering, symbolic factorization) is reused
 across the solves of a problem while the sparsity pattern of
 the matrix does not change.</p></li>

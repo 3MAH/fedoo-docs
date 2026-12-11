@@ -103,6 +103,7 @@
 <li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.set_X.html">fedoo.Problem.set_X</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.set_active.html">fedoo.Problem.set_active</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.set_dof.html">fedoo.Problem.set_dof</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.set_reduction_cache.html">fedoo.Problem.set_reduction_cache</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.set_reuse_factorization.html">fedoo.Problem.set_reuse_factorization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.set_solver.html">fedoo.Problem.set_solver</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.Problem.solve.html">fedoo.Problem.solve</a></li>
@@ -124,6 +125,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#time-integration">Time integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#non-linear-solver">Non-Linear Solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#overcoming-simulation-instabilities">Overcoming Simulation Instabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../problem.html#other-options">Other options</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../boundary_conditions.html">Boundary conditions and constraints</a></li>
@@ -279,16 +281,19 @@ where:</p>
 <tr class="row-even"><td><p><a class="reference internal" href="fedoo.Problem.set_dof.html#fedoo.Problem.set_dof" title="fedoo.Problem.set_dof"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Problem.set_dof</span></code></a>(name, value)</p></td>
 <td><p>Set values in the current degree-of-freedom vector.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.Problem.set_reuse_factorization.html#fedoo.Problem.set_reuse_factorization" title="fedoo.Problem.set_reuse_factorization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Problem.set_reuse_factorization</span></code></a>([reuse])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.Problem.set_reduction_cache.html#fedoo.Problem.set_reduction_cache" title="fedoo.Problem.set_reduction_cache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Problem.set_reduction_cache</span></code></a>([mode, ...])</p></td>
+<td><p>Set the policy and estimated build budget for the reduction cache.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.Problem.set_reuse_factorization.html#fedoo.Problem.set_reuse_factorization" title="fedoo.Problem.set_reuse_factorization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Problem.set_reuse_factorization</span></code></a>([reuse])</p></td>
 <td><p>Enable or disable factorization reuse for repeated solves.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.Problem.set_solver.html#fedoo.Problem.set_solver" title="fedoo.Problem.set_solver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Problem.set_solver</span></code></a>([solver, symmetric])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.Problem.set_solver.html#fedoo.Problem.set_solver" title="fedoo.Problem.set_solver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Problem.set_solver</span></code></a>([solver, symmetric])</p></td>
 <td><p>Define the solver for the linear system resolution.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.Problem.solve.html#fedoo.Problem.solve" title="fedoo.Problem.solve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Problem.solve</span></code></a>(**kargs)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.Problem.solve.html#fedoo.Problem.solve" title="fedoo.Problem.solve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Problem.solve</span></code></a>(**kargs)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.Problem.update_boundary_conditions.html#fedoo.Problem.update_boundary_conditions" title="fedoo.Problem.update_boundary_conditions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Problem.update_boundary_conditions</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.Problem.update_boundary_conditions.html#fedoo.Problem.update_boundary_conditions" title="fedoo.Problem.update_boundary_conditions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Problem.update_boundary_conditions</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
 </tbody>

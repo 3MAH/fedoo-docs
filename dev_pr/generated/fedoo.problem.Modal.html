@@ -102,6 +102,7 @@
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.Modal.set_active.html">fedoo.problem.Modal.set_active</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.Modal.set_dof.html">fedoo.problem.Modal.set_dof</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.Modal.set_mode.html">fedoo.problem.Modal.set_mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fedoo.problem.Modal.set_reduction_cache.html">fedoo.problem.Modal.set_reduction_cache</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.Modal.set_reuse_factorization.html">fedoo.problem.Modal.set_reuse_factorization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.Modal.set_solver.html">fedoo.problem.Modal.set_solver</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.Modal.solve.html">fedoo.problem.Modal.solve</a></li>
@@ -135,6 +136,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#time-integration">Time integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#non-linear-solver">Non-Linear Solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#overcoming-simulation-instabilities">Overcoming Simulation Instabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../problem.html#other-options">Other options</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../boundary_conditions.html">Boundary conditions and constraints</a></li>
@@ -292,16 +294,19 @@ are expressed in radians per unit of time.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.Modal.set_mode.html#fedoo.problem.Modal.set_mode" title="fedoo.problem.Modal.set_mode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Modal.set_mode</span></code></a>(index[, scale, update_weakform])</p></td>
 <td><p>Install one mode shape as the current displacement solution.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.Modal.set_reuse_factorization.html#fedoo.problem.Modal.set_reuse_factorization" title="fedoo.problem.Modal.set_reuse_factorization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Modal.set_reuse_factorization</span></code></a>([reuse])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.Modal.set_reduction_cache.html#fedoo.problem.Modal.set_reduction_cache" title="fedoo.problem.Modal.set_reduction_cache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Modal.set_reduction_cache</span></code></a>([mode, max_memory_mib])</p></td>
+<td><p>Set the policy and estimated build budget for the reduction cache.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.Modal.set_reuse_factorization.html#fedoo.problem.Modal.set_reuse_factorization" title="fedoo.problem.Modal.set_reuse_factorization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Modal.set_reuse_factorization</span></code></a>([reuse])</p></td>
 <td><p>Enable or disable factorization reuse for repeated solves.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.Modal.set_solver.html#fedoo.problem.Modal.set_solver" title="fedoo.problem.Modal.set_solver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Modal.set_solver</span></code></a>([solver, which, tol, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.Modal.set_solver.html#fedoo.problem.Modal.set_solver" title="fedoo.problem.Modal.set_solver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Modal.set_solver</span></code></a>([solver, which, tol, ...])</p></td>
 <td><p>Configure the symmetric generalized eigensolver.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.Modal.solve.html#fedoo.problem.Modal.solve" title="fedoo.problem.Modal.solve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Modal.solve</span></code></a>([n_modes, sigma])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.Modal.solve.html#fedoo.problem.Modal.solve" title="fedoo.problem.Modal.solve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Modal.solve</span></code></a>([n_modes, sigma])</p></td>
 <td><p>Solve the generalized eigenvalue problem.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.Modal.update_boundary_conditions.html#fedoo.problem.Modal.update_boundary_conditions" title="fedoo.problem.Modal.update_boundary_conditions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Modal.update_boundary_conditions</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.Modal.update_boundary_conditions.html#fedoo.problem.Modal.update_boundary_conditions" title="fedoo.problem.Modal.update_boundary_conditions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Modal.update_boundary_conditions</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
 </tbody>

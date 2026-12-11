@@ -101,6 +101,10 @@
 <li class="toctree-l3"><a class="reference internal" href="#numerical-stabilization-techniques">Numerical Stabilization Techniques</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#other-options">Other options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#constraint-reduction-cache">Constraint reduction cache</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="boundary_conditions.html">Boundary conditions and constraints</a></li>
@@ -771,6 +775,36 @@ problem-level time integrators.</p></li>
 <p>Example: <a class="reference internal" href="examples/finite_strain/neohookean_snap_through.html#sphx-glr-examples-finite-strain-neohookean-snap-through-py"><span class="std std-ref">Snap-through of a compressed Neo-Hookean blade (static vs implicit dynamics)</span></a>
 (Newmark integrator on a <a class="reference internal" href="generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">NonLinear</span></code></a> problem, passing a limit point).</p>
 </section>
+</section>
+</section>
+<section id="other-options">
+<h2>Other options<a class="headerlink" href="#other-options" title="Link to this heading"></a></h2>
+<section id="constraint-reduction-cache">
+<span id="id1"></span><h3>Constraint reduction cache<a class="headerlink" href="#constraint-reduction-cache" title="Link to this heading"></a></h3>
+<p>For repeated solves with the same stiffness pattern and constraints, fedoo
+can cache the mapping that forms the reduced matrix
+<span class="math notranslate nohighlight">\(C^{\mathsf{T}} A C\)</span>. The mapping retains structural zeros so a solver
+such as standalone MUMPS can reuse its symbolic analysis. A wide MPC can
+generate many contributions for each stiffness entry, increasing temporary
+memory during the cache build.</p>
+<p>Use <a class="reference internal" href="generated/fedoo.Problem.set_reduction_cache.html#fedoo.Problem.set_reduction_cache" title="fedoo.Problem.set_reduction_cache"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_reduction_cache()</span></code></a> to select the
+policy for one problem:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pb</span><span class="o">.</span><span class="n">set_reduction_cache</span><span class="p">(</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">max_memory_mib</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (default) estimates cache build memory before expanding the
+contributions. Above the budget it warns and uses the sparse matrix
+product for that stiffness pattern and constraint matrix.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> uses the sparse matrix product directly. All boundary conditions
+and MPC equations still apply.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;on&quot;</span></code> builds the cache when the pattern repeats, with a warning if the
+estimate exceeds the budget.</p></li>
+</ul>
+<p>The default 128 MiB budget applies to the estimated cache build and work
+arrays. It does not measure currently available RAM or cap total process
+memory. The reduced matrix and the solver’s factorization need their own
+memory, including when the cache is disabled.</p>
 </section>
 </section>
 </section>

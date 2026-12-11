@@ -167,7 +167,14 @@ $ pip install "fedoo[plot,gui]" # interactive Qt viewer
 <p><a class="reference external" href="https://numba.pydata.org/">numba</a> is optional and not installed by fedoo.
 When it is present (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">numba</span></code> or <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">install</span> <span class="pre">-c</span> <span class="pre">conda-forge</span>
 <span class="pre">numba</span></code>), the assembly uses compiled kernels instead of numpy, on the number
-of threads given by <code class="docutils literal notranslate"><span class="pre">fedoo.get_config()[&quot;N_THREADS&quot;]</span></code>.</p>
+of threads given by <code class="docutils literal notranslate"><span class="pre">fedoo.get_config()[&quot;N_THREADS&quot;]</span></code>.
+With the default value of <code class="docutils literal notranslate"><span class="pre">0</span></code>, fedoo uses the physical performance-core
+count if it can detect it on Apple Silicon, hybrid Windows systems, or
+Intel hybrid systems with the corresponding Linux topology files. Otherwise
+assembly uses Numba’s default thread count. A positive <code class="docutils literal notranslate"><span class="pre">N_THREADS</span></code> overrides
+this policy, up to Numba’s configured thread limit. This setting controls
+the number of workers. The OS still decides where they run. Simcoon retains
+its own automatic setting when <code class="docutils literal notranslate"><span class="pre">N_THREADS</span></code> is zero.</p>
 </section>
 <section id="sparse-solvers">
 <h2>Sparse solvers<a class="headerlink" href="#sparse-solvers" title="Link to this heading"></a></h2>
@@ -204,10 +211,11 @@ kernels through Apple’s vecLib:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ conda install -c conda-forge "libblas=*=*accelerate" python-mumps
 </pre></div>
 </div>
-<p>fedoo runs MUMPS on at most 8 threads (performance cores only on Apple
-chips) unless <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS</span></code> is set, and sets <code class="docutils literal notranslate"><span class="pre">KMP_BLOCKTIME=1</span></code>
-at import on macOS when pypardiso is absent. Define either variable before
-importing fedoo to override.</p>
+<p>By default, fedoo uses up to 8 threads for standalone MUMPS, limited
+further by the detected performance-core count on supported systems.
+To tune performance, set <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS</span></code> before starting Python.</p>
+<p>On macOS, if <code class="docutils literal notranslate"><span class="pre">pypardiso</span></code> is absent, fedoo defaults <code class="docutils literal notranslate"><span class="pre">KMP_BLOCKTIME</span></code> to
+<code class="docutils literal notranslate"><span class="pre">1</span></code>. You can override it before starting Python.</p>
 <p>On Linux and Windows x86_64 (Intel or AMD), prefer the MKL variant,
 with pypardiso, which then shares the same MKL:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ conda install -c conda-forge "libblas=*=*mkl" pypardiso

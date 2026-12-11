@@ -115,6 +115,7 @@
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_initial_displacement.html">fedoo.problem.ExplicitDynamic.set_initial_displacement</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_initial_velocity.html">fedoo.problem.ExplicitDynamic.set_initial_velocity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_rayleigh_damping.html">fedoo.problem.ExplicitDynamic.set_rayleigh_damping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_reduction_cache.html">fedoo.problem.ExplicitDynamic.set_reduction_cache</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_reuse_factorization.html">fedoo.problem.ExplicitDynamic.set_reuse_factorization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_solver.html">fedoo.problem.ExplicitDynamic.set_solver</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_start.html">fedoo.problem.ExplicitDynamic.set_start</a></li>
@@ -146,6 +147,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#time-integration">Time integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#non-linear-solver">Non-Linear Solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../problem.html#overcoming-simulation-instabilities">Overcoming Simulation Instabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../problem.html#other-options">Other options</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../boundary_conditions.html">Boundary conditions and constraints</a></li>
@@ -356,34 +358,37 @@ but does not restore the previous solved effective system or its forces.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_rayleigh_damping.html#fedoo.problem.ExplicitDynamic.set_rayleigh_damping" title="fedoo.problem.ExplicitDynamic.set_rayleigh_damping"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.set_rayleigh_damping</span></code></a>(alpha, beta)</p></td>
 <td><p>Override weakform damping with <code class="docutils literal notranslate"><span class="pre">C</span> <span class="pre">=</span> <span class="pre">alpha*M</span> <span class="pre">+</span> <span class="pre">beta*K</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_reuse_factorization.html#fedoo.problem.ExplicitDynamic.set_reuse_factorization" title="fedoo.problem.ExplicitDynamic.set_reuse_factorization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.set_reuse_factorization</span></code></a>([reuse])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_reduction_cache.html#fedoo.problem.ExplicitDynamic.set_reduction_cache" title="fedoo.problem.ExplicitDynamic.set_reduction_cache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.set_reduction_cache</span></code></a>([mode, ...])</p></td>
+<td><p>Set the policy and estimated build budget for the reduction cache.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_reuse_factorization.html#fedoo.problem.ExplicitDynamic.set_reuse_factorization" title="fedoo.problem.ExplicitDynamic.set_reuse_factorization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.set_reuse_factorization</span></code></a>([reuse])</p></td>
 <td><p>Enable or disable factorization reuse for repeated solves.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_solver.html#fedoo.problem.ExplicitDynamic.set_solver" title="fedoo.problem.ExplicitDynamic.set_solver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.set_solver</span></code></a>([solver, symmetric])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_solver.html#fedoo.problem.ExplicitDynamic.set_solver" title="fedoo.problem.ExplicitDynamic.set_solver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.set_solver</span></code></a>([solver, symmetric])</p></td>
 <td><p>Define the solver for the linear system resolution.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_start.html#fedoo.problem.ExplicitDynamic.set_start" title="fedoo.problem.ExplicitDynamic.set_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.set_start</span></code></a>([save_results, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_start.html#fedoo.problem.ExplicitDynamic.set_start" title="fedoo.problem.ExplicitDynamic.set_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.set_start</span></code></a>([save_results, ...])</p></td>
 <td><p>Commit assembly history and optionally save the accepted state.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_time_integrator.html#fedoo.problem.ExplicitDynamic.set_time_integrator" title="fedoo.problem.ExplicitDynamic.set_time_integrator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.set_time_integrator</span></code></a>(...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_time_integrator.html#fedoo.problem.ExplicitDynamic.set_time_integrator" title="fedoo.problem.ExplicitDynamic.set_time_integrator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.set_time_integrator</span></code></a>(...)</p></td>
 <td><p>Attach an explicit second-order time integrator.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.solve.html#fedoo.problem.ExplicitDynamic.solve" title="fedoo.problem.ExplicitDynamic.solve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.solve</span></code></a>(**kwargs)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.solve.html#fedoo.problem.ExplicitDynamic.solve" title="fedoo.problem.ExplicitDynamic.solve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.solve</span></code></a>(**kwargs)</p></td>
 <td><p>Solve the current effective system using <code class="xref py py-class docutils literal notranslate"><span class="pre">Problem</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.solve_history.html#fedoo.problem.ExplicitDynamic.solve_history" title="fedoo.problem.ExplicitDynamic.solve_history"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.solve_history</span></code></a>(tmax[, dt, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.solve_history.html#fedoo.problem.ExplicitDynamic.solve_history" title="fedoo.problem.ExplicitDynamic.solve_history"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.solve_history</span></code></a>(tmax[, dt, ...])</p></td>
 <td><p>Solve a complete explicit-dynamic time history.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.solve_time_increment.html#fedoo.problem.ExplicitDynamic.solve_time_increment" title="fedoo.problem.ExplicitDynamic.solve_time_increment"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.solve_time_increment</span></code></a>([...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.solve_time_increment.html#fedoo.problem.ExplicitDynamic.solve_time_increment" title="fedoo.problem.ExplicitDynamic.solve_time_increment"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.solve_time_increment</span></code></a>([...])</p></td>
 <td><p>Prepare, solve and update one complete explicit increment.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.to_start.html#fedoo.problem.ExplicitDynamic.to_start" title="fedoo.problem.ExplicitDynamic.to_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.to_start</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.to_start.html#fedoo.problem.ExplicitDynamic.to_start" title="fedoo.problem.ExplicitDynamic.to_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.to_start</span></code></a>()</p></td>
 <td><p>Restore the last state committed by <a class="reference internal" href="fedoo.problem.ExplicitDynamic.set_start.html#fedoo.problem.ExplicitDynamic.set_start" title="fedoo.problem.ExplicitDynamic.set_start"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_start()</span></code></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.update.html#fedoo.problem.ExplicitDynamic.update" title="fedoo.problem.ExplicitDynamic.update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.update</span></code></a>([compute, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.update.html#fedoo.problem.ExplicitDynamic.update" title="fedoo.problem.ExplicitDynamic.update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.update</span></code></a>([compute, ...])</p></td>
 <td><p>Advance kinematics and optionally update the assembly.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.update_boundary_conditions.html#fedoo.problem.ExplicitDynamic.update_boundary_conditions" title="fedoo.problem.ExplicitDynamic.update_boundary_conditions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.update_boundary_conditions</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.ExplicitDynamic.update_boundary_conditions.html#fedoo.problem.ExplicitDynamic.update_boundary_conditions" title="fedoo.problem.ExplicitDynamic.update_boundary_conditions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExplicitDynamic.update_boundary_conditions</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
 </tbody>
