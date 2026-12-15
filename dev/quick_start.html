@@ -143,10 +143,10 @@
 </section>
 <section id="create-the-modeling-space">
 <h2>Create the modeling space<a class="headerlink" href="#create-the-modeling-space" title="Link to this heading"></a></h2>
-<p>In fedoo, most of objects are associated to a modeling space. The modeling space is a space in which the variables and coordinates are created.
-Use <code class="docutils literal notranslate"><span class="pre">'3D'</span></code> for three-dimensional problems, <code class="docutils literal notranslate"><span class="pre">'2Dplane'</span></code> (or <code class="docutils literal notranslate"><span class="pre">'2D'</span></code>)
-for plane strain, <code class="docutils literal notranslate"><span class="pre">'2Dstress'</span></code> for plane stress, and <code class="docutils literal notranslate"><span class="pre">'2Daxi'</span></code> for
-axisymmetric problems.</p>
+<p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelingSpace</span></code> defines the coordinates and unknowns used by
+the weak formulation. Create it before defining the weak form. Use <code class="docutils literal notranslate"><span class="pre">&quot;3D&quot;</span></code>
+for three-dimensional problems, <code class="docutils literal notranslate"><span class="pre">&quot;2Dplane&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">&quot;2D&quot;</span></code>) for plane strain,
+<code class="docutils literal notranslate"><span class="pre">&quot;2Dstress&quot;</span></code> for plane stress, and <code class="docutils literal notranslate"><span class="pre">&quot;2Daxi&quot;</span></code> for axisymmetric problems.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"3D"</span><span class="p">)</span>
 </pre></div>
 </div>

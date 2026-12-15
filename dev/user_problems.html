@@ -133,10 +133,11 @@ point; derive directly from <code class="xref py py-class docutils literal notra
 only when full control over the Fedoo constitutive lifecycle is required.</p>
 <section id="define-a-weak-form-from-differential-operators">
 <h2>Define a weak form from differential operators<a class="headerlink" href="#define-a-weak-form-from-differential-operators" title="Link to this heading"></a></h2>
-<p>A modeling space owns the unknown fields and creates their differential
-operators. The <code class="docutils literal notranslate"><span class="pre">virtual</span></code> property selects the test-function side of a weak
-term. Ordinary Python arithmetic combines these objects into a
-<code class="xref py py-class docutils literal notranslate"><span class="pre">DiffOp</span></code> expression.</p>
+<p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelingSpace</span></code> owns the unknown fields and creates
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DiffOp</span></code> expressions for their values and derivatives.
+Use <code class="xref py py-attr docutils literal notranslate"><span class="pre">virtual</span></code> to obtain the corresponding
+test function or test derivative. Combine the trial and test expressions with
+ordinary Python arithmetic to build the weak form.</p>
 <p>The following example defines the weak form of the Poisson equation</p>
 <div class="math notranslate nohighlight">
 \[\int_\Omega \nabla \delta u \mathbin{\cdot} \nabla u\,d\Omega = 0.\]</div>
