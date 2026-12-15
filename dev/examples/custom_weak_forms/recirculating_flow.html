@@ -67,6 +67,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -116,7 +117,7 @@ to download the full example code.</p>
 <span id="sphx-glr-examples-custom-weak-forms-recirculating-flow-py"></span><h1>Lid-driven cavity (Stokes flow) with a user-defined weak form<a class="headerlink" href="#lid-driven-cavity-stokes-flow-with-a-user-defined-weak-form" title="Link to this heading"></a></h1>
 <p>Steady incompressible Stokes flow in a unit square cavity whose top wall
 moves at a unit velocity, written with the differential operators of a
-<code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.ModelingSpace</span></code> and a <code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.WeakForm</span></code>. The mixed problem
+<a class="reference internal" href="../../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.ModelingSpace</span></code></a> and a <a class="reference internal" href="../../user_problems.html#fedoo.WeakForm" title="fedoo.WeakForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.WeakForm</span></code></a>. The mixed problem
 uses the stable <code class="docutils literal notranslate"><span class="pre">p1+/p1</span></code> element (bubble-enriched velocity, linear
 pressure). The weak form is the one of the Stokes example around a cylinder:</p>
 <div class="math notranslate nohighlight">
@@ -221,7 +222,7 @@ PyVista on the plotted mesh (<code class="docutils literal notranslate"><span cl
 <span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-<img src="../../_images/sphx_glr_recirculating_flow_001.png" srcset="../../_images/sphx_glr_recirculating_flow_001.png" alt="recirculating flow" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.575 seconds)</p>
+<img src="../../_images/sphx_glr_recirculating_flow_001.png" srcset="../../_images/sphx_glr_recirculating_flow_001.png" alt="recirculating flow" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.460 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-custom-weak-forms-recirculating-flow-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/c3eedd0540a7e61e69420cf7e421d0ea/recirculating_flow.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">recirculating_flow.ipynb</span></code></a></p>

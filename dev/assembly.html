@@ -66,6 +66,7 @@
 <li class="toctree-l1"><a class="reference internal" href="mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -187,7 +188,7 @@ a differential operator on a mesh being given the dof results and the type of el
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>mesh</strong> (<em>string</em><em> or </em><a class="reference internal" href="generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><em>Mesh</em></a>) – If mesh is a string, it should be a meshname.
 Define the mesh to get the results from</p></li>
-<li><p><strong>operator</strong> (<em>DiffOp</em>) – Differential operator defining the required results</p></li>
+<li><p><strong>operator</strong> (<a class="reference internal" href="user_problems.html#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><em>DiffOp</em></a>) – Differential operator defining the required results</p></li>
 <li><p><strong>U</strong> (<em>numpy.ndarray</em>) – Vector containing all the DoF solution</p></li>
 <li><p><strong>Return</strong> (<em>numpy.ndarray</em>) – A Vector containing the values on each element.
 It is computed using an arithmetic mean of the values from gauss points
@@ -205,7 +206,7 @@ a differential operator on a mesh being given the dof results and the type of el
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>operator</strong> (<em>DiffOp</em>) – Differential operator defining the required results</p></li>
+<li><p><strong>operator</strong> (<a class="reference internal" href="user_problems.html#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><em>DiffOp</em></a>) – Differential operator defining the required results</p></li>
 <li><p><strong>U</strong> (<em>numpy.ndarray</em>) – Vector containing all the DoF solution</p></li>
 <li><p><strong>use_local_dof</strong> (<em>bool</em><em>, </em><em>default: False</em>) – if True, U is interpreted as local dof for each node in element
 The dof should be ordered so that U.reshape(mesh.n_elm_nodes, space.nvar, mesh.n_elements)[i,var,el]
@@ -248,7 +249,7 @@ a differential operator on a mesh being given the dof results and the type of el
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>operator</strong> (<em>DiffOp</em>) – Differential operator defining the required results</p></li>
+<li><p><strong>operator</strong> (<a class="reference internal" href="user_problems.html#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><em>DiffOp</em></a>) – Differential operator defining the required results</p></li>
 <li><p><strong>U</strong> (<em>numpy.ndarray</em>) – Vector containing all the DoF solution</p></li>
 <li><p><strong>Return</strong> (<em>numpy.ndarray</em>) – A Vector containing the values on each node.
 An interpolation is used to get the node values from the gauss point values on each element.
@@ -307,7 +308,7 @@ for a weak form using <code class="docutils literal notranslate"><span class="pr
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>wf</strong> (<em>DiffOp</em>) – Bilinear operator (terms without trial function are ignored).</p></li>
+<li><p><strong>wf</strong> (<a class="reference internal" href="user_problems.html#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><em>DiffOp</em></a>) – Bilinear operator (terms without trial function are ignored).</p></li>
 <li><p><strong>nodal_vector</strong> (<em>array_like</em>) – One value per variable and node, in the global DOF order.</p></li>
 </ul>
 </dd>
@@ -347,7 +348,7 @@ virtual/test field (u*) symbolic.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>Args</strong></p></li>
-<li><p><strong>wf</strong> (<em>DiffOp</em>) – A bilinear opearator associated with a weakform that may be used
+<li><p><strong>wf</strong> (<a class="reference internal" href="user_problems.html#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><em>DiffOp</em></a>) – A bilinear opearator associated with a weakform that may be used
 to build a global matrix (e.g., stiffness or mass matrix).</p></li>
 <li><p><strong>nodal_vector</strong> (<em>array_like</em>) – The discrete values (Degrees of Freedom) used to instantiate
 the trial field. By default, the vector is interpreted in the

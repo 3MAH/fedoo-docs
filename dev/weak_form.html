@@ -92,6 +92,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#default-quadrature-by-weak-form">Default quadrature by weak form</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -146,10 +147,8 @@ integration. The domain of integration is defined using a
 corresponding <a class="reference internal" href="assembly.html#fedoo.Assembly" title="fedoo.Assembly"><code class="xref py py-class docutils literal notranslate"><span class="pre">Assembly</span></code></a>.</p></li>
 </ul>
 </div></blockquote>
-<p>The weakform library of Fedoo includes a few classical weak formulations. Each
-weak formulation is a class deriving from the WeakForm class. The
-developpement of new weak formulations can be made by copying and modifying an
-existing class.</p>
+<p>Fedoo provides built-in weak formulations for common problems, including
+mechanics and heat transfer.</p>
 <p>The WeakForm library contains the following classes:</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
@@ -316,6 +315,12 @@ four for <code class="docutils literal notranslate"><span class="pre">quad4inter
 storage weak form’s own <code class="docutils literal notranslate"><span class="pre">assembly_options</span></code> to override mass or heat
 capacity independently.</p>
 </section>
+</section>
+<section id="custom-weak-forms">
+<h1>Custom weak forms<a class="headerlink" href="#custom-weak-forms" title="Link to this heading"></a></h1>
+<p>The guide to <a class="reference internal" href="user_problems.html#define-custom-weak-form"><span class="std std-ref">custom weak forms</span></a> describes how
+to define an equation from differential operators or implement a weak form
+with its own update logic.</p>
 </section>
 
 

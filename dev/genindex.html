@@ -63,6 +63,7 @@
 <li class="toctree-l1"><a class="reference internal" href="mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -126,6 +127,7 @@
  | <a href="#S"><strong>S</strong></a>
  | <a href="#T"><strong>T</strong></a>
  | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
  | <a href="#W"><strong>W</strong></a>
  | <a href="#Y"><strong>Y</strong></a>
  
@@ -1111,8 +1113,6 @@
         <li><a href="generated/fedoo.constraint.SurfaceForce.delete_global_mat.html#fedoo.constraint.SurfaceForce.delete_global_mat">(SurfaceForce method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="assembly.html#fedoo.Assembly.delete_memory">delete_memory() (Assembly static method)</a>
 
       <ul>
@@ -1123,6 +1123,10 @@
         <li><a href="generated/fedoo.constraint.SurfaceForce.delete_memory.html#fedoo.constraint.SurfaceForce.delete_memory">(SurfaceForce static method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.derivative">derivative() (ModelingSpace method)</a>
+</li>
       <li><a href="generated/fedoo.Mesh.determine_data_type.html#fedoo.Mesh.determine_data_type">determine_data_type() (Mesh method)</a>
 
       <ul>
@@ -1137,6 +1141,8 @@
         <li><a href="generated/fedoo.ProblemDataSet.dict_data.html#fedoo.ProblemDataSet.dict_data">(ProblemDataSet property)</a>
 </li>
       </ul></li>
+      <li><a href="user_problems.html#fedoo.core.diffop.DiffOp">DiffOp (class in fedoo.core.diffop)</a>
+</li>
       <li><a href="generated/fedoo.mesh.disk_mesh.html#fedoo.mesh.disk_mesh">disk_mesh() (in module fedoo.mesh)</a>
 </li>
       <li><a href="generated/fedoo.constraint.DistributedForce.html#fedoo.constraint.DistributedForce">DistributedForce (class in fedoo.constraint)</a>
@@ -1556,6 +1562,8 @@
 </li>
         <li><a href="generated/fedoo.problem.Modal.get_active.html#fedoo.problem.Modal.get_active">(Modal static method)</a>
 </li>
+        <li><a href="user_problems.html#fedoo.ModelingSpace.get_active">(ModelingSpace static method)</a>
+</li>
         <li><a href="generated/fedoo.problem.NonLinear.get_active.html#fedoo.problem.NonLinear.get_active">(NonLinear static method)</a>
 </li>
         <li><a href="generated/fedoo.Problem.get_active.html#fedoo.Problem.get_active">(Problem static method)</a>
@@ -1643,6 +1651,8 @@
         <li><a href="generated/fedoo.Mesh.get_all.html#fedoo.Mesh.get_all">(Mesh static method)</a>
 </li>
         <li><a href="generated/fedoo.problem.Modal.get_all.html#fedoo.problem.Modal.get_all">(Modal static method)</a>
+</li>
+        <li><a href="user_problems.html#fedoo.ModelingSpace.get_all">(ModelingSpace static method)</a>
 </li>
         <li><a href="generated/fedoo.MPC.get_all.html#fedoo.MPC.get_all">(MPC static method)</a>
 </li>
@@ -1797,6 +1807,8 @@
         <li><a href="generated/fedoo.ProblemDataSet.get_data.html#fedoo.ProblemDataSet.get_data">(ProblemDataSet method)</a>
 </li>
       </ul></li>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.get_dimension">get_dimension() (ModelingSpace method)</a>
+</li>
       <li><a href="generated/fedoo.problem.ExplicitDynamic.get_disp.html#fedoo.problem.ExplicitDynamic.get_disp">get_disp() (ExplicitDynamic method)</a>
 
       <ul>
@@ -2237,6 +2249,8 @@
 </li>
       <li><a href="generated/fedoo.constitutivelaw.ElastoPlasticity.get_plasticity.html#fedoo.constitutivelaw.ElastoPlasticity.get_plasticity">get_plasticity() (ElastoPlasticity method)</a>
 </li>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.get_rank_vector">get_rank_vector() (ModelingSpace method)</a>
+</li>
       <li><a href="assembly.html#fedoo.Assembly.get_reference_measure_ratio">get_reference_measure_ratio() (Assembly method)</a>
 
       <ul>
@@ -2448,6 +2462,8 @@
       <li><a href="generated/fedoo.core.BoundaryCondition.get_true_value.html#fedoo.core.BoundaryCondition.get_true_value">get_true_value() (BoundaryCondition method)</a>
 </li>
       <li><a href="generated/fedoo.core.BoundaryCondition.get_value.html#fedoo.core.BoundaryCondition.get_value">get_value() (BoundaryCondition method)</a>
+</li>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.get_vector">get_vector() (ModelingSpace method)</a>
 </li>
       <li><a href="generated/fedoo.problem.ExplicitDynamic.get_velocity.html#fedoo.problem.ExplicitDynamic.get_velocity">get_velocity() (ExplicitDynamic method)</a>
 
@@ -2945,6 +2961,8 @@
 </li>
       <li><a href="generated/fedoo.constraint.IPCSelfContact.html#fedoo.constraint.IPCSelfContact">IPCSelfContact (class in fedoo.constraint)</a>
 </li>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.is_axisymmetric">is_axisymmetric (ModelingSpace property)</a>
+</li>
       <li><a href="generated/fedoo.problem.Linear.is_dynamic.html#fedoo.problem.Linear.is_dynamic">is_dynamic (Linear property)</a>
 
       <ul>
@@ -3027,6 +3045,8 @@
         <li><a href="generated/fedoo.constitutivelaw.FE2.is_isotropic.html#fedoo.constitutivelaw.FE2.is_isotropic">(FE2 attribute)</a>
 </li>
         <li><a href="generated/fedoo.constitutivelaw.Heterogeneous.is_isotropic.html#fedoo.constitutivelaw.Heterogeneous.is_isotropic">(Heterogeneous attribute)</a>
+</li>
+        <li><a href="user_problems.html#fedoo.core.mechanical3d.Mechanical3D.is_isotropic">(Mechanical3D attribute)</a>
 </li>
         <li><a href="generated/fedoo.constitutivelaw.Simcoon.is_isotropic.html#fedoo.constitutivelaw.Simcoon.is_isotropic">(Simcoon attribute)</a>
 </li>
@@ -3263,6 +3283,12 @@
 </li>
       <li><a href="generated/fedoo.ListBC.list_all.html#fedoo.ListBC.list_all">list_all() (ListBC method)</a>
 </li>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.list_coordinates">list_coordinates() (ModelingSpace method)</a>
+</li>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.list_variables">list_variables() (ModelingSpace method)</a>
+</li>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.list_vectors">list_vectors() (ModelingSpace method)</a>
+</li>
       <li><a href="generated/fedoo.weakform.ImplicitDynamic.list_weakform.html#fedoo.weakform.ImplicitDynamic.list_weakform">list_weakform (ImplicitDynamic property)</a>
 
       <ul>
@@ -3291,6 +3317,8 @@
         <li><a href="generated/fedoo.ProblemDataSet.load_dict.html#fedoo.ProblemDataSet.load_dict">(ProblemDataSet method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/fedoo.constitutivelaw.CompositeUD.local2global_H.html#fedoo.constitutivelaw.CompositeUD.local2global_H">local2global_H() (CompositeUD method)</a>
 
       <ul>
@@ -3311,8 +3339,6 @@
         <li><a href="generated/fedoo.constitutivelaw.SimcoonThermoMechanical.local2global_H.html#fedoo.constitutivelaw.SimcoonThermoMechanical.local2global_H">(SimcoonThermoMechanical method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/fedoo.constitutivelaw.CohesiveLaw.local2global_K.html#fedoo.constitutivelaw.CohesiveLaw.local2global_K">local2global_K() (CohesiveLaw method)</a>
 
       <ul>
@@ -3386,6 +3412,8 @@
 </li>
         <li><a href="generated/fedoo.problem.Modal.make_active.html#fedoo.problem.Modal.make_active">(Modal method)</a>
 </li>
+        <li><a href="user_problems.html#fedoo.ModelingSpace.make_active">(ModelingSpace method)</a>
+</li>
         <li><a href="generated/fedoo.problem.NonLinear.make_active.html#fedoo.problem.NonLinear.make_active">(NonLinear method)</a>
 </li>
         <li><a href="generated/fedoo.Problem.make_active.html#fedoo.Problem.make_active">(Problem method)</a>
@@ -3407,6 +3435,8 @@
         <li><a href="generated/fedoo.constitutivelaw.FE2.manages_material_frame.html#fedoo.constitutivelaw.FE2.manages_material_frame">(FE2 attribute)</a>
 </li>
         <li><a href="generated/fedoo.constitutivelaw.Heterogeneous.manages_material_frame.html#fedoo.constitutivelaw.Heterogeneous.manages_material_frame">(Heterogeneous attribute)</a>
+</li>
+        <li><a href="user_problems.html#fedoo.core.mechanical3d.Mechanical3D.manages_material_frame">(Mechanical3D attribute)</a>
 </li>
         <li><a href="generated/fedoo.constitutivelaw.Simcoon.manages_material_frame.html#fedoo.constitutivelaw.Simcoon.manages_material_frame">(Simcoon property)</a>
 </li>
@@ -3445,6 +3475,10 @@
 </li>
       <li><a href="generated/fedoo.constraint.MeanValueConstraint.html#fedoo.constraint.MeanValueConstraint">MeanValueConstraint (class in fedoo.constraint)</a>
 </li>
+      <li><a href="user_problems.html#fedoo.core.mechanical3d.Mechanical3D">Mechanical3D (class in fedoo.core.mechanical3d)</a>
+</li>
+      <li><a href="user_problems.html#fedoo.core.mechanical3d.MechanicalUMAT">MechanicalUMAT (class in fedoo.core.mechanical3d)</a>
+</li>
       <li><a href="generated/fedoo.Mesh.merge_coincident_nodes.html#fedoo.Mesh.merge_coincident_nodes">merge_coincident_nodes() (Mesh method)</a>
 
       <ul>
@@ -3464,6 +3498,8 @@
       <li><a href="generated/fedoo.MultiMesh.mesh_dict.html#fedoo.MultiMesh.mesh_dict">mesh_dict (MultiMesh property)</a>
 </li>
       <li><a href="generated/fedoo.problem.Modal.html#fedoo.problem.Modal">Modal (class in fedoo.problem)</a>
+</li>
+      <li><a href="user_problems.html#fedoo.ModelingSpace">ModelingSpace (class in fedoo)</a>
 </li>
       <li>
     module
@@ -3693,6 +3729,8 @@
 </li>
         <li><a href="generated/fedoo.problem.Modal.name.html#fedoo.problem.Modal.name">(Modal property)</a>
 </li>
+        <li><a href="user_problems.html#fedoo.ModelingSpace.name">(ModelingSpace property)</a>
+</li>
         <li><a href="generated/fedoo.MPC.name.html#fedoo.MPC.name">(MPC property)</a>
 </li>
         <li><a href="generated/fedoo.MultiMesh.name.html#fedoo.MultiMesh.name">(MultiMesh property)</a>
@@ -3763,6 +3801,8 @@
       <li><a href="generated/fedoo.Mesh.ndim.html#fedoo.Mesh.ndim">ndim (Mesh property)</a>
 
       <ul>
+        <li><a href="user_problems.html#fedoo.ModelingSpace.ndim">(ModelingSpace property)</a>
+</li>
         <li><a href="generated/fedoo.MultiMesh.ndim.html#fedoo.MultiMesh.ndim">(MultiMesh property)</a>
 </li>
         <li><a href="generated/fedoo.MultiMeshData.ndim.html#fedoo.MultiMeshData.ndim">(MultiMeshData property)</a>
@@ -3782,6 +3822,10 @@
         <li><a href="generated/fedoo.time.ExplicitNewmark.needs_end_step_acceleration.html#fedoo.time.ExplicitNewmark.needs_end_step_acceleration">(ExplicitNewmark property)</a>
 </li>
       </ul></li>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.new_variable">new_variable() (ModelingSpace method)</a>
+</li>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.new_vector">new_vector() (ModelingSpace method)</a>
+</li>
       <li><a href="generated/fedoo.time.Newmark.html#fedoo.time.Newmark">Newmark (class in fedoo.time)</a>
 </li>
       <li><a href="generated/fedoo.weakform.BeamEquilibrium.nlgeom.html#fedoo.weakform.BeamEquilibrium.nlgeom">nlgeom (BeamEquilibrium attribute)</a>
@@ -4159,6 +4203,8 @@
       <li><a href="generated/fedoo.constitutivelaw.ElastoPlasticity.required_corate.html#fedoo.constitutivelaw.ElastoPlasticity.required_corate">required_corate (ElastoPlasticity attribute)</a>
 
       <ul>
+        <li><a href="user_problems.html#fedoo.core.mechanical3d.MechanicalUMAT.required_corate">(MechanicalUMAT attribute)</a>
+</li>
         <li><a href="generated/fedoo.constitutivelaw.Simcoon.required_corate.html#fedoo.constitutivelaw.Simcoon.required_corate">(Simcoon attribute)</a>
 </li>
       </ul></li>
@@ -4581,6 +4627,8 @@
 </li>
         <li><a href="generated/fedoo.problem.Modal.set_active.html#fedoo.problem.Modal.set_active">(Modal static method)</a>
 </li>
+        <li><a href="user_problems.html#fedoo.ModelingSpace.set_active">(ModelingSpace static method)</a>
+</li>
         <li><a href="generated/fedoo.problem.NonLinear.set_active.html#fedoo.problem.NonLinear.set_active">(NonLinear static method)</a>
 </li>
         <li><a href="generated/fedoo.Problem.set_active.html#fedoo.Problem.set_active">(Problem static method)</a>
@@ -4855,6 +4903,8 @@
       <li><a href="generated/fedoo.constitutivelaw.ElastoPlasticity.set_initial_statev.html#fedoo.constitutivelaw.ElastoPlasticity.set_initial_statev">set_initial_statev() (ElastoPlasticity method)</a>
 
       <ul>
+        <li><a href="user_problems.html#fedoo.core.mechanical3d.MechanicalUMAT.set_initial_statev">(MechanicalUMAT method)</a>
+</li>
         <li><a href="generated/fedoo.constitutivelaw.Simcoon.set_initial_statev.html#fedoo.constitutivelaw.Simcoon.set_initial_statev">(Simcoon method)</a>
 </li>
       </ul></li>
@@ -5497,6 +5547,8 @@
 </li>
         <li><a href="generated/fedoo.constitutivelaw.Heterogeneous.supports_total_formulation.html#fedoo.constitutivelaw.Heterogeneous.supports_total_formulation">(Heterogeneous attribute)</a>
 </li>
+        <li><a href="user_problems.html#fedoo.core.mechanical3d.Mechanical3D.supports_total_formulation">(Mechanical3D attribute)</a>
+</li>
         <li><a href="generated/fedoo.constitutivelaw.Simcoon.supports_total_formulation.html#fedoo.constitutivelaw.Simcoon.supports_total_formulation">(Simcoon property)</a>
 </li>
         <li><a href="generated/fedoo.constitutivelaw.SimcoonThermoMechanical.supports_total_formulation.html#fedoo.constitutivelaw.SimcoonThermoMechanical.supports_total_formulation">(SimcoonThermoMechanical attribute)</a>
@@ -6045,9 +6097,29 @@
   </ul></td>
 </tr></table>
 
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.variable">variable() (ModelingSpace method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_problems.html#fedoo.ModelingSpace.variable_alias">variable_alias() (ModelingSpace method)</a>
+</li>
+      <li><a href="user_problems.html#fedoo.core.diffop.DiffOp.virtual">virtual (DiffOp property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
 <h2 id="W">W</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_problems.html#fedoo.WeakForm">WeakForm (class in fedoo)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_problems.html#fedoo.core.weakform.WeakFormBase">WeakFormBase (class in fedoo.core.weakform)</a>
+</li>
       <li><a href="generated/fedoo.MultiFrameDataSet.write_movie.html#fedoo.MultiFrameDataSet.write_movie">write_movie() (MultiFrameDataSet method)</a>
 </li>
   </ul></td>

@@ -120,6 +120,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../weak_form.html#default-quadrature-by-weak-form">Default quadrature by weak form</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -174,14 +175,14 @@ and energy-preserving.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>constitutivelaw</strong> (<em>str</em><em>, </em><em>ConstitutiveLaw</em><em>, </em><em>WeakForm</em>) – <p>Defines the internal forces (stiffness).</p>
+<li><p><strong>constitutivelaw</strong> (<em>str</em><em>, </em><em>ConstitutiveLaw</em><em>, </em><a class="reference internal" href="../user_problems.html#fedoo.WeakForm" title="fedoo.WeakForm"><em>WeakForm</em></a>) – <p>Defines the internal forces (stiffness).</p>
 <ul>
 <li><p>If a string or <code class="docutils literal notranslate"><span class="pre">ConstitutiveLaw</span></code> is given, a
 <a class="reference internal" href="fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.weakform.StressEquilibrium</span></code></a> instance is created.</p></li>
 <li><p>If a <code class="docutils literal notranslate"><span class="pre">WeakForm</span></code> is given, it is used as the stiffness component.</p></li>
 </ul>
 </p></li>
-<li><p><strong>density</strong> (<em>float</em><em>, </em><em>ndarray</em><em>, or </em><em>WeakForm</em>) – <p>Defines the mass inertia component.</p>
+<li><p><strong>density</strong> (<em>float</em><em>, </em><em>ndarray</em><em>, or </em><a class="reference internal" href="../user_problems.html#fedoo.WeakForm" title="fedoo.WeakForm"><em>WeakForm</em></a>) – <p>Defines the mass inertia component.</p>
 <ul>
 <li><p>A float or array gives the material density at Gauss points.</p></li>
 <li><p>A <code class="docutils literal notranslate"><span class="pre">WeakForm</span></code> provides a custom mass formulation.</p></li>
@@ -195,7 +196,7 @@ damping.</p></li>
 <li><p><strong>nlgeom</strong> (<em>bool</em><em> or </em><em>{'UL'</em><em>, </em><em>'TL'}</em><em>, </em><em>optional</em>) – Geometric-nonlinearity formulation. <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;UL&quot;</span></code> select the
 updated Lagrangian method; <code class="docutils literal notranslate"><span class="pre">&quot;TL&quot;</span></code> selects the total Lagrangian
 method.</p></li>
-<li><p><strong>space</strong> (<em>ModelingSpace</em><em>, </em><em>optional</em>) – Modeling space. Defaults to the active modeling space.</p></li>
+<li><p><strong>space</strong> (<a class="reference internal" href="../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><em>ModelingSpace</em></a><em>, </em><em>optional</em>) – Modeling space. Defaults to the active modeling space.</p></li>
 </ul>
 </dd>
 </dl>

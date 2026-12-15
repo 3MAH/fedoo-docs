@@ -66,6 +66,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -128,7 +129,7 @@ a differential operator on a mesh being given the dof results and the type of el
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>operator</strong> (<em>DiffOp</em>) – Differential operator defining the required results</p></li>
+<li><p><strong>operator</strong> (<a class="reference internal" href="../user_problems.html#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><em>DiffOp</em></a>) – Differential operator defining the required results</p></li>
 <li><p><strong>U</strong> (<em>numpy.ndarray</em>) – Vector containing all the DoF solution</p></li>
 <li><p><strong>Return</strong> (<em>numpy.ndarray</em>) – A Vector containing the values on each node.
 An interpolation is used to get the node values from the gauss point values on each element.

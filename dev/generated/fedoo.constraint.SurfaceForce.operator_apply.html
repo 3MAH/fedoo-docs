@@ -66,6 +66,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -132,7 +133,7 @@ virtual/test field (u*) symbolic.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>Args</strong></p></li>
-<li><p><strong>wf</strong> (<em>DiffOp</em>) – A bilinear opearator associated with a weakform that may be used
+<li><p><strong>wf</strong> (<a class="reference internal" href="../user_problems.html#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><em>DiffOp</em></a>) – A bilinear opearator associated with a weakform that may be used
 to build a global matrix (e.g., stiffness or mass matrix).</p></li>
 <li><p><strong>nodal_vector</strong> (<em>array_like</em>) – The discrete values (Degrees of Freedom) used to instantiate
 the trial field. By default, the vector is interpreted in the

@@ -84,6 +84,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -151,7 +152,7 @@ unless <code class="docutils literal notranslate"><span class="pre">material</sp
 <code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">z,</span> <span class="pre">weights)</span></code>. By default, use <code class="docutils literal notranslate"><span class="pre">section.fiber_quadrature()</span></code>.
 To change the resolution, pass the result of calling that method
 with the section’s quadrature options.</p></li>
-<li><p><strong>material</strong> (<em>Mechanical3D</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Fiber material, for instance <code class="docutils literal notranslate"><span class="pre">fedoo.constitutivelaw.Simcoon</span></code>. It
+<li><p><strong>material</strong> (<a class="reference internal" href="../user_problems.html#fedoo.core.mechanical3d.Mechanical3D" title="fedoo.core.mechanical3d.Mechanical3D"><em>Mechanical3D</em></a><em> or </em><em>str</em><em>, </em><em>optional</em>) – Fiber material, for instance <code class="docutils literal notranslate"><span class="pre">fedoo.constitutivelaw.Simcoon</span></code>. It
 must support the <code class="docutils literal notranslate"><span class="pre">&quot;1Dstress&quot;</span></code> stress state and have uniform
 constants. Defaults to the section material. A name shared with the
 section resolves to the section: pass the law object in that case.</p></li>

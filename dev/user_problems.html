@@ -67,6 +67,7 @@
 <li class="toctree-l1"><a class="reference internal" href="mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -79,11 +80,13 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Define user problems</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#define-a-weak-form-from-differential-operators">Define a weak form from differential operators</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#state-dependent-weak-forms">State-dependent weak forms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#weak-form-api-reference">Weak-form API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#define-a-mechanical-constitutive-law">Define a mechanical constitutive law</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#recommended-mechanicalumat">Recommended: <code class="docutils literal notranslate"><span class="pre">MechanicalUMAT</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#advanced-derive-directly-from-mechanical3d">Advanced: derive directly from <code class="docutils literal notranslate"><span class="pre">Mechanical3D</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#api-reference">API reference</a></li>
 </ul>
 </li>
 </ul>
@@ -124,18 +127,18 @@
 <li><p>a constitutive law defines the material response used by a mechanical weak
 form.</p></li>
 </ul>
-<p>For a linear equation, a <code class="xref py py-class docutils literal notranslate"><span class="pre">DiffOp</span></code> expression and
-<code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.WeakForm</span></code> are generally sufficient. For a nonlinear or
+<p>For a linear equation, a <a class="reference internal" href="#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiffOp</span></code></a> expression and
+<a class="reference internal" href="#fedoo.WeakForm" title="fedoo.WeakForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.WeakForm</span></code></a> are generally sufficient. For a nonlinear or
 history-dependent equation, derive from
-<code class="xref py py-class docutils literal notranslate"><span class="pre">WeakFormBase</span></code>. For a mechanical material,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">MechanicalUMAT</span></code> is the recommended extension
-point; derive directly from <code class="xref py py-class docutils literal notranslate"><span class="pre">Mechanical3D</span></code>
+<a class="reference internal" href="#fedoo.core.weakform.WeakFormBase" title="fedoo.core.weakform.WeakFormBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">WeakFormBase</span></code></a>. For a mechanical material,
+<a class="reference internal" href="#fedoo.core.mechanical3d.MechanicalUMAT" title="fedoo.core.mechanical3d.MechanicalUMAT"><code class="xref py py-class docutils literal notranslate"><span class="pre">MechanicalUMAT</span></code></a> is the recommended extension
+point; derive directly from <a class="reference internal" href="#fedoo.core.mechanical3d.Mechanical3D" title="fedoo.core.mechanical3d.Mechanical3D"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mechanical3D</span></code></a>
 only when full control over the Fedoo constitutive lifecycle is required.</p>
 <section id="define-a-weak-form-from-differential-operators">
-<h2>Define a weak form from differential operators<a class="headerlink" href="#define-a-weak-form-from-differential-operators" title="Link to this heading"></a></h2>
-<p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelingSpace</span></code> owns the unknown fields and creates
-<code class="xref py py-class docutils literal notranslate"><span class="pre">DiffOp</span></code> expressions for their values and derivatives.
-Use <code class="xref py py-attr docutils literal notranslate"><span class="pre">virtual</span></code> to obtain the corresponding
+<span id="define-custom-weak-form"></span><h2>Define a weak form from differential operators<a class="headerlink" href="#define-a-weak-form-from-differential-operators" title="Link to this heading"></a></h2>
+<p>A <a class="reference internal" href="#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelingSpace</span></code></a> owns the unknown fields and creates
+<a class="reference internal" href="#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiffOp</span></code></a> expressions for their values and derivatives.
+Use <a class="reference internal" href="#fedoo.core.diffop.DiffOp.virtual" title="fedoo.core.diffop.DiffOp.virtual"><code class="xref py py-attr docutils literal notranslate"><span class="pre">virtual</span></code></a> to obtain the corresponding
 test function or test derivative. Combine the trial and test expressions with
 ordinary Python arithmetic to build the weak form.</p>
 <p>The following example defines the weak form of the Poisson equation</p>
@@ -162,8 +165,8 @@ ordinary Python arithmetic to build the weak form.</p>
 </pre></div>
 </div>
 <p>The same construction applies to systems of equations. Declare every scalar
-unknown with <code class="xref py py-meth docutils literal notranslate"><span class="pre">fedoo.ModelingSpace.new_variable()</span></code>, group components with
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">fedoo.ModelingSpace.new_vector()</span></code> when useful, and add the weak terms.
+unknown with <a class="reference internal" href="#fedoo.ModelingSpace.new_variable" title="fedoo.ModelingSpace.new_variable"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fedoo.ModelingSpace.new_variable()</span></code></a>, group components with
+<a class="reference internal" href="#fedoo.ModelingSpace.new_vector" title="fedoo.ModelingSpace.new_vector"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fedoo.ModelingSpace.new_vector()</span></code></a> when useful, and add the weak terms.
 Mixed formulations may assign different element interpolations to different
 variables.</p>
 <p>Complete examples:</p>
@@ -178,14 +181,14 @@ systems with a velocity-pressure mixed interpolation
 <section id="state-dependent-weak-forms">
 <h3>State-dependent weak forms<a class="headerlink" href="#state-dependent-weak-forms" title="Link to this heading"></a></h3>
 <p>When coefficients or residual terms depend on the current solution, derive a
-class from <code class="xref py py-class docutils literal notranslate"><span class="pre">WeakFormBase</span></code>. Its principal methods
+class from <a class="reference internal" href="#fedoo.core.weakform.WeakFormBase" title="fedoo.core.weakform.WeakFormBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">WeakFormBase</span></code></a>. Its principal methods
 are:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">initialize(assembly,</span> <span class="pre">problem)</span></code></dt><dd><p>Allocate values required by the formulation in <code class="docutils literal notranslate"><span class="pre">assembly.sv</span></code>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">update(assembly,</span> <span class="pre">problem)</span></code></dt><dd><p>Evaluate the current fields and update the residual state before assembly.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">get_weak_equation(assembly,</span> <span class="pre">problem)</span></code></dt><dd><p>Return the linearized <code class="xref py py-class docutils literal notranslate"><span class="pre">DiffOp</span></code>, including the
+<dt><code class="docutils literal notranslate"><span class="pre">get_weak_equation(assembly,</span> <span class="pre">problem)</span></code></dt><dd><p>Return the linearized <a class="reference internal" href="#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiffOp</span></code></a>, including the
 tangent and current residual terms.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">set_start(assembly,</span> <span class="pre">problem)</span></code></dt><dd><p>Commit the state at the beginning of a new time increment.</p>
@@ -206,6 +209,245 @@ the new time step is used instead when the time step changed. See
 <a class="reference internal" href="examples/custom_weak_forms/navier_stokes.html#sphx-glr-examples-custom-weak-forms-navier-stokes-py"><span class="std std-ref">Transient Navier-Stokes flow around a cylinder with a user weak-form class</span></a>
 (<a class="reference download internal" download="" href="_downloads/e4c8b3bca0848c1ba636c301116217be/navier_stokes.py"><code class="xref download docutils literal notranslate"><span class="pre">navier_stokes.py</span></code></a>)
 for a complete nonlinear example.</p>
+</section>
+<section id="weak-form-api-reference">
+<h3>Weak-form API reference<a class="headerlink" href="#weak-form-api-reference" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ModelingSpace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dimension</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Main'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace" title="Link to this definition"></a></dt>
+<dd><p>Define the coordinates and unknown fields of a weak formulation.</p>
+<p>A modeling space selects the spatial dimension and, for mechanics, the
+kinematic or stress assumption. It registers scalar unknowns by name and
+can group them into named vectors, such as displacement. Use
+<a class="reference internal" href="#fedoo.ModelingSpace.variable" title="fedoo.ModelingSpace.variable"><code class="xref py py-meth docutils literal notranslate"><span class="pre">variable()</span></code></a> and <a class="reference internal" href="#fedoo.ModelingSpace.derivative" title="fedoo.ModelingSpace.derivative"><code class="xref py py-meth docutils literal notranslate"><span class="pre">derivative()</span></code></a> to build symbolic expressions for
+the registered unknowns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dimension</strong> (<em>{&quot;3D&quot;</em><em>, </em><em>&quot;2D&quot;</em><em>, </em><em>&quot;2Dplane&quot;</em><em>, </em><em>&quot;2Dstress&quot;</em><em>, </em><em>&quot;2Daxi&quot;}</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;3D&quot;</span></code> uses <code class="docutils literal notranslate"><span class="pre">X</span></code>, <code class="docutils literal notranslate"><span class="pre">Y</span></code>, and <code class="docutils literal notranslate"><span class="pre">Z</span></code>. The planar spaces use <code class="docutils literal notranslate"><span class="pre">X</span></code>
+and <code class="docutils literal notranslate"><span class="pre">Y</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;2D&quot;</span></code> is an alias for <code class="docutils literal notranslate"><span class="pre">&quot;2Dplane&quot;</span></code> (plane strain),
+and <code class="docutils literal notranslate"><span class="pre">&quot;2Dstress&quot;</span></code> selects plane stress. <code class="docutils literal notranslate"><span class="pre">&quot;2Daxi&quot;</span></code> uses <code class="docutils literal notranslate"><span class="pre">X</span></code>
+for the radial coordinate and <code class="docutils literal notranslate"><span class="pre">Y</span></code> for the axial coordinate.</p></li>
+<li><p><strong>name</strong> (<em>str</em><em>, </em><em>default=&quot;Main&quot;</em>) – Registry name. Creating a space with the same name replaces the
+registry entry.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>A newly created space becomes active. Weak forms use the active space at
+construction unless a space is passed explicitly. Retrieve a named space
+with <code class="docutils literal notranslate"><span class="pre">ModelingSpace[name]</span></code> and switch the active space with
+<a class="reference internal" href="#fedoo.ModelingSpace.make_active" title="fedoo.ModelingSpace.make_active"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_active()</span></code></a> or <a class="reference internal" href="#fedoo.ModelingSpace.set_active" title="fedoo.ModelingSpace.set_active"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_active()</span></code></a>.</p>
+<p class="rubric">Examples</p>
+<p>Create a plane-stress space and define a scalar unknown and its derivative.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">space</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"2Dstress"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"plate"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">space</span><span class="o">.</span><span class="n">new_variable</span><span class="p">(</span><span class="s2">"U"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">u</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s2">"U"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">du_dx</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">derivative</span><span class="p">(</span><span class="s2">"U"</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">[</span><span class="s2">"plate"</span><span class="p">]</span><span class="o">.</span><span class="n">ndim</span>
+<span class="go">2</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.derivative">
+<span class="sig-name descname"><span class="pre">derivative</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ordre</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decentrement</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.derivative" title="Link to this definition"></a></dt>
+<dd><p>Create a symbolic derivative of a registered unknown.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>u</strong> (<em>str</em><em> or </em><em>int</em>) – Name or zero-based rank of the unknown.</p></li>
+<li><p><strong>x</strong> (<em>str</em><em> or </em><em>int</em><em>, </em><em>default=0</em>) – Name or zero-based rank of the coordinate of differentiation.
+The default selects <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p></li>
+<li><p><strong>ordre</strong> (<em>int</em><em>, </em><em>default=1</em>) – Derivative order. Use <a class="reference internal" href="#fedoo.ModelingSpace.variable" title="fedoo.ModelingSpace.variable"><code class="xref py py-meth docutils literal notranslate"><span class="pre">variable()</span></code></a> for an undifferentiated
+unknown.</p></li>
+<li><p><strong>decentrement</strong> (<em>int</em><em>, </em><em>default=0</em>) – Stencil offset for finite differences.</p></li>
+<li><p><strong>vir</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Place the derivative on the test-function side if true. You can
+also use <a class="reference internal" href="#fedoo.core.diffop.DiffOp.virtual" title="fedoo.core.diffop.DiffOp.virtual"><code class="xref py py-attr docutils literal notranslate"><span class="pre">virtual</span></code></a> to swap sides.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Symbolic derivative used to build a weak form.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp">fedoo.core.diffop.DiffOp</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.get_active">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_active</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.get_active" title="Link to this definition"></a></dt>
+<dd><p>Return the active ModelingSpace.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.get_all">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.get_all" title="Link to this definition"></a></dt>
+<dd><p>Return a dict containing all the defined ModelingSpace</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.get_dimension">
+<span class="sig-name descname"><span class="pre">get_dimension</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.get_dimension" title="Link to this definition"></a></dt>
+<dd><p>Return the normalized space type (<code class="docutils literal notranslate"><span class="pre">3D</span></code>, <code class="docutils literal notranslate"><span class="pre">2Dplane</span></code>, <code class="docutils literal notranslate"><span class="pre">2Dstress</span></code>, or <code class="docutils literal notranslate"><span class="pre">2Daxi</span></code>).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.get_rank_vector">
+<span class="sig-name descname"><span class="pre">get_rank_vector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.get_rank_vector" title="Link to this definition"></a></dt>
+<dd><p>Return the component ranks of the given vector.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.get_vector">
+<span class="sig-name descname"><span class="pre">get_vector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.get_vector" title="Link to this definition"></a></dt>
+<dd><p>Return the component names of the given vector.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.is_axisymmetric">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_axisymmetric</span></span><a class="headerlink" href="#fedoo.ModelingSpace.is_axisymmetric" title="Link to this definition"></a></dt>
+<dd><p>True if this ModelingSpace uses the 2Daxi axisymmetric assumption.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.list_coordinates">
+<span class="sig-name descname"><span class="pre">list_coordinates</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.list_coordinates" title="Link to this definition"></a></dt>
+<dd><p>Return a view of the registered coordinate names.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.list_variables">
+<span class="sig-name descname"><span class="pre">list_variables</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.list_variables" title="Link to this definition"></a></dt>
+<dd><p>Return a view of the registered variable names, including aliases.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.list_vectors">
+<span class="sig-name descname"><span class="pre">list_vectors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.list_vectors" title="Link to this definition"></a></dt>
+<dd><p>Return a view of the registered vector names.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.make_active">
+<span class="sig-name descname"><span class="pre">make_active</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.make_active" title="Link to this definition"></a></dt>
+<dd><p>Define the modeling space as the active ModelingSpace.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.name">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#fedoo.ModelingSpace.name" title="Link to this definition"></a></dt>
+<dd><p>Return the name of the ModelingSpace.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.ndim">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ndim</span></span><a class="headerlink" href="#fedoo.ModelingSpace.ndim" title="Link to this definition"></a></dt>
+<dd><p>Return the number of dimensions.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.new_variable">
+<span class="sig-name descname"><span class="pre">new_variable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.new_variable" title="Link to this definition"></a></dt>
+<dd><p>Register a scalar unknown by name and assign it a zero-based rank.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.new_vector">
+<span class="sig-name descname"><span class="pre">new_vector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">list_variables</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.new_vector" title="Link to this definition"></a></dt>
+<dd><p>Group existing scalar unknowns into a named vector.</p>
+<p>Pass the component names in their intended order. For a spatial
+vector, use <code class="docutils literal notranslate"><span class="pre">X</span></code>, <code class="docutils literal notranslate"><span class="pre">Y</span></code> and, in 3D, <code class="docutils literal notranslate"><span class="pre">Z</span></code> component order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.set_active">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">set_active</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.set_active" title="Link to this definition"></a></dt>
+<dd><p>Set the active modeling space by name or by passing the space itself.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.variable">
+<span class="sig-name descname"><span class="pre">variable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.variable" title="Link to this definition"></a></dt>
+<dd><p>Return the undifferentiated unknown as a <a class="reference internal" href="#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiffOp</span></code></a>.</p>
+<p>Pass the variable name or its zero-based rank. Use <code class="docutils literal notranslate"><span class="pre">.virtual</span></code> on
+the result to obtain the corresponding test function.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.ModelingSpace.variable_alias">
+<span class="sig-name descname"><span class="pre">variable_alias</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alias_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.ModelingSpace.variable_alias" title="Link to this definition"></a></dt>
+<dd><p>Create an alias of an existing variable.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fedoo.core.diffop.DiffOp">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DiffOp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ordre</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decentrement</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.core.diffop.DiffOp" title="Link to this definition"></a></dt>
+<dd><p>Symbolic expression for a field, its derivatives, or a weak form.</p>
+<p>Construct field and derivative expressions with
+<a class="reference internal" href="#fedoo.ModelingSpace.variable" title="fedoo.ModelingSpace.variable"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fedoo.ModelingSpace.variable()</span></code></a> and
+<a class="reference internal" href="#fedoo.ModelingSpace.derivative" title="fedoo.ModelingSpace.derivative"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fedoo.ModelingSpace.derivative()</span></code></a>. Both methods initially produce
+trial-side expressions by default. The <a class="reference internal" href="#fedoo.core.diffop.DiffOp.virtual" title="fedoo.core.diffop.DiffOp.virtual"><code class="xref py py-attr docutils literal notranslate"><span class="pre">virtual</span></code></a> property changes
+a trial expression into the corresponding test expression.</p>
+<p>Use addition and subtraction to combine terms and multiply by a scalar
+or a field of coefficients. To form a bilinear weak term, multiply a
+test expression by a trial expression. A term with a test expression
+alone, multiplied by a prescribed coefficient, contributes to the
+assembled vector. Pass the resulting expression to <a class="reference internal" href="#fedoo.WeakForm" title="fedoo.WeakForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.WeakForm</span></code></a>
+or return it from a custom weak form. The assembly evaluates the
+operators using the element interpolation and performs the integration.</p>
+<p class="rubric">Notes</p>
+<p>The low-level constructor accepts a variable rank, a coordinate rank
+<code class="docutils literal notranslate"><span class="pre">x</span></code>, and a derivative order <code class="docutils literal notranslate"><span class="pre">ordre</span></code> (zero for a field value).
+<code class="docutils literal notranslate"><span class="pre">decentrement</span></code> selects a stencil offset for finite differences and
+<code class="docutils literal notranslate"><span class="pre">vir</span></code> selects the test side when nonzero. <code class="docutils literal notranslate"><span class="pre">u_name</span></code> records the name
+of the variable. In the alternate constructor form, <code class="docutils literal notranslate"><span class="pre">u</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">ordre</span></code> hold parallel lists of trial operators, test operators, and
+coefficients, respectively.</p>
+<p class="rubric">Examples</p>
+<p>Form the weak equation for unit diffusion with a constant source.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">space</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"2D"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">space</span><span class="o">.</span><span class="n">new_variable</span><span class="p">(</span><span class="s2">"U"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">u</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s2">"U"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">du_dx</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">derivative</span><span class="p">(</span><span class="s2">"U"</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">du_dy</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">derivative</span><span class="p">(</span><span class="s2">"U"</span><span class="p">,</span> <span class="s2">"Y"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">equation</span> <span class="o">=</span> <span class="n">du_dx</span><span class="o">.</span><span class="n">virtual</span> <span class="o">*</span> <span class="n">du_dx</span> <span class="o">+</span> <span class="n">du_dy</span><span class="o">.</span><span class="n">virtual</span> <span class="o">*</span> <span class="n">du_dy</span> <span class="o">-</span> <span class="n">u</span><span class="o">.</span><span class="n">virtual</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">weakform</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">WeakForm</span><span class="p">(</span><span class="n">equation</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="n">space</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="fedoo.core.diffop.DiffOp.virtual">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">virtual</span></span><a class="headerlink" href="#fedoo.core.diffop.DiffOp.virtual" title="Link to this definition"></a></dt>
+<dd><p>Return a new expression with the trial and test sides interchanged.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fedoo.WeakForm">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">WeakForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weak_equation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.WeakForm" title="Link to this definition"></a></dt>
+<dd><p>Define a weak form from a fixed symbolic expression.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>weak_equation</strong> (<a class="reference internal" href="#fedoo.core.diffop.DiffOp" title="fedoo.core.diffop.DiffOp"><em>fedoo.core.diffop.DiffOp</em></a>) – Expression that the assembly integrates over the mesh.</p></li>
+<li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – Registration name of the weak form.</p></li>
+<li><p><strong>space</strong> (<a class="reference internal" href="#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><em>fedoo.ModelingSpace</em></a><em> or </em><em>str</em><em>, </em><em>optional</em>) – Modeling space or its registered name. Defaults to the active space.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fedoo.core.weakform.WeakFormBase">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">WeakFormBase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.core.weakform.WeakFormBase" title="Link to this definition"></a></dt>
+<dd><p>Base class for weakforms (cf weakforms lib).</p>
+</dd></dl>
+
 </section>
 </section>
 <section id="define-a-mechanical-constitutive-law">
@@ -318,7 +560,7 @@ declares <code class="docutils literal notranslate"><span class="pre">supports_t
 </table>
 <p>Stress and strain use engineering Voigt notation. The component ordering,
 including the axisymmetric convention, is documented by
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Mechanical3D</span></code>.</p>
+<a class="reference internal" href="#fedoo.core.mechanical3d.Mechanical3D" title="fedoo.core.mechanical3d.Mechanical3D"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mechanical3D</span></code></a>.</p>
 <p>The callback returns the updated stress, state variables, work variables, and
 the material tangent. A tangent can have shape <code class="docutils literal notranslate"><span class="pre">(6,</span> <span class="pre">6)</span></code> when it is uniform,
 or <code class="docutils literal notranslate"><span class="pre">(6,</span> <span class="pre">6,</span> <span class="pre">n_points)</span></code> when it varies between material points. Do not modify
@@ -564,6 +806,284 @@ tangent required to assemble the first global system. The implementations of
 <a class="reference internal" href="generated/fedoo.constitutivelaw.ElasticAnisotropic.html#fedoo.constitutivelaw.ElasticAnisotropic" title="fedoo.constitutivelaw.ElasticAnisotropic"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.constitutivelaw.ElasticAnisotropic</span></code></a> and the pedagogical
 <a class="reference internal" href="generated/fedoo.constitutivelaw.ElastoPlasticity.html#fedoo.constitutivelaw.ElastoPlasticity" title="fedoo.constitutivelaw.ElastoPlasticity"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.constitutivelaw.ElastoPlasticity</span></code></a> provide useful references; the
 latter uses <code class="docutils literal notranslate"><span class="pre">MechanicalUMAT</span></code> for its lifecycle.</p>
+</section>
+<section id="api-reference">
+<h3>API reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="fedoo.core.mechanical3d.MechanicalUMAT">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MechanicalUMAT</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">umat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_statev</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statev_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_isotropic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tangent_from_F</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_elastic_tangent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tangent_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reduced_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.core.mechanical3d.MechanicalUMAT" title="Link to this definition"></a></dt>
+<dd><p>Base class for corotational user-material functions.</p>
+<p><code class="docutils literal notranslate"><span class="pre">MechanicalUMAT</span></code> owns the Fedoo-side constitutive lifecycle: allocation
+of state and work variables, temperature lookup, local-frame changes of
+basis, the UMAT call, and conversion of stress and tangent outputs back to
+global coordinates.  A user material therefore only has to integrate its
+constitutive equations in the supplied corotational material frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>umat</strong> (<em>callable</em><em>, </em><em>optional</em>) – <p>Material integration function. Its signature is the same as
+<code class="docutils literal notranslate"><span class="pre">simcoon.umat</span></code> after <code class="docutils literal notranslate"><span class="pre">umat_name</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">umat</span><span class="p">(</span><span class="n">strain</span><span class="p">,</span> <span class="n">dstrain</span><span class="p">,</span> <span class="n">F0</span><span class="p">,</span> <span class="n">F1</span><span class="p">,</span> <span class="n">stress</span><span class="p">,</span> <span class="n">DR</span><span class="p">,</span> <span class="n">props</span><span class="p">,</span>
+     <span class="n">statev_start</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">dtime</span><span class="p">,</span> <span class="n">wm_start</span><span class="p">,</span> <span class="n">temperature</span><span class="p">,</span>
+     <span class="o">*</span><span class="p">,</span> <span class="n">ndi</span><span class="p">,</span> <span class="n">tangent_mode</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">corate</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It must return <code class="docutils literal notranslate"><span class="pre">(stress,</span> <span class="pre">statev,</span> <span class="pre">wm,</span> <span class="pre">tangent)</span></code>. Subclasses may omit
+this argument and override <code class="docutils literal notranslate"><span class="pre">_call_umat</span></code>, as the Simcoon adapter
+does.
+<code class="docutils literal notranslate"><span class="pre">start</span></code> is True only during initialization. <code class="docutils literal notranslate"><span class="pre">corate</span></code> is the
+weak form’s objective-rate name as a string (e.g. “log_r”, “log”,
+“jaumann”, or “green_naghdi”). In small strain it defaults to “log_r”.</p>
+</p></li>
+<li><p><strong>props</strong> (<em>array_like</em><em>, </em><em>optional</em>) – Material properties. One-dimensional input is stored as a Fortran
+contiguous column, matching the historical Simcoon wrapper behavior.</p></li>
+<li><p><strong>n_statev</strong> (<em>int</em><em>, </em><em>default=0</em>) – Number of private state variables per integration point.</p></li>
+<li><p><strong>props_label</strong> (<em>dict</em><em>, </em><em>optional</em>) – Human-readable mappings from names to property/state indices or
+slices. State labels are exposed through <code class="docutils literal notranslate"><span class="pre">assembly.sv_component</span></code>.</p></li>
+<li><p><strong>statev_label</strong> (<em>dict</em><em>, </em><em>optional</em>) – Human-readable mappings from names to property/state indices or
+slices. State labels are exposed through <code class="docutils literal notranslate"><span class="pre">assembly.sv_component</span></code>.</p></li>
+<li><p><strong>is_isotropic</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Whether the material response is invariant under frame rotations.</p></li>
+<li><p><strong>tangent_from_F</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Whether the returned tangent acts on the deformation gradient rather
+than logarithmic strain (used by hyperelastic materials).</p></li>
+<li><p><strong>use_elastic_tangent</strong> (<em>bool</em><em>, </em><em>default=True</em>) – Restore the initialization tangent at the start of every increment.</p></li>
+<li><p><strong>tangent_mode</strong> (<em>int</em><em>, </em><em>default=1</em>) – Tangent selector forwarded unchanged to the UMAT callback. Its meaning
+is up to the callback; <a class="reference internal" href="generated/fedoo.constitutivelaw.Simcoon.html#fedoo.constitutivelaw.Simcoon" title="fedoo.constitutivelaw.Simcoon"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.constitutivelaw.Simcoon</span></code></a> uses the
+simcoon numbering (0 elastic, 1 continuum, 2 algorithmic).</p></li>
+<li><p><strong>reduced_states</strong> (<em>tuple</em><em> of </em><em>str</em><em>, </em><em>default=</em><em>(</em><em>)</em>) – Reduced stress states that the callback enforces itself, among
+<code class="docutils literal notranslate"><span class="pre">&quot;2Dstress&quot;</span></code> (plane stress, <code class="docutils literal notranslate"><span class="pre">ndi=2</span></code>) and <code class="docutils literal notranslate"><span class="pre">&quot;1Dstress&quot;</span></code> (uniaxial
+stress, <code class="docutils literal notranslate"><span class="pre">ndi=1</span></code>). For a declared state the callback must return a
+stress whose out-of-state components are zero, solving the
+corresponding strains itself; its tangent may be the full 3D one
+(Fedoo condenses it) or already condensed. A state that is not
+declared is refused with a <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>: condensing the
+tangent of a law that still returns a 3D stress would give a wrong
+stress with an inconsistent tangent.</p></li>
+<li><p><strong>density</strong> (<em>float</em><em>, </em><em>optional</em>) – Material mass density.</p></li>
+<li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – Fedoo constitutive-law registration name.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fedoo.core.mechanical3d.MechanicalUMAT.required_corate">
+<span class="sig-name descname"><span class="pre">required_corate</span></span><a class="headerlink" href="#fedoo.core.mechanical3d.MechanicalUMAT.required_corate" title="Link to this definition"></a></dt>
+<dd><p>Accepted <code class="docutils literal notranslate"><span class="pre">weakform.corate</span></code> values for finite-strain use. Set this on
+a subclass or instance when the law requires a particular objective
+rate. The default <code class="docutils literal notranslate"><span class="pre">None</span></code> accepts any rate. Fedoo checks the value at
+initialization; the selected rate is passed to the callback.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str, tuple of str, or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p class="rubric">Notes</p>
+<p>In finite strain, the weak form owns and updates the deformation-gradient
+field. <code class="docutils literal notranslate"><span class="pre">MechanicalUMAT</span></code> consumes that field as <code class="docutils literal notranslate"><span class="pre">F0</span></code> and <code class="docutils literal notranslate"><span class="pre">F1</span></code> and
+never initializes or overwrites it.</p>
+<p>Private state variables are deliberately opaque to Fedoo. The callback is
+responsible for their objective transport, using the supplied <code class="docutils literal notranslate"><span class="pre">DR</span></code> when
+tensor-valued state is present.</p>
+<p>Initial values can be assigned to a particular assembly before problem
+initialization with <a class="reference internal" href="#fedoo.core.mechanical3d.MechanicalUMAT.set_initial_statev" title="fedoo.core.mechanical3d.MechanicalUMAT.set_initial_statev"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_initial_statev()</span></code></a>. The values are stored on
+the assembly, so one material instance can be reused with different
+initial states.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fedoo.core.mechanical3d.MechanicalUMAT.set_initial_statev">
+<span class="sig-name descname"><span class="pre">set_initial_statev</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">assembly</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.core.mechanical3d.MechanicalUMAT.set_initial_statev" title="Link to this definition"></a></dt>
+<dd><p>Set a labeled initial state-variable field on an assembly.</p>
+<p>A scalar is broadcast over all selected components and Gauss points.
+For a multi-component label, a component vector is broadcast over the
+Gauss points. A complete field uses the Fedoo layout
+<code class="docutils literal notranslate"><span class="pre">(n_components,</span> <span class="pre">n_gauss_points)</span></code>. For a scalar label, a vector of
+length <code class="docutils literal notranslate"><span class="pre">n_gauss_points</span></code> supplies one value per point.</p>
+<p>This method must be called before the associated problem initializes.
+Repeated calls preserve components initialized previously.
+Assembly.reset() deletes these values; reapply them before the next
+initialization. Use this method rather than assigning Statev directly
+so the components are preserved during material initialization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>assembly</strong> (<a class="reference internal" href="assembly.html#fedoo.Assembly" title="fedoo.Assembly"><em>Assembly</em></a>) – Assembly that will own the initial state.</p></li>
+<li><p><strong>label</strong> (<em>str</em>) – Key in the material’s <code class="docutils literal notranslate"><span class="pre">statev_label</span></code> mapping.</p></li>
+<li><p><strong>value</strong> (<em>scalar</em><em> or </em><em>array_like</em>) – Uniform, component-wise, or Gauss-point initial values.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>This material, to allow chained configuration calls.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fedoo.core.mechanical3d.MechanicalUMAT" title="fedoo.core.mechanical3d.MechanicalUMAT">MechanicalUMAT</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fedoo.core.mechanical3d.Mechanical3D">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Mechanical3D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fedoo.core.mechanical3d.Mechanical3D" title="Link to this definition"></a></dt>
+<dd><p>Base class for mechanical constitutive laws.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fedoo.core.mechanical3d.Mechanical3D.is_isotropic">
+<span class="sig-name descname"><span class="pre">is_isotropic</span></span><a class="headerlink" href="#fedoo.core.mechanical3d.Mechanical3D.is_isotropic" title="Link to this definition"></a></dt>
+<dd><p>Whether the constitutive response is invariant under material-frame
+rotations. Subclasses should set this to <code class="docutils literal notranslate"><span class="pre">True</span></code> only when rotating
+the constitutive operator cannot change the response.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fedoo.core.mechanical3d.Mechanical3D.manages_material_frame">
+<span class="sig-name descname"><span class="pre">manages_material_frame</span></span><a class="headerlink" href="#fedoo.core.mechanical3d.Mechanical3D.manages_material_frame" title="Link to this definition"></a></dt>
+<dd><p>Whether the constitutive law transports its own material frame during
+finite-strain updates. When <code class="docutils literal notranslate"><span class="pre">False</span></code>, Fedoo maintains the current
+orientation for anisotropic laws.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fedoo.core.mechanical3d.Mechanical3D.supports_total_formulation">
+<span class="sig-name descname"><span class="pre">supports_total_formulation</span></span><a class="headerlink" href="#fedoo.core.mechanical3d.Mechanical3D.supports_total_formulation" title="Link to this definition"></a></dt>
+<dd><p>Whether the law can run under the total formulation, which the weak
+form selects with <code class="docutils literal notranslate"><span class="pre">nlgeom=&quot;TL&quot;</span></code>: it is then fed the material
+logarithmic strain <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">U</span></code> and must return the Cauchy stress together
+with the tangent of the stress conjugate to <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">U</span></code>. Default <code class="docutils literal notranslate"><span class="pre">False</span></code>:
+the law keeps the “log_r” rate update under <code class="docutils literal notranslate"><span class="pre">nlgeom=&quot;TL&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p class="rubric">Notes</p>
+<p><strong>Finite-strain constitutive convention</strong></p>
+<p>Solid laws return true Cauchy stress in <code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;Stress&quot;]</span></code> and an
+unnormalized corotational Kirchhoff tangent in
+<code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;TangentMatrix&quot;]</span></code>.  The latter relates the objective rate
+of <code class="docutils literal notranslate"><span class="pre">tau</span> <span class="pre">=</span> <span class="pre">J</span> <span class="pre">sigma</span></code> to the corotational strain increment.  The associated
+stress-equilibrium weak form converts this box tangent to <code class="docutils literal notranslate"><span class="pre">dS/dE</span></code> for TL
+or to the spatial Lie tangent for UL.</p>
+<p><strong>Strain and stress slot ordering</strong></p>
+<p>Strains and stresses are stored as 6-vectors (Voigt-like) at every Gauss
+point. The slot interpretation depends on the active <code class="docutils literal notranslate"><span class="pre">ModelingSpace</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>slot</p></th>
+<th class="head"><p>3D</p></th>
+<th class="head"><p>2Dplane (plane strain)</p></th>
+<th class="head"><p>2Daxi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>ε_xx</p></td>
+<td><p>ε_xx</p></td>
+<td><p>ε_rr</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>ε_yy</p></td>
+<td><p>ε_yy</p></td>
+<td><p>ε_zz   (z = Y axis)</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>ε_zz</p></td>
+<td><p>0  (unused)</p></td>
+<td><p>ε_θθ   (= u_r / R)</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>γ_xy</p></td>
+<td><p>γ_xy</p></td>
+<td><p>γ_rz</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>γ_xz</p></td>
+<td><p>0</p></td>
+<td><p>0  (γ_rθ = 0 by sym.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>γ_yz</p></td>
+<td><p>0</p></td>
+<td><p>0  (γ_θz = 0 by sym.)</p></td>
+</tr>
+</tbody>
+</table>
+<p>For <code class="docutils literal notranslate"><span class="pre">2Dstress</span></code> (plane stress), the slot layout is the same as
+<code class="docutils literal notranslate"><span class="pre">2Dplane</span></code>, but the constitutive law internally computes a nonzero
+out-of-plane strain ε_zz so that σ_zz = 0 — the symbolic strain
+operator places 0 in slot 2, but post-processed strain output from
+a constitutive law that relaxes σ_zz may have a nonzero ε_zz that
+is not reflected in slot 2.</p>
+<p><strong>Rationale for the 2Daxi mapping</strong></p>
+<p>In axisymmetric kinematics, γ_rθ = γ_θz = 0 by symmetry, so γ_rz is the
+only nonzero shear — exactly as γ_xy is the only nonzero shear in 2D
+plane strain / plane stress. Placing γ_rz in slot 3 keeps slot 3 = “the
+in-plane shear” across all 2D regimes, so element B-matrices, the
+assembly pipeline, and most constitutive-law code are dimension-agnostic
+in their handling of slot 3. The 3D-Voigt slot 2 (normally ε_zz in
+Cartesian) is repurposed to carry ε_θθ; the physical ε_zz of 2Daxi
+lives in slot 1 because z is along the Y axis (z ≡ Y, r ≡ X).</p>
+<p><strong>Coordinate convention</strong></p>
+<p>For a 2Daxi mesh, <code class="docutils literal notranslate"><span class="pre">mesh.nodes[:,</span> <span class="pre">0]</span></code> is the radial coordinate r and
+<code class="docutils literal notranslate"><span class="pre">mesh.nodes[:,</span> <span class="pre">1]</span></code> is the axial coordinate z. The symmetry axis is the
+Y axis in 2D; after <code class="docutils literal notranslate"><span class="pre">axisymmetric_extrusion</span></code> the symmetry axis becomes
+Z in the resulting 3D mesh.</p>
+<p><strong>Implications for orthotropic and anisotropic laws</strong></p>
+<p>The 6×6 tangent matrix produced by a constitutive law is consumed by
+fedoo with the slot mapping above. For a law whose material directions
+are labelled (1, 2, 3): in 2Daxi, axis 1 is r, axis 2 is z, <strong>axis 3 is
+the hoop direction</strong>. Authors of orthotropic / anisotropic laws should
+declare moduli with this convention in mind; otherwise the user-supplied
+“direction 3” stiffness will be silently applied to the hoop response.</p>
+<p><strong>Theory of axisymmetric kinematics</strong></p>
+<p>Label the reference configuration in cylindrical coordinates
+<code class="docutils literal notranslate"><span class="pre">(R,</span> <span class="pre">Θ,</span> <span class="pre">Z)</span></code> and the current configuration <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">θ,</span> <span class="pre">z)</span></code>. An
+axisymmetric motion <em>without twist</em> satisfies:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">r</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">Z</span><span class="p">),</span>   <span class="n">z</span> <span class="o">=</span> <span class="n">z</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">Z</span><span class="p">),</span>   <span class="n">θ</span> <span class="o">=</span> <span class="n">Θ</span><span class="o">.</span>
+</pre></div>
+</div>
+<p>In the orthonormal cylindrical bases <code class="docutils literal notranslate"><span class="pre">(e_R,</span> <span class="pre">e_Θ,</span> <span class="pre">e_Z)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">(e_r,</span> <span class="pre">e_θ,</span> <span class="pre">e_z)</span></code> the deformation gradient takes the block form</p>
+<div class="math notranslate nohighlight">
+\[F = \frac{\partial r}{\partial R}\, e_r \!\otimes\! e_R
+  + \frac{\partial r}{\partial Z}\, e_r \!\otimes\! e_Z
+  + \frac{\partial z}{\partial R}\, e_z \!\otimes\! e_R
+  + \frac{\partial z}{\partial Z}\, e_z \!\otimes\! e_Z
+  + \frac{r}{R}\, e_θ \!\otimes\! e_Θ.\]</div>
+<p>Two consequences are load-bearing for the implementation:</p>
+<ul class="simple">
+<li><p><strong>Block structure.</strong> All hoop-coupling components vanish:
+<code class="docutils literal notranslate"><span class="pre">F_rΘ</span> <span class="pre">=</span> <span class="pre">F_zΘ</span> <span class="pre">=</span> <span class="pre">F_θR</span> <span class="pre">=</span> <span class="pre">F_θZ</span> <span class="pre">=</span> <span class="pre">0</span></code>. Therefore γ_rθ = γ_θz = 0 in
+every kinematic measure, which is why slot 3 (γ_rz) is the only
+shear component in 2Daxi (slots 4 and 5 are identically zero).</p></li>
+<li><p><strong>Hoop deformation gradient.</strong> The hoop stretch is
+<code class="docutils literal notranslate"><span class="pre">λ_θ</span> <span class="pre">=</span> <span class="pre">F_θΘ</span> <span class="pre">=</span> <span class="pre">r/R</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">+</span> <span class="pre">u_r/R</span></code> (where <code class="docutils literal notranslate"><span class="pre">u_r</span> <span class="pre">=</span> <span class="pre">r</span> <span class="pre">−</span> <span class="pre">R</span></code> is the
+<em>total</em> radial displacement and <code class="docutils literal notranslate"><span class="pre">R</span></code> is the <em>reference</em> radial
+coordinate). At small strain <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">≈</span> <span class="pre">R</span></code> and this reduces to the
+conventional <code class="docutils literal notranslate"><span class="pre">ε_θθ</span> <span class="pre">=</span> <span class="pre">u_r/r</span></code>, which is what fedoo’s
+<code class="docutils literal notranslate"><span class="pre">_comp_linear_strain</span></code> and the small-strain weakforms compute via
+the symbolic operator <code class="docutils literal notranslate"><span class="pre">space.variable(&quot;DispX&quot;)</span> <span class="pre">*</span> <span class="pre">(1/r_gp)</span></code>. At
+finite strain the two definitions differ; fedoo’s UL + 2Daxi
+pipeline therefore divides <code class="docutils literal notranslate"><span class="pre">u_r</span></code> by the <em>reference</em> radius
+<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">mesh.nodes[:,</span> <span class="pre">0]</span></code> (captured at problem <code class="docutils literal notranslate"><span class="pre">initialize</span></code> as
+<code class="docutils literal notranslate"><span class="pre">assembly.sv[&quot;_R0_gausspoints&quot;]</span></code>), not by <code class="docutils literal notranslate"><span class="pre">r_current</span></code>.</p></li>
+</ul>
+<p>See Bonet &amp; Wood, <em>Nonlinear Continuum Mechanics for Finite Element
+Analysis</em> (2008), Box 8.3; Holzapfel, <em>Nonlinear Solid Mechanics</em>
+(2000), §2.5; Belytschko, Liu &amp; Moran, <em>Nonlinear Finite Elements
+for Continua and Structures</em> (2014), §4.5.</p>
+</dd></dl>
+
 </section>
 </section>
 </section>
