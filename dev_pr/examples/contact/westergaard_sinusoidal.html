@@ -9,22 +9,22 @@
   <title>Westergaard sinusoidal contact benchmark: IPC vs penalty &mdash; Fedoo 1.3.0 (dev)</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=26864b79" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=1f29e9d3"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -67,6 +67,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -159,7 +160,7 @@ Iter 10 - Time: 0.80000 - dt 0.19073 - NR iter: 4 - Err: 0.00068
 Iter 11 - Time: 0.99073 - dt 0.19073 - NR iter: 3 - Err: 0.00413
 Iter 12 - Time: 1.00000 - dt 0.23842 - NR iter: 4 - Err: 0.00190
 
-IPC solve time: 3.22 s
+IPC solve time: 2.80 s
 
 ==============================================================
   PENALTY CONTACT  (Westergaard sinusoidal benchmark)
@@ -178,7 +179,7 @@ Iter 11 - Time: 0.80000 - dt 0.19073 - NR iter: 3 - Err: 0.00002
 Iter 12 - Time: 0.99073 - dt 0.19073 - NR iter: 4 - Err: 0.00007
 Iter 13 - Time: 1.00000 - dt 0.23842 - NR iter: 2 - Err: 0.00402
 
-Penalty solve time: 3.54 s
+Penalty solve time: 2.86 s
 
 
 ==============================================================
@@ -186,7 +187,7 @@ Penalty solve time: 3.54 s
 ==============================================================
 Metric                                      IPC            Penalty
 ------------------------------------------------------------------
-Total solve time                         3.22 s             3.54 s
+Total solve time                         2.80 s             2.86 s
 Total increments                             12                 13
 Final reaction Fy                      -27.9804           -26.6296
 p* (analytical)                         69.0460            69.0460
@@ -234,496 +235,495 @@ Benchmark plot saved to results/westergaard_benchmark.png
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">time</span>
-
-<span class="k">if</span> <span class="s2">"__file__"</span> <span class="ow">in</span> <span class="nb">globals</span><span class="p">():</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)))</span>
-
-<span class="c1"># =========================================================================</span>
-<span class="c1"># Parameters</span>
-<span class="c1"># =========================================================================</span>
-<span class="n">lam</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># wavelength</span>
-<span class="n">A</span> <span class="o">=</span> <span class="mf">0.02</span>  <span class="c1"># amplitude (2% of wavelength)</span>
-<span class="n">H</span> <span class="o">=</span> <span class="mf">2.0</span>  <span class="c1"># elastic block height (2*lam)</span>
-<span class="n">H_rigid</span> <span class="o">=</span> <span class="mf">0.1</span>  <span class="c1"># rigid plate thickness</span>
-<span class="n">gap</span> <span class="o">=</span> <span class="mf">0.005</span>  <span class="c1"># initial gap between peak and plate</span>
-
-<span class="n">E</span> <span class="o">=</span> <span class="mf">1000.0</span>
-<span class="n">nu</span> <span class="o">=</span> <span class="mf">0.3</span>
-<span class="n">E_star</span> <span class="o">=</span> <span class="n">E</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">nu</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># plane strain modulus</span>
-<span class="n">E_rigid</span> <span class="o">=</span> <span class="mf">1e6</span>  <span class="c1"># quasi-rigid</span>
-<span class="n">nu_rigid</span> <span class="o">=</span> <span class="mf">0.3</span>
-
-<span class="n">p_star</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">E_star</span> <span class="o">*</span> <span class="n">A</span> <span class="o">/</span> <span class="n">lam</span>  <span class="c1"># complete contact pressure</span>
-
-<span class="c1"># Mesh resolution</span>
-<span class="n">nx</span> <span class="o">=</span> <span class="mi">80</span>
-<span class="n">ny_block</span> <span class="o">=</span> <span class="mi">80</span>
-<span class="n">ny_plate</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1"># Prescribed displacement at tmax=1</span>
-<span class="n">delta_max</span> <span class="o">=</span> <span class="mf">0.06</span>  <span class="c1"># total descent of rigid plate top</span>
-
-
-<span class="c1"># =========================================================================</span>
-<span class="c1"># Analytical solution (parametric in contact half-width a)</span>
-<span class="c1"># =========================================================================</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">westergaard_analytical</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="n">E_star</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">H_block</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Return (delta_ana, p_bar_ana) arrays parametric in a.</span>
-
-<span class="sd">    If H_block is given, adds the finite-block bulk compression correction:</span>
-<span class="sd">    delta_total = gap - d_mean + p_bar * H / M</span>
-<span class="sd">    with M = E(1-nu)/((1+nu)(1-2nu)) = E_star (1-nu)^2/(1-2nu) the constrained</span>
-<span class="sd">    (oedometric) modulus, computed from the arguments E_star and nu:</span>
-<span class="sd">    under plane strain with DispX = 0 on the lateral faces, the uniform part</span>
-<span class="sd">    of the pressure compresses the block in uniaxial strain. The semi-infinite</span>
-<span class="sd">    half-space solution does not include this compliance.</span>
-<span class="sd">    """</span>
-    <span class="n">p_star_val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">E_star</span> <span class="o">*</span> <span class="n">A</span> <span class="o">/</span> <span class="n">lam</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.499</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span> <span class="o">*</span> <span class="n">lam</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">a</span> <span class="o">/</span> <span class="n">lam</span><span class="p">)</span>
-    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">a</span> <span class="o">/</span> <span class="n">lam</span><span class="p">)</span>
-    <span class="n">p_bar</span> <span class="o">=</span> <span class="n">p_star_val</span> <span class="o">*</span> <span class="n">s</span><span class="o">**</span><span class="mi">2</span>
-    <span class="c1"># Mean surface displacement (compression into the block)</span>
-    <span class="n">d_mean</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">A</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">c</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">s</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
-    <span class="c1"># Rigid plate descent = gap closure + elastic compression + bulk</span>
-    <span class="n">delta</span> <span class="o">=</span> <span class="n">gap</span> <span class="o">-</span> <span class="n">d_mean</span>
-    <span class="k">if</span> <span class="n">H_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">M</span> <span class="o">=</span> <span class="n">E_star</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">nu</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">nu</span><span class="p">)</span>
-        <span class="n">delta</span> <span class="o">+=</span> <span class="n">p_bar</span> <span class="o">*</span> <span class="n">H_block</span> <span class="o">/</span> <span class="n">M</span>
-    <span class="k">return</span> <span class="n">delta</span><span class="p">,</span> <span class="n">p_bar</span><span class="p">,</span> <span class="n">p_star_val</span>
-
-
-<span class="c1"># =========================================================================</span>
-<span class="c1"># Helpers</span>
-<span class="c1"># =========================================================================</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">add_symmetry_bc</span><span class="p">(</span><span class="n">pb</span><span class="p">,</span> <span class="n">mesh</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Apply DispX=0 on left/right faces — exact for the cosine symmetry.</span>
-
-<span class="sd">    The cosine surface z = A*cos(2*pi*x/lam) has mirror symmetry about</span>
-<span class="sd">    x=0 and x=lam/2, so u_x = 0 at x=0 and x=lam.  This is equivalent</span>
-<span class="sd">    to periodic BC with E_xx=0 for this specific geometry.</span>
-<span class="sd">    """</span>
-    <span class="n">nodes_left</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">nodes_right</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="n">lam</span><span class="p">)</span>
-    <span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">nodes_left</span><span class="p">,</span> <span class="s2">"DispX"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">nodes_right</span><span class="p">,</span> <span class="s2">"DispX"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">filter_surface_no_lateral</span><span class="p">(</span><span class="n">surf_mesh</span><span class="p">,</span> <span class="n">vol_mesh</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Remove surface edges on left/right boundaries (x=0 or x=lam).</span>
-
-<span class="sd">    This prevents IPC from detecting spurious contacts between vertical</span>
-<span class="sd">    edges of the stacked bodies.</span>
-<span class="sd">    """</span>
-    <span class="n">nodes</span> <span class="o">=</span> <span class="n">vol_mesh</span><span class="o">.</span><span class="n">nodes</span>
-    <span class="n">keep</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">elem</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">surf_mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">):</span>
-        <span class="n">xs</span> <span class="o">=</span> <span class="n">nodes</span><span class="p">[</span><span class="n">elem</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
-        <span class="c1"># Drop edge if all nodes are on left OR all on right boundary</span>
-        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">xs</span> <span class="o">-</span> <span class="n">lam</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">):</span>
-            <span class="k">continue</span>
-        <span class="n">keep</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">keep</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">surf_mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">surf_mesh</span>  <span class="c1"># nothing to filter</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fedoo.core.mesh</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mesh</span>
-
-    <span class="n">new_elements</span> <span class="o">=</span> <span class="n">surf_mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">new_elements</span><span class="p">,</span> <span class="n">surf_mesh</span><span class="o">.</span><span class="n">elm_type</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"filtered_surface"</span><span class="p">)</span>
-
-
-<span class="c1"># =========================================================================</span>
-<span class="c1"># Mesh and material builder</span>
-<span class="c1"># =========================================================================</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">build_mesh_and_material</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">"""Build two-body mesh (elastic block + rigid plate) with sinusoidal top.</span>
-
-<span class="sd">    Returns (mesh, material, nodes_bottom, nodes_top_plate, n_block).</span>
-<span class="sd">    """</span>
-    <span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"2D"</span><span class="p">)</span>
-
-    <span class="c1"># --- Elastic block ---</span>
-    <span class="n">mesh_block</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">rectangle_mesh</span><span class="p">(</span>
-        <span class="n">nx</span><span class="o">=</span><span class="n">nx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
-        <span class="n">ny</span><span class="o">=</span><span class="n">ny_block</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
-        <span class="n">x_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-        <span class="n">x_max</span><span class="o">=</span><span class="n">lam</span><span class="p">,</span>
-        <span class="n">y_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-        <span class="n">y_max</span><span class="o">=</span><span class="n">H</span><span class="p">,</span>
-        <span class="n">elm_type</span><span class="o">=</span><span class="s2">"tri3"</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="c1"># Sinusoidal deformation of top surface (blended through height)</span>
-    <span class="n">nodes</span> <span class="o">=</span> <span class="n">mesh_block</span><span class="o">.</span><span class="n">nodes</span>
-    <span class="n">nodes</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">A</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">nodes</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">lam</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">nodes</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">H</span><span class="p">)</span>
-    <span class="n">mesh_block</span><span class="o">.</span><span class="n">element_sets</span><span class="p">[</span><span class="s2">"block"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">mesh_block</span><span class="o">.</span><span class="n">n_elements</span><span class="p">)</span>
-
-    <span class="c1"># --- Rigid flat plate ---</span>
-    <span class="n">y_plate_bot</span> <span class="o">=</span> <span class="n">H</span> <span class="o">+</span> <span class="n">A</span> <span class="o">+</span> <span class="n">gap</span>
-    <span class="n">y_plate_top</span> <span class="o">=</span> <span class="n">y_plate_bot</span> <span class="o">+</span> <span class="n">H_rigid</span>
-    <span class="n">mesh_plate</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">rectangle_mesh</span><span class="p">(</span>
-        <span class="n">nx</span><span class="o">=</span><span class="n">nx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
-        <span class="n">ny</span><span class="o">=</span><span class="n">ny_plate</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
-        <span class="n">x_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-        <span class="n">x_max</span><span class="o">=</span><span class="n">lam</span><span class="p">,</span>
-        <span class="n">y_min</span><span class="o">=</span><span class="n">y_plate_bot</span><span class="p">,</span>
-        <span class="n">y_max</span><span class="o">=</span><span class="n">y_plate_top</span><span class="p">,</span>
-        <span class="n">elm_type</span><span class="o">=</span><span class="s2">"tri3"</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="n">mesh_plate</span><span class="o">.</span><span class="n">element_sets</span><span class="p">[</span><span class="s2">"plate"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">mesh_plate</span><span class="o">.</span><span class="n">n_elements</span><span class="p">)</span>
-
-    <span class="c1"># --- Stack ---</span>
-    <span class="n">n_block</span> <span class="o">=</span> <span class="n">mesh_block</span><span class="o">.</span><span class="n">n_nodes</span>
-    <span class="n">mesh</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">mesh_block</span><span class="p">,</span> <span class="n">mesh_plate</span><span class="p">)</span>
-
-    <span class="c1"># Node sets</span>
-    <span class="n">nodes_bottom</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"Y"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">nodes_top_plate</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">y_plate_top</span><span class="p">)</span>
-
-    <span class="c1"># --- Material (heterogeneous) ---</span>
-    <span class="n">mat_block</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">)</span>
-    <span class="n">mat_plate</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span><span class="p">(</span><span class="n">E_rigid</span><span class="p">,</span> <span class="n">nu_rigid</span><span class="p">)</span>
-    <span class="n">material</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">Heterogeneous</span><span class="p">(</span>
-        <span class="p">(</span><span class="n">mat_block</span><span class="p">,</span> <span class="n">mat_plate</span><span class="p">),</span>
-        <span class="p">(</span><span class="s2">"block"</span><span class="p">,</span> <span class="s2">"plate"</span><span class="p">),</span>
-    <span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">mesh</span><span class="p">,</span> <span class="n">material</span><span class="p">,</span> <span class="n">nodes_bottom</span><span class="p">,</span> <span class="n">nodes_top_plate</span><span class="p">,</span> <span class="n">n_block</span>
-
-
-<span class="c1"># =========================================================================</span>
-<span class="c1"># Approach 1: IPC contact</span>
-<span class="c1"># =========================================================================</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"  IPC CONTACT  (Westergaard sinusoidal benchmark)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span>
-
-<span class="n">mesh</span><span class="p">,</span> <span class="n">material</span><span class="p">,</span> <span class="n">nodes_bottom</span><span class="p">,</span> <span class="n">nodes_top_plate</span><span class="p">,</span> <span class="n">n_block</span> <span class="o">=</span> <span class="n">build_mesh_and_material</span><span class="p">()</span>
-
-<span class="c1"># Extract surface and remove left/right edges to avoid spurious contacts</span>
-<span class="n">surf_raw</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">extract_surface</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
-<span class="n">surf_ipc</span> <span class="o">=</span> <span class="n">filter_surface_no_lateral</span><span class="p">(</span><span class="n">surf_raw</span><span class="p">,</span> <span class="n">mesh</span><span class="p">)</span>
-
-<span class="n">ipc_contact</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">IPCContact</span><span class="p">(</span>
-    <span class="n">mesh</span><span class="p">,</span>
-    <span class="n">surface_mesh</span><span class="o">=</span><span class="n">surf_ipc</span><span class="p">,</span>
-    <span class="n">dhat</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span>
-    <span class="n">dhat_is_relative</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">friction_coefficient</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">use_ccd</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">wf</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="n">material</span><span class="p">,</span> <span class="n">nlgeom</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">solid</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">mesh</span><span class="p">)</span>
-<span class="n">assembly</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">solid</span><span class="p">,</span> <span class="n">ipc_contact</span><span class="p">)</span>
-
-<span class="n">pb_ipc</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">NonLinear</span><span class="p">(</span><span class="n">assembly</span><span class="p">)</span>
-
-<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">"results"</span><span class="p">):</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="s2">"results"</span><span class="p">)</span>
-<span class="n">pb_ipc</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s2">"results/westergaard_ipc"</span><span class="p">,</span> <span class="n">solid</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Disp"</span><span class="p">,</span> <span class="s2">"Stress"</span><span class="p">])</span>
-
-<span class="c1"># Fix bottom of elastic block</span>
-<span class="n">pb_ipc</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">nodes_bottom</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-
-<span class="c1"># Prescribe vertical displacement on top of rigid plate</span>
-<span class="n">pb_ipc</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">nodes_top_plate</span><span class="p">,</span> <span class="s2">"DispY"</span><span class="p">,</span> <span class="o">-</span><span class="n">delta_max</span><span class="p">)</span>
-
-<span class="c1"># Symmetry: DispX=0 on left/right faces (exact for cosine geometry)</span>
-<span class="n">add_symmetry_bc</span><span class="p">(</span><span class="n">pb_ipc</span><span class="p">,</span> <span class="n">mesh</span><span class="p">)</span>
-
-<span class="n">pb_ipc</span><span class="o">.</span><span class="n">set_nr_criterion</span><span class="p">(</span><span class="s2">"Displacement"</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">5e-3</span><span class="p">,</span> <span class="n">max_subiter</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
-
-<span class="c1"># --- Tracking ---</span>
-<span class="n">history_ipc</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"time"</span><span class="p">:</span> <span class="p">[],</span>
-    <span class="s2">"reaction_y"</span><span class="p">:</span> <span class="p">[],</span>
-    <span class="s2">"n_collisions"</span><span class="p">:</span> <span class="p">[],</span>
-    <span class="s2">"kappa"</span><span class="p">:</span> <span class="p">[],</span>
-    <span class="s2">"min_distance"</span><span class="p">:</span> <span class="p">[],</span>
-<span class="p">}</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">track_ipc</span><span class="p">(</span><span class="n">pb</span><span class="p">):</span>
-    <span class="n">history_ipc</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pb</span><span class="o">.</span><span class="n">time</span><span class="p">)</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_ext_forces</span><span class="p">(</span><span class="s2">"Disp"</span><span class="p">)</span>
-    <span class="n">history_ipc</span><span class="p">[</span><span class="s2">"reaction_y"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">nodes_top_plate</span><span class="p">]))</span>
-    <span class="n">history_ipc</span><span class="p">[</span><span class="s2">"n_collisions"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ipc_contact</span><span class="o">.</span><span class="n">_collisions</span><span class="p">))</span>
-    <span class="n">history_ipc</span><span class="p">[</span><span class="s2">"kappa"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ipc_contact</span><span class="o">.</span><span class="n">_kappa</span><span class="p">)</span>
-    <span class="c1"># True minimum distance (ipctk returns squared distances)</span>
-    <span class="n">verts</span> <span class="o">=</span> <span class="n">ipc_contact</span><span class="o">.</span><span class="n">_get_current_vertices</span><span class="p">(</span><span class="n">pb</span><span class="p">)</span>
-    <span class="n">history_ipc</span><span class="p">[</span><span class="s2">"min_distance"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ipc_contact</span><span class="o">.</span><span class="n">_minimum_distance</span><span class="p">(</span><span class="n">verts</span><span class="p">))</span>
-
-
-<span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
-<span class="n">pb_ipc</span><span class="o">.</span><span class="n">nlsolve</span><span class="p">(</span>
-    <span class="n">dt</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
-    <span class="n">tmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">print_info</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
-    <span class="n">callback</span><span class="o">=</span><span class="n">track_ipc</span><span class="p">,</span>
-    <span class="n">exec_callback_at_each_iter</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">ipc_time</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">IPC solve time: </span><span class="si">{</span><span class="n">ipc_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
-
-
-<span class="c1"># =========================================================================</span>
-<span class="c1"># Approach 2: Penalty contact</span>
-<span class="c1"># =========================================================================</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"="</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"  PENALTY CONTACT  (Westergaard sinusoidal benchmark)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span>
-
-<span class="n">mesh2</span><span class="p">,</span> <span class="n">material2</span><span class="p">,</span> <span class="n">nodes_bottom2</span><span class="p">,</span> <span class="n">nodes_top_plate2</span><span class="p">,</span> <span class="n">n_block2</span> <span class="o">=</span> <span class="n">build_mesh_and_material</span><span class="p">()</span>
-
-<span class="c1"># Slave nodes: top of elastic block (sinusoidal surface)</span>
-<span class="n">surf_block</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">extract_surface</span><span class="p">(</span><span class="n">mesh2</span><span class="o">.</span><span class="n">extract_elements</span><span class="p">(</span><span class="s2">"block"</span><span class="p">))</span>
-<span class="n">block_boundary</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">surf_block</span><span class="o">.</span><span class="n">elements</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
-<span class="n">nodes_block_top</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
-    <span class="p">[</span>
-        <span class="n">n</span>
-        <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">block_boundary</span>
-        <span class="k">if</span> <span class="n">mesh2</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">H</span> <span class="o">*</span> <span class="mf">0.9</span>  <span class="c1"># top ~10% of block</span>
-    <span class="p">]</span>
-<span class="p">)</span>
-
-<span class="c1"># Master surface: bottom of rigid plate</span>
-<span class="n">surf_plate</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">extract_surface</span><span class="p">(</span><span class="n">mesh2</span><span class="o">.</span><span class="n">extract_elements</span><span class="p">(</span><span class="s2">"plate"</span><span class="p">))</span>
-
-<span class="n">penalty_contact</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">Contact</span><span class="p">(</span>
-    <span class="n">nodes_block_top</span><span class="p">,</span>
-    <span class="n">surf_plate</span><span class="p">,</span>
-    <span class="n">search_algorithm</span><span class="o">=</span><span class="s2">"bucket"</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">penalty_contact</span><span class="o">.</span><span class="n">contact_search_once</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="n">penalty_contact</span><span class="o">.</span><span class="n">eps_n</span> <span class="o">=</span> <span class="mf">1e5</span>
-<span class="n">penalty_contact</span><span class="o">.</span><span class="n">max_dist</span> <span class="o">=</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">A</span> <span class="o">+</span> <span class="mf">0.01</span>
-
-<span class="n">wf2</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="n">material2</span><span class="p">,</span> <span class="n">nlgeom</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">solid2</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">wf2</span><span class="p">,</span> <span class="n">mesh2</span><span class="p">)</span>
-<span class="n">assembly2</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">solid2</span><span class="p">,</span> <span class="n">penalty_contact</span><span class="p">)</span>
-
-<span class="n">pb_penalty</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">NonLinear</span><span class="p">(</span><span class="n">assembly2</span><span class="p">)</span>
-<span class="n">pb_penalty</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s2">"results/westergaard_penalty"</span><span class="p">,</span> <span class="n">solid2</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Disp"</span><span class="p">,</span> <span class="s2">"Stress"</span><span class="p">])</span>
-
-<span class="c1"># Fix bottom of elastic block</span>
-<span class="n">pb_penalty</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">nodes_bottom2</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-
-<span class="c1"># Prescribe vertical displacement on top of rigid plate</span>
-<span class="n">pb_penalty</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">nodes_top_plate2</span><span class="p">,</span> <span class="s2">"DispY"</span><span class="p">,</span> <span class="o">-</span><span class="n">delta_max</span><span class="p">)</span>
-
-<span class="c1"># Symmetry: DispX=0 on left/right faces</span>
-<span class="n">add_symmetry_bc</span><span class="p">(</span><span class="n">pb_penalty</span><span class="p">,</span> <span class="n">mesh2</span><span class="p">)</span>
-
-<span class="n">pb_penalty</span><span class="o">.</span><span class="n">set_nr_criterion</span><span class="p">(</span><span class="s2">"Displacement"</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">5e-3</span><span class="p">,</span> <span class="n">max_subiter</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
-
-<span class="c1"># --- Tracking ---</span>
-<span class="n">history_penalty</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"reaction_y"</span><span class="p">:</span> <span class="p">[]}</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">track_penalty</span><span class="p">(</span><span class="n">pb</span><span class="p">):</span>
-    <span class="n">history_penalty</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pb</span><span class="o">.</span><span class="n">time</span><span class="p">)</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_ext_forces</span><span class="p">(</span><span class="s2">"Disp"</span><span class="p">)</span>
-    <span class="n">history_penalty</span><span class="p">[</span><span class="s2">"reaction_y"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">nodes_top_plate2</span><span class="p">]))</span>
-
-
-<span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
-<span class="n">pb_penalty</span><span class="o">.</span><span class="n">nlsolve</span><span class="p">(</span>
-    <span class="n">dt</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
-    <span class="n">tmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">print_info</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
-    <span class="n">callback</span><span class="o">=</span><span class="n">track_penalty</span><span class="p">,</span>
-    <span class="n">exec_callback_at_each_iter</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">penalty_time</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Penalty solve time: </span><span class="si">{</span><span class="n">penalty_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
-
-
-<span class="c1"># =========================================================================</span>
-<span class="c1"># Comparison summary</span>
-<span class="c1"># =========================================================================</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"  PERFORMANCE COMPARISON: IPC vs Penalty"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span>
-
-<span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="s2">"Total solve time"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ipc_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">penalty_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">),</span>
-    <span class="p">(</span>
-        <span class="s2">"Total increments"</span><span class="p">,</span>
-        <span class="nb">str</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">history_ipc</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])),</span>
-        <span class="nb">str</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">history_penalty</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])),</span>
-    <span class="p">),</span>
-    <span class="p">(</span>
-        <span class="s2">"Final reaction Fy"</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'reaction_y'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">"reaction_y"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"N/A"</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">history_penalty</span><span class="p">[</span><span class="s1">'reaction_y'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
-        <span class="k">if</span> <span class="n">history_penalty</span><span class="p">[</span><span class="s2">"reaction_y"</span><span class="p">]</span>
-        <span class="k">else</span> <span class="s2">"N/A"</span><span class="p">,</span>
-    <span class="p">),</span>
-    <span class="p">(</span><span class="s2">"p* (analytical)"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p_star</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p_star</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
-    <span class="p">(</span>
-        <span class="s2">"IPC min gap distance"</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">min</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'min_distance'</span><span class="p">]</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">d</span><span class="p">))</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span>
-        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">"min_distance"</span><span class="p">])</span>
-        <span class="k">else</span> <span class="s2">"inf"</span><span class="p">,</span>
-        <span class="s2">"N/A"</span><span class="p">,</span>
-    <span class="p">),</span>
-    <span class="p">(</span>
-        <span class="s2">"IPC final kappa"</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'kappa'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">"kappa"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"N/A"</span><span class="p">,</span>
-        <span class="s2">"N/A"</span><span class="p">,</span>
-    <span class="p">),</span>
-<span class="p">]</span>
-
-<span class="n">w_label</span><span class="p">,</span> <span class="n">w_val</span> <span class="o">=</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">18</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Metric'</span><span class="si">:</span><span class="s2">&lt;</span><span class="si">{</span><span class="n">w_label</span><span class="si">}}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'IPC'</span><span class="si">:</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">w_val</span><span class="si">}}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Penalty'</span><span class="si">:</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">w_val</span><span class="si">}}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="p">(</span><span class="n">w_label</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">w_val</span> <span class="o">+</span> <span class="mi">2</span><span class="p">))</span>
-<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">v_ipc</span><span class="p">,</span> <span class="n">v_pen</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">&lt;</span><span class="si">{</span><span class="n">w_label</span><span class="si">}}</span><span class="s2"> </span><span class="si">{</span><span class="n">v_ipc</span><span class="si">:</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">w_val</span><span class="si">}}</span><span class="s2"> </span><span class="si">{</span><span class="n">v_pen</span><span class="si">:</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">w_val</span><span class="si">}}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">()</span>
-
-
-<span class="c1"># =========================================================================</span>
-<span class="c1"># Per-increment detail: IPC</span>
-<span class="c1"># =========================================================================</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"  Per-increment detail: IPC"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Inc'</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Time'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Reaction Fy'</span><span class="si">:</span><span class="s2">&gt;14</span><span class="si">}</span><span class="s2"> "</span>
-    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Collisions'</span><span class="si">:</span><span class="s2">&gt;11</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Min gap'</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Kappa'</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2">"</span>
-<span class="p">)</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">history_ipc</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])):</span>
-    <span class="n">min_d</span> <span class="o">=</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">"min_distance"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span>
-    <span class="n">min_d_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">min_d</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">min_d</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"inf"</span>
-    <span class="nb">print</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'time'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2"> "</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'reaction_y'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">14.4f</span><span class="si">}</span><span class="s2"> "</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'n_collisions'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">11d</span><span class="si">}</span><span class="s2"> "</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">min_d_str</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2"> "</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'kappa'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">12.2e</span><span class="si">}</span><span class="s2">"</span>
-    <span class="p">)</span>
-<span class="nb">print</span><span class="p">()</span>
-
-
-<span class="c1"># =========================================================================</span>
-<span class="c1"># Per-increment detail: Penalty</span>
-<span class="c1"># =========================================================================</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"  Per-increment detail: PENALTY"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Inc'</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Time'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Reaction Fy'</span><span class="si">:</span><span class="s2">&gt;14</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">history_penalty</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])):</span>
-    <span class="nb">print</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">history_penalty</span><span class="p">[</span><span class="s1">'time'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2"> "</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">history_penalty</span><span class="p">[</span><span class="s1">'reaction_y'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">14.4f</span><span class="si">}</span><span class="s2">"</span>
-    <span class="p">)</span>
-<span class="nb">print</span><span class="p">()</span>
-
-
-<span class="c1"># =========================================================================</span>
-<span class="c1"># Plots: numerical vs analytical</span>
-<span class="c1"># =========================================================================</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-
-    <span class="n">delta_ana</span><span class="p">,</span> <span class="n">p_bar_ana</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">westergaard_analytical</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="n">E_star</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">H_block</span><span class="o">=</span><span class="n">H</span><span class="p">)</span>
-
-    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"Westergaard Sinusoidal Contact Benchmark"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
-
-    <span class="c1"># --- Normalized pressure vs displacement ---</span>
-    <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-        <span class="n">delta_ana</span> <span class="o">/</span> <span class="n">A</span><span class="p">,</span>
-        <span class="n">p_bar_ana</span> <span class="o">/</span> <span class="n">p_star</span><span class="p">,</span>
-        <span class="s2">"k-"</span><span class="p">,</span>
-        <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-        <span class="n">label</span><span class="o">=</span><span class="s2">"Analytical (corrected)"</span><span class="p">,</span>
-    <span class="p">)</span>
-
-    <span class="c1"># IPC results</span>
-    <span class="k">if</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">"reaction_y"</span><span class="p">]:</span>
-        <span class="n">delta_ipc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">history_ipc</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])</span> <span class="o">*</span> <span class="n">delta_max</span>
-        <span class="c1"># Mean pressure = -reaction_y / lam (reaction is negative for compression)</span>
-        <span class="n">p_bar_ipc</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">history_ipc</span><span class="p">[</span><span class="s2">"reaction_y"</span><span class="p">])</span> <span class="o">/</span> <span class="n">lam</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-            <span class="n">delta_ipc</span> <span class="o">/</span> <span class="n">A</span><span class="p">,</span>
-            <span class="n">p_bar_ipc</span> <span class="o">/</span> <span class="n">p_star</span><span class="p">,</span>
-            <span class="s2">"s-"</span><span class="p">,</span>
-            <span class="n">color</span><span class="o">=</span><span class="s2">"tab:blue"</span><span class="p">,</span>
-            <span class="n">markersize</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
-            <span class="n">label</span><span class="o">=</span><span class="s2">"IPC"</span><span class="p">,</span>
-        <span class="p">)</span>
-
-    <span class="c1"># Penalty results</span>
-    <span class="k">if</span> <span class="n">history_penalty</span><span class="p">[</span><span class="s2">"reaction_y"</span><span class="p">]:</span>
-        <span class="n">delta_pen</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">history_penalty</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])</span> <span class="o">*</span> <span class="n">delta_max</span>
-        <span class="n">p_bar_pen</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">history_penalty</span><span class="p">[</span><span class="s2">"reaction_y"</span><span class="p">])</span> <span class="o">/</span> <span class="n">lam</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-            <span class="n">delta_pen</span> <span class="o">/</span> <span class="n">A</span><span class="p">,</span>
-            <span class="n">p_bar_pen</span> <span class="o">/</span> <span class="n">p_star</span><span class="p">,</span>
-            <span class="s2">"o-"</span><span class="p">,</span>
-            <span class="n">color</span><span class="o">=</span><span class="s2">"tab:orange"</span><span class="p">,</span>
-            <span class="n">markersize</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
-            <span class="n">label</span><span class="o">=</span><span class="s2">"Penalty"</span><span class="p">,</span>
-        <span class="p">)</span>
-
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\delta / A$"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\bar</span><span class="si">{p}</span><span class="s2"> / p^*$"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Mean Pressure vs Displacement (normalized)"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-    <span class="c1"># Clip to numerical data range</span>
-    <span class="n">max_delta_A</span> <span class="o">=</span> <span class="n">delta_max</span> <span class="o">/</span> <span class="n">A</span> <span class="o">*</span> <span class="mf">1.1</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_delta_A</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-    <span class="c1"># --- IPC-specific: min gap and kappa ---</span>
-    <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">finite_gaps</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">history_ipc</span><span class="p">[</span><span class="s2">"time"</span><span class="p">],</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">"min_distance"</span><span class="p">])</span>
-        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
-    <span class="p">]</span>
-    <span class="k">if</span> <span class="n">finite_gaps</span><span class="p">:</span>
-        <span class="n">t_gap</span><span class="p">,</span> <span class="n">d_gap</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">finite_gaps</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t_gap</span><span class="p">,</span> <span class="n">d_gap</span><span class="p">,</span> <span class="s2">"s-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:green"</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Min gap"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">ipc_contact</span><span class="p">,</span> <span class="s2">"_actual_dhat"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">ipc_contact</span><span class="o">.</span><span class="n">_actual_dhat</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span>
-            <span class="n">y</span><span class="o">=</span><span class="n">ipc_contact</span><span class="o">.</span><span class="n">_actual_dhat</span><span class="p">,</span>
-            <span class="n">color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
-            <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
-            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"dhat = </span><span class="si">{</span><span class="n">ipc_contact</span><span class="o">.</span><span class="n">_actual_dhat</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-        <span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Zero (penetration)"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Time"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Min gap distance"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"IPC Minimum Gap Distance"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-
-    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"results/westergaard_benchmark.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Benchmark plot saved to results/westergaard_benchmark.png"</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-
-<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"matplotlib not available -- skipping plots."</span><span class="p">)</span>
-
-<span class="c1"># The final deformed configurations can be plotted with</span>
-<span class="c1"># res_ipc.plot("Stress", "vm", "Node") and res_penalty.plot(...).</span>
-</pre></div>
-</div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 7.431 seconds)</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">time</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <span class="s2">&quot;</span><span class="s2">__file__</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="nb">globals</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="c1"># Parameters</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="n">lam</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># wavelength</span><span class="w">
+</span><span class="n">A</span> <span class="o">=</span> <span class="mf">0.02</span>  <span class="c1"># amplitude (2% of wavelength)</span><span class="w">
+</span><span class="n">H</span> <span class="o">=</span> <span class="mf">2.0</span>  <span class="c1"># elastic block height (2*lam)</span><span class="w">
+</span><span class="n">H_rigid</span> <span class="o">=</span> <span class="mf">0.1</span>  <span class="c1"># rigid plate thickness</span><span class="w">
+</span><span class="n">gap</span> <span class="o">=</span> <span class="mf">0.005</span>  <span class="c1"># initial gap between peak and plate</span><span class="w">
+</span><span class="w">
+</span><span class="n">E</span> <span class="o">=</span> <span class="mf">1000.0</span><span class="w">
+</span><span class="n">nu</span> <span class="o">=</span> <span class="mf">0.3</span><span class="w">
+</span><span class="n">E_star</span> <span class="o">=</span> <span class="n">E</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">nu</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># plane strain modulus</span><span class="w">
+</span><span class="n">E_rigid</span> <span class="o">=</span> <span class="mf">1e6</span>  <span class="c1"># quasi-rigid</span><span class="w">
+</span><span class="n">nu_rigid</span> <span class="o">=</span> <span class="mf">0.3</span><span class="w">
+</span><span class="w">
+</span><span class="n">p_star</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">E_star</span> <span class="o">*</span> <span class="n">A</span> <span class="o">/</span> <span class="n">lam</span>  <span class="c1"># complete contact pressure</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Mesh resolution</span><span class="w">
+</span><span class="n">nx</span> <span class="o">=</span> <span class="mi">80</span><span class="w">
+</span><span class="n">ny_block</span> <span class="o">=</span> <span class="mi">80</span><span class="w">
+</span><span class="n">ny_plate</span> <span class="o">=</span> <span class="mi">2</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Prescribed displacement at tmax=1</span><span class="w">
+</span><span class="n">delta_max</span> <span class="o">=</span> <span class="mf">0.06</span>  <span class="c1"># total descent of rigid plate top</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="c1"># Analytical solution (parametric in contact half-width a)</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">westergaard_analytical</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="n">E_star</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">H_block</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return (delta_ana, p_bar_ana) arrays parametric in a.
+
+    If H_block is given, adds the finite-block bulk compression correction:
+    delta_total = gap - d_mean + p_bar * H / M
+    with M = E(1-nu)/((1+nu)(1-2nu)) = E_star (1-nu)^2/(1-2nu) the constrained
+    (oedometric) modulus, computed from the arguments E_star and nu:
+    under plane strain with DispX = 0 on the lateral faces, the uniform part
+    of the pressure compresses the block in uniaxial strain. The semi-infinite
+    half-space solution does not include this compliance.
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">p_star_val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">E_star</span> <span class="o">*</span> <span class="n">A</span> <span class="o">/</span> <span class="n">lam</span><span class="w">
+</span>    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.499</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span> <span class="o">*</span> <span class="n">lam</span><span class="w">
+</span>    <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">a</span> <span class="o">/</span> <span class="n">lam</span><span class="p">)</span><span class="w">
+</span>    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">a</span> <span class="o">/</span> <span class="n">lam</span><span class="p">)</span><span class="w">
+</span>    <span class="n">p_bar</span> <span class="o">=</span> <span class="n">p_star_val</span> <span class="o">*</span> <span class="n">s</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="w">
+</span>    <span class="c1"># Mean surface displacement (compression into the block)</span><span class="w">
+</span>    <span class="n">d_mean</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">A</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">c</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">+</span> <span class="n">s</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># Rigid plate descent = gap closure + elastic compression + bulk</span><span class="w">
+</span>    <span class="n">delta</span> <span class="o">=</span> <span class="n">gap</span> <span class="o">-</span> <span class="n">d_mean</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">H_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>        <span class="n">M</span> <span class="o">=</span> <span class="n">E_star</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">nu</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">nu</span><span class="p">)</span><span class="w">
+</span>        <span class="n">delta</span> <span class="o">+</span><span class="o">=</span> <span class="n">p_bar</span> <span class="o">*</span> <span class="n">H_block</span> <span class="o">/</span> <span class="n">M</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">delta</span><span class="p">,</span> <span class="n">p_bar</span><span class="p">,</span> <span class="n">p_star_val</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="c1"># Helpers</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">add_symmetry_bc</span><span class="p">(</span><span class="n">pb</span><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply DispX=0 on left/right faces — exact for the cosine symmetry.
+
+    The cosine surface z = A*cos(2*pi*x/lam) has mirror symmetry about
+    x=0 and x=lam/2, so u_x = 0 at x=0 and x=lam.  This is equivalent
+    to periodic BC with E_xx=0 for this specific geometry.
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">nodes_left</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.find_nodes.html#fedoo.Mesh.find_nodes" title="fedoo.Mesh.find_nodes"><span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="n">nodes_right</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.find_nodes.html#fedoo.Mesh.find_nodes" title="fedoo.Mesh.find_nodes"><span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lam</span><span class="p">)</span><span class="w">
+</span>    <span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes_left</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispX</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes_right</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispX</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">filter_surface_no_lateral</span><span class="p">(</span><span class="n">surf_mesh</span><span class="p">,</span> <span class="n">vol_mesh</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove surface edges on left/right boundaries (x=0 or x=lam).
+
+    This prevents IPC from detecting spurious contacts between vertical
+    edges of the stacked bodies.
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">nodes</span> <span class="o">=</span> <span class="n">vol_mesh</span><span class="o">.</span><span class="n">nodes</span><span class="w">
+</span>    <span class="n">keep</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">elem</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">surf_mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">xs</span> <span class="o">=</span> <span class="n">nodes</span><span class="p">[</span><span class="n">elem</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="w">
+</span>        <span class="c1"># Drop edge if all nodes are on left OR all on right boundary</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">xs</span> <span class="o">-</span> <span class="n">lam</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>            <span class="k">continue</span><span class="w">
+</span>        <span class="n">keep</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">keep</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">surf_mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">surf_mesh</span>  <span class="c1"># nothing to filter</span><span class="w">
+</span>    <span class="kn">from</span><span class="w"> </span><span class="nn">fedoo</span><span class="nn">.</span><span class="nn">core</span><span class="nn">.</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="nn">mesh</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">Mesh</span></a><span class="w">
+</span><span class="w">
+</span>    <span class="n">new_elements</span> <span class="o">=</span> <span class="n">surf_mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">Mesh</span></a><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">new_elements</span><span class="p">,</span> <span class="n">surf_mesh</span><span class="o">.</span><span class="n">elm_type</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">filtered_surface</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="c1"># Mesh and material builder</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">build_mesh_and_material</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Build two-body mesh (elastic block + rigid plate) with sinusoidal top.
+
+    Returns (mesh, material, nodes_bottom, nodes_top_plate, n_block).
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class reference internal" href="../../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">2D</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># --- Elastic block ---</span><span class="w">
+</span>    <span class="n">mesh_block</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.rectangle_mesh.html#fedoo.mesh.rectangle_mesh" title="fedoo.mesh.rectangle_mesh"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">rectangle_mesh</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">nx</span><span class="o">=</span><span class="n">nx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span><span class="w">
+</span>        <span class="n">ny</span><span class="o">=</span><span class="n">ny_block</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span><span class="w">
+</span>        <span class="n">x_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>        <span class="n">x_max</span><span class="o">=</span><span class="n">lam</span><span class="p">,</span><span class="w">
+</span>        <span class="n">y_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>        <span class="n">y_max</span><span class="o">=</span><span class="n">H</span><span class="p">,</span><span class="w">
+</span>        <span class="n">elm_type</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">tri3</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="c1"># Sinusoidal deformation of top surface (blended through height)</span><span class="w">
+</span>    <span class="n">nodes</span> <span class="o">=</span> <span class="n">mesh_block</span><span class="o">.</span><span class="n">nodes</span><span class="w">
+</span>    <span class="n">nodes</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span><span class="o">=</span> <span class="n">A</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">nodes</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">lam</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">H</span><span class="p">)</span><span class="w">
+</span>    <span class="n">mesh_block</span><span class="o">.</span><span class="n">element_sets</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">block</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">mesh_block</span><span class="o">.</span><span class="n">n_elements</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># --- Rigid flat plate ---</span><span class="w">
+</span>    <span class="n">y_plate_bot</span> <span class="o">=</span> <span class="n">H</span> <span class="o">+</span> <span class="n">A</span> <span class="o">+</span> <span class="n">gap</span><span class="w">
+</span>    <span class="n">y_plate_top</span> <span class="o">=</span> <span class="n">y_plate_bot</span> <span class="o">+</span> <span class="n">H_rigid</span><span class="w">
+</span>    <span class="n">mesh_plate</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.rectangle_mesh.html#fedoo.mesh.rectangle_mesh" title="fedoo.mesh.rectangle_mesh"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">rectangle_mesh</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">nx</span><span class="o">=</span><span class="n">nx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span><span class="w">
+</span>        <span class="n">ny</span><span class="o">=</span><span class="n">ny_plate</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span><span class="w">
+</span>        <span class="n">x_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>        <span class="n">x_max</span><span class="o">=</span><span class="n">lam</span><span class="p">,</span><span class="w">
+</span>        <span class="n">y_min</span><span class="o">=</span><span class="n">y_plate_bot</span><span class="p">,</span><span class="w">
+</span>        <span class="n">y_max</span><span class="o">=</span><span class="n">y_plate_top</span><span class="p">,</span><span class="w">
+</span>        <span class="n">elm_type</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">tri3</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">mesh_plate</span><span class="o">.</span><span class="n">element_sets</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">plate</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">mesh_plate</span><span class="o">.</span><span class="n">n_elements</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># --- Stack ---</span><span class="w">
+</span>    <span class="n">n_block</span> <span class="o">=</span> <span class="n">mesh_block</span><span class="o">.</span><span class="n">n_nodes</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-Mesh sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.stack.html#fedoo.Mesh.stack" title="fedoo.Mesh.stack"><span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">stack</span></a><span class="p">(</span><span class="n">mesh_block</span><span class="p">,</span> <span class="n">mesh_plate</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Node sets</span><span class="w">
+</span>    <span class="n">nodes_bottom</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.find_nodes.html#fedoo.Mesh.find_nodes" title="fedoo.Mesh.find_nodes"><span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="n">nodes_top_plate</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.find_nodes.html#fedoo.Mesh.find_nodes" title="fedoo.Mesh.find_nodes"><span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">y_plate_top</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># --- Material (heterogeneous) ---</span><span class="w">
+</span>    <span class="n">mat_block</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span></a><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">)</span><span class="w">
+</span>    <span class="n">mat_plate</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span></a><span class="p">(</span><span class="n">E_rigid</span><span class="p">,</span> <span class="n">nu_rigid</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Heterogeneous.html#fedoo.constitutivelaw.Heterogeneous" title="fedoo.constitutivelaw.Heterogeneous"><span class="n">material</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constitutivelaw.Heterogeneous.html#fedoo.constitutivelaw.Heterogeneous" title="fedoo.constitutivelaw.Heterogeneous"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">Heterogeneous</span></a><span class="p">(</span><span class="w">
+</span>        <span class="p">(</span><span class="n">mat_block</span><span class="p">,</span> <span class="n">mat_plate</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">(</span><span class="s2">&quot;</span><span class="s2">block</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">plate</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Heterogeneous.html#fedoo.constitutivelaw.Heterogeneous" title="fedoo.constitutivelaw.Heterogeneous"><span class="n">material</span></a><span class="p">,</span> <span class="n">nodes_bottom</span><span class="p">,</span> <span class="n">nodes_top_plate</span><span class="p">,</span> <span class="n">n_block</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="c1"># Approach 1: IPC contact</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">  IPC CONTACT  (Westergaard sinusoidal benchmark)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Heterogeneous.html#fedoo.constitutivelaw.Heterogeneous" title="fedoo.constitutivelaw.Heterogeneous"><span class="n">material</span></a><span class="p">,</span> <span class="n">nodes_bottom</span><span class="p">,</span> <span class="n">nodes_top_plate</span><span class="p">,</span> <span class="n">n_block</span> <span class="o">=</span> <span class="n">build_mesh_and_material</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Extract surface and remove left/right edges to avoid spurious contacts</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">surf_raw</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.extract_surface.html#fedoo.mesh.extract_surface" title="fedoo.mesh.extract_surface"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">extract_surface</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">surf_ipc</span></a> <span class="o">=</span> <span class="n">filter_surface_no_lateral</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">surf_raw</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">ipc_contact</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">IPCContact</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">surface_mesh</span><span class="o">=</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">surf_ipc</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">dhat</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span><span class="w">
+</span>    <span class="n">dhat_is_relative</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>    <span class="n">friction_coefficient</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">use_ccd</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Heterogeneous.html#fedoo.constitutivelaw.Heterogeneous" title="fedoo.constitutivelaw.Heterogeneous"><span class="n">material</span></a><span class="p">,</span> <span class="n">nlgeom</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">solid</span></a> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">)</span><span class="w">
+</span><span class="n">assembly</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-Assembly sphx-glr-backref-type-py-method reference internal" href="../../assembly.html#fedoo.Assembly.sum" title="fedoo.Assembly.sum"><span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">sum</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">solid</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">ipc_contact</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><span class="n">pb_ipc</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">NonLinear</span></a><span class="p">(</span><span class="n">assembly</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">results</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">results</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.add_output.html#fedoo.problem.NonLinear.add_output" title="fedoo.problem.NonLinear.add_output"><span class="n">pb_ipc</span><span class="o">.</span><span class="n">add_output</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">results/westergaard_ipc</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">solid</span></a><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Fix bottom of elastic block</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb_ipc</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes_bottom</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Prescribe vertical displacement on top of rigid plate</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb_ipc</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes_top_plate</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispY</span><span class="s2">&quot;</span><span class="p">,</span> <span class="o">-</span><span class="n">delta_max</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Symmetry: DispX=0 on left/right faces (exact for cosine geometry)</span><span class="w">
+</span><span class="n">add_symmetry_bc</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><span class="n">pb_ipc</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.set_nr_criterion.html#fedoo.problem.NonLinear.set_nr_criterion" title="fedoo.problem.NonLinear.set_nr_criterion"><span class="n">pb_ipc</span><span class="o">.</span><span class="n">set_nr_criterion</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Displacement</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">5e-3</span><span class="p">,</span> <span class="n">max_subiter</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># --- Tracking ---</span><span class="w">
+</span><span class="n">history_ipc</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">reaction_y</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">n_collisions</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">kappa</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">min_distance</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">track_ipc</span><span class="p">(</span><span class="n">pb</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pb</span><span class="o">.</span><span class="n">time</span><span class="p">)</span><span class="w">
+</span>    <span class="n">F</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_ext_forces</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">reaction_y</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">nodes_top_plate</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">n_collisions</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">ipc_contact</span></a><span class="o">.</span><span class="n">_collisions</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">kappa</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">ipc_contact</span></a><span class="o">.</span><span class="n">_kappa</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># True minimum distance (ipctk returns squared distances)</span><span class="w">
+</span>    <span class="n">verts</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">ipc_contact</span></a><span class="o">.</span><span class="n">_get_current_vertices</span><span class="p">(</span><span class="n">pb</span><span class="p">)</span><span class="w">
+</span>    <span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">min_distance</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">ipc_contact</span></a><span class="o">.</span><span class="n">_minimum_distance</span><span class="p">(</span><span class="n">verts</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.nlsolve.html#fedoo.problem.NonLinear.nlsolve" title="fedoo.problem.NonLinear.nlsolve"><span class="n">pb_ipc</span><span class="o">.</span><span class="n">nlsolve</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">dt</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span><span class="w">
+</span>    <span class="n">tmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="n">print_info</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+</span>    <span class="n">callback</span><span class="o">=</span><span class="n">track_ipc</span><span class="p">,</span><span class="w">
+</span>    <span class="n">exec_callback_at_each_iter</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">ipc_time</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">t0</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">IPC solve time: </span><span class="si">{</span><span class="n">ipc_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="c1"># Approach 2: Penalty contact</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">  PENALTY CONTACT  (Westergaard sinusoidal benchmark)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh2</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Heterogeneous.html#fedoo.constitutivelaw.Heterogeneous" title="fedoo.constitutivelaw.Heterogeneous"><span class="n">material2</span></a><span class="p">,</span> <span class="n">nodes_bottom2</span><span class="p">,</span> <span class="n">nodes_top_plate2</span><span class="p">,</span> <span class="n">n_block2</span> <span class="o">=</span> <span class="n">build_mesh_and_material</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Slave nodes: top of elastic block (sinusoidal surface)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">surf_block</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.extract_surface.html#fedoo.mesh.extract_surface" title="fedoo.mesh.extract_surface"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">extract_surface</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.extract_elements.html#fedoo.Mesh.extract_elements" title="fedoo.Mesh.extract_elements"><span class="n">mesh2</span><span class="o">.</span><span class="n">extract_elements</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">block</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">block_boundary</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">surf_block</span></a><span class="o">.</span><span class="n">elements</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">nodes_block_top</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><span class="w">
+</span>        <span class="n">n</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">block_boundary</span><span class="w">
+</span>        <span class="k">if</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh2</span></a><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">H</span> <span class="o">*</span> <span class="mf">0.9</span>  <span class="c1"># top ~10% of block</span><span class="w">
+</span>    <span class="p">]</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Master surface: bottom of rigid plate</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">surf_plate</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.extract_surface.html#fedoo.mesh.extract_surface" title="fedoo.mesh.extract_surface"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">extract_surface</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.extract_elements.html#fedoo.Mesh.extract_elements" title="fedoo.Mesh.extract_elements"><span class="n">mesh2</span><span class="o">.</span><span class="n">extract_elements</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">plate</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.Contact.html#fedoo.constraint.Contact" title="fedoo.constraint.Contact"><span class="n">penalty_contact</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constraint.Contact.html#fedoo.constraint.Contact" title="fedoo.constraint.Contact"><span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">Contact</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">nodes_block_top</span><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">surf_plate</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">search_algorithm</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">bucket</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.Contact.html#fedoo.constraint.Contact" title="fedoo.constraint.Contact"><span class="n">penalty_contact</span></a><span class="o">.</span><span class="n">contact_search_once</span> <span class="o">=</span> <span class="kc">False</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.Contact.html#fedoo.constraint.Contact" title="fedoo.constraint.Contact"><span class="n">penalty_contact</span></a><span class="o">.</span><span class="n">eps_n</span> <span class="o">=</span> <span class="mf">1e5</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.Contact.html#fedoo.constraint.Contact" title="fedoo.constraint.Contact"><span class="n">penalty_contact</span></a><span class="o">.</span><span class="n">max_dist</span> <span class="o">=</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">A</span> <span class="o">+</span> <span class="mf">0.01</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf2</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Heterogeneous.html#fedoo.constitutivelaw.Heterogeneous" title="fedoo.constitutivelaw.Heterogeneous"><span class="n">material2</span></a><span class="p">,</span> <span class="n">nlgeom</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">solid2</span></a> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf2</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh2</span></a><span class="p">)</span><span class="w">
+</span><span class="n">assembly2</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-Assembly sphx-glr-backref-type-py-method reference internal" href="../../assembly.html#fedoo.Assembly.sum" title="fedoo.Assembly.sum"><span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">sum</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">solid2</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.Contact.html#fedoo.constraint.Contact" title="fedoo.constraint.Contact"><span class="n">penalty_contact</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><span class="n">pb_penalty</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">NonLinear</span></a><span class="p">(</span><span class="n">assembly2</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.add_output.html#fedoo.problem.NonLinear.add_output" title="fedoo.problem.NonLinear.add_output"><span class="n">pb_penalty</span><span class="o">.</span><span class="n">add_output</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">results/westergaard_penalty</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">solid2</span></a><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Fix bottom of elastic block</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb_penalty</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes_bottom2</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Prescribe vertical displacement on top of rigid plate</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb_penalty</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes_top_plate2</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispY</span><span class="s2">&quot;</span><span class="p">,</span> <span class="o">-</span><span class="n">delta_max</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Symmetry: DispX=0 on left/right faces</span><span class="w">
+</span><span class="n">add_symmetry_bc</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><span class="n">pb_penalty</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh2</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.set_nr_criterion.html#fedoo.problem.NonLinear.set_nr_criterion" title="fedoo.problem.NonLinear.set_nr_criterion"><span class="n">pb_penalty</span><span class="o">.</span><span class="n">set_nr_criterion</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Displacement</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">5e-3</span><span class="p">,</span> <span class="n">max_subiter</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># --- Tracking ---</span><span class="w">
+</span><span class="n">history_penalty</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">reaction_y</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="p">]</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">track_penalty</span><span class="p">(</span><span class="n">pb</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">history_penalty</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pb</span><span class="o">.</span><span class="n">time</span><span class="p">)</span><span class="w">
+</span>    <span class="n">F</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_ext_forces</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">history_penalty</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">reaction_y</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">nodes_top_plate2</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.nlsolve.html#fedoo.problem.NonLinear.nlsolve" title="fedoo.problem.NonLinear.nlsolve"><span class="n">pb_penalty</span><span class="o">.</span><span class="n">nlsolve</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">dt</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span><span class="w">
+</span>    <span class="n">tmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="n">print_info</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+</span>    <span class="n">callback</span><span class="o">=</span><span class="n">track_penalty</span><span class="p">,</span><span class="w">
+</span>    <span class="n">exec_callback_at_each_iter</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">penalty_time</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">t0</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Penalty solve time: </span><span class="si">{</span><span class="n">penalty_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="c1"># Comparison summary</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">  PERFORMANCE COMPARISON: IPC vs Penalty</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">=</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <span class="p">(</span><span class="s2">&quot;</span><span class="s2">Total solve time</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">ipc_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">penalty_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">Total increments</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="nb">str</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="nb">str</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">history_penalty</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">Final reaction Fy</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'</span><span class="s1">reaction_y</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">reaction_y</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">N/A</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">history_penalty</span><span class="p">[</span><span class="s1">'</span><span class="s1">reaction_y</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">history_penalty</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">reaction_y</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span>        <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">N/A</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="s2">&quot;</span><span class="s2">p* (analytical)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">p_star</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">p_star</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">IPC min gap distance</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">min</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'</span><span class="s1">min_distance</span><span class="s1">'</span><span class="p">]</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">min_distance</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">inf</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">N/A</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">IPC final kappa</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'</span><span class="s1">kappa</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">kappa</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">N/A</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">N/A</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="n">w_label</span><span class="p">,</span> <span class="n">w_val</span> <span class="o">=</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">18</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">'</span><span class="s1">Metric</span><span class="s1">'</span><span class="si">:</span><span class="s2">&lt;</span><span class="si">{</span><span class="n">w_label</span><span class="si">}</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'</span><span class="s1">IPC</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">w_val</span><span class="si">}</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'</span><span class="s1">Penalty</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">w_val</span><span class="si">}</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">-</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="p">(</span><span class="n">w_label</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">w_val</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">v_ipc</span><span class="p">,</span> <span class="n">v_pen</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">&lt;</span><span class="si">{</span><span class="n">w_label</span><span class="si">}</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v_ipc</span><span class="si">:</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">w_val</span><span class="si">}</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v_pen</span><span class="si">:</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">w_val</span><span class="si">}</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="c1"># Per-increment detail: IPC</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">-</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">  Per-increment detail: IPC</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">-</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">'</span><span class="s1">Inc</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'</span><span class="s1">Time</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'</span><span class="s1">Reaction Fy</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;14</span><span class="si">}</span><span class="s2"> </span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">'</span><span class="s1">Collisions</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;11</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'</span><span class="s1">Min gap</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'</span><span class="s1">Kappa</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">min_d</span> <span class="o">=</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">min_distance</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w">
+</span>    <span class="n">min_d_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">min_d</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">min_d</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">inf</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'</span><span class="s1">time</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2"> </span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'</span><span class="s1">reaction_y</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">14.4f</span><span class="si">}</span><span class="s2"> </span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'</span><span class="s1">n_collisions</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">11d</span><span class="si">}</span><span class="s2"> </span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">min_d_str</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2"> </span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">history_ipc</span><span class="p">[</span><span class="s1">'</span><span class="s1">kappa</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">12.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="c1"># Per-increment detail: Penalty</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">-</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">  Per-increment detail: PENALTY</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">-</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="mi">62</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">'</span><span class="s1">Inc</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'</span><span class="s1">Time</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'</span><span class="s1">Reaction Fy</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;14</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">history_penalty</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">history_penalty</span><span class="p">[</span><span class="s1">'</span><span class="s1">time</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2"> </span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">history_penalty</span><span class="p">[</span><span class="s1">'</span><span class="s1">reaction_y</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">14.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="c1"># Plots: numerical vs analytical</span><span class="w">
+</span><span class="c1"># =========================================================================</span><span class="w">
+</span><span class="k">try</span><span class="p">:</span><span class="w">
+</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">delta_ana</span><span class="p">,</span> <span class="n">p_bar_ana</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">westergaard_analytical</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="n">E_star</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">H_block</span><span class="o">=</span><span class="n">H</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Westergaard Sinusoidal Contact Benchmark</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># --- Normalized pressure vs displacement ---</span><span class="w">
+</span>    <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="w">
+</span>        <span class="n">delta_ana</span> <span class="o">/</span> <span class="n">A</span><span class="p">,</span><span class="w">
+</span>        <span class="n">p_bar_ana</span> <span class="o">/</span> <span class="n">p_star</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">k-</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
+</span>        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Analytical (corrected)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># IPC results</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">reaction_y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>        <span class="n">delta_ipc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span> <span class="n">delta_max</span><span class="w">
+</span>        <span class="c1"># Mean pressure = -reaction_y / lam (reaction is negative for compression)</span><span class="w">
+</span>        <span class="n">p_bar_ipc</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">reaction_y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="n">lam</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="w">
+</span>            <span class="n">delta_ipc</span> <span class="o">/</span> <span class="n">A</span><span class="p">,</span><span class="w">
+</span>            <span class="n">p_bar_ipc</span> <span class="o">/</span> <span class="n">p_star</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">s-</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">tab:blue</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="n">markersize</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
+</span>            <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">IPC</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Penalty results</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">history_penalty</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">reaction_y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>        <span class="n">delta_pen</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">history_penalty</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span> <span class="n">delta_max</span><span class="w">
+</span>        <span class="n">p_bar_pen</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">history_penalty</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">reaction_y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="n">lam</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="w">
+</span>            <span class="n">delta_pen</span> <span class="o">/</span> <span class="n">A</span><span class="p">,</span><span class="w">
+</span>            <span class="n">p_bar_pen</span> <span class="o">/</span> <span class="n">p_star</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">o-</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">tab:orange</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="n">markersize</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
+</span>            <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Penalty</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;</span><span class="s2">$</span><span class="s2">\</span><span class="s2">delta / A$</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;</span><span class="s2">$</span><span class="s2">\</span><span class="s2">bar</span><span class="si">{p}</span><span class="s2"> / p^*$</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Mean Pressure vs Displacement (normalized)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># Clip to numerical data range</span><span class="w">
+</span>    <span class="n">max_delta_A</span> <span class="o">=</span> <span class="n">delta_max</span> <span class="o">/</span> <span class="n">A</span> <span class="o">*</span> <span class="mf">1.1</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_delta_A</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># --- IPC-specific: min gap and kappa ---</span><span class="w">
+</span>    <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span>    <span class="n">finite_gaps</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>        <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">history_ipc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">min_distance</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w">
+</span>    <span class="p">]</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">finite_gaps</span><span class="p">:</span><span class="w">
+</span>        <span class="n">t_gap</span><span class="p">,</span> <span class="n">d_gap</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">finite_gaps</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t_gap</span><span class="p">,</span> <span class="n">d_gap</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">s-</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">tab:green</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Min gap</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">ipc_contact</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">_actual_dhat</span><span class="s2">&quot;</span><span class="p">)</span> <span class="ow">and</span> <a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">ipc_contact</span></a><span class="o">.</span><span class="n">_actual_dhat</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="w">
+</span>            <span class="n">y</span><span class="o">=</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">ipc_contact</span></a><span class="o">.</span><span class="n">_actual_dhat</span><span class="p">,</span><span class="w">
+</span>            <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">blue</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">--</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="w">
+</span>            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">dhat = </span><span class="si">{</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">ipc_contact</span></a><span class="o">.</span><span class="n">_actual_dhat</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">red</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">--</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Zero (penetration)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Time</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Min gap distance</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">IPC Minimum Gap Distance</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">results/westergaard_benchmark.png</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Benchmark plot saved to results/westergaard_benchmark.png</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">matplotlib not available -- skipping plots.</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># The final deformed configurations can be plotted with</span><span class="w">
+</span><span class="c1"># res_ipc.plot(&quot;Stress&quot;, &quot;vm&quot;, &quot;Node&quot;) and res_penalty.plot(...).</span><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.083 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-contact-westergaard-sinusoidal-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/7b7aa29c0de84987cae5a761be52fd39/westergaard_sinusoidal.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">westergaard_sinusoidal.ipynb</span></code></a></p>

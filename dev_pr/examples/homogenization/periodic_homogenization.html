@@ -9,22 +9,22 @@
   <title>Homogenized elastic stiffness of periodic unit cells &mdash; Fedoo 1.3.0 (dev)</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=26864b79" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=1f29e9d3"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -67,6 +67,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -126,33 +127,31 @@ effective stiffness matrix is simply printed;</p></li>
 <li><p>a gyroid (periodic mesh generated with microgen), whose anisotropy is
 illustrated by the directional Young’s modulus <span class="math notranslate nohighlight">\(E(\mathbf{n})\)</span>.</p></li>
 </ul>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">cm</span><span class="p">,</span> <span class="n">colors</span>
-
-<span class="n">dir_meshes</span> <span class="o">=</span> <span class="s2">"../../util/meshes/"</span>
-<span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">suppress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">cm</span><span class="p">,</span> <span class="n">colors</span><span class="w">
+</span><span class="w">
+</span><span class="n">dir_meshes</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">../../util/meshes/</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">suppress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <section id="octet-truss-unit-cell">
 <h2>Octet truss unit cell<a class="headerlink" href="#octet-truss-unit-cell" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">.msh</span></code> file contains several element types: only the <code class="docutils literal notranslate"><span class="pre">tet4</span></code> volume
 mesh is kept. <code class="docutils literal notranslate"><span class="pre">meshperio=True</span></code> states that the mesh is periodic (the nodes
 of opposite faces match), which is required for the periodic boundary
 conditions.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"3D"</span><span class="p">)</span>
-
-<span class="n">mesh_octet</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">import_file</span><span class="p">(</span><span class="n">dir_meshes</span> <span class="o">+</span> <span class="s2">"octet_truss.msh"</span><span class="p">)[</span><span class="s2">"tet4"</span><span class="p">]</span>
-
-<span class="n">material</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span><span class="p">(</span><span class="mf">1e5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span>  <span class="c1"># E (MPa), nu</span>
-<span class="n">wf</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="n">material</span><span class="p">)</span>
-
-<span class="n">assembly_octet</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">mesh_octet</span><span class="p">)</span>
-
-<span class="n">L_eff_octet</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">homogen</span><span class="o">.</span><span class="n">get_homogenized_stiffness</span><span class="p">(</span><span class="n">assembly_octet</span><span class="p">,</span> <span class="n">meshperio</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class reference internal" href="../../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">3D</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh_octet</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.import_file.html#fedoo.mesh.import_file" title="fedoo.mesh.import_file"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">import_file</span></a><span class="p">(</span><span class="n">dir_meshes</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">octet_truss.msh</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">tet4</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">material</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span></a><span class="p">(</span><span class="mf">1e5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span>  <span class="c1"># E (MPa), nu</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">material</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">assembly_octet</span></a> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh_octet</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">L_eff_octet</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">homogen</span><span class="o">.</span><span class="n">get_homogenized_stiffness</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">assembly_octet</span></a><span class="p">,</span> <span class="n">meshperio</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Warning : Elements type 15 is not implemeted!
 </pre></div>
 </div>
@@ -163,9 +162,8 @@ appear (<span class="math notranslate nohighlight">\(L_{11}\)</span>, <span clas
 <p>For an isotropic cell, the equivalent Young’s modulus and Poisson ratio could
 be extracted with simcoon:
 <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">simcoon</span> <span class="pre">import</span> <span class="pre">simmit</span> <span class="pre">as</span> <span class="pre">sim;</span> <span class="pre">sim.L_iso_props(L_eff)</span></code>.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"L_eff (octet truss) =</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">L_eff_octet</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">L_eff (octet truss) =</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">L_eff_octet</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>L_eff (octet truss) =
  [[7486.297 3101.783 3110.239   19.817  -33.036    0.649]
  [3101.783 7480.106 3100.177   26.068    2.113   16.252]
@@ -179,17 +177,14 @@ be extracted with simcoon:
 <section id="gyroid-unit-cell">
 <h2>Gyroid unit cell<a class="headerlink" href="#gyroid-unit-cell" title="Link to this heading"></a></h2>
 <p>Same procedure on a periodic gyroid mesh.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">mesh_gyroid</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">dir_meshes</span> <span class="o">+</span> <span class="s2">"gyroid_per_clean.vtk"</span><span class="p">)</span>
-
-<span class="n">assembly_gyroid</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">mesh_gyroid</span><span class="p">)</span>
-
-<span class="n">L_eff</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">homogen</span><span class="o">.</span><span class="n">get_homogenized_stiffness</span><span class="p">(</span><span class="n">assembly_gyroid</span><span class="p">,</span> <span class="n">meshperio</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"L_eff (gyroid) =</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">L_eff</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh_gyroid</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-Mesh sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.read.html#fedoo.Mesh.read" title="fedoo.Mesh.read"><span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">read</span></a><span class="p">(</span><span class="n">dir_meshes</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">gyroid_per_clean.vtk</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">assembly_gyroid</span></a> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh_gyroid</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">L_eff</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">homogen</span><span class="o">.</span><span class="n">get_homogenized_stiffness</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">assembly_gyroid</span></a><span class="p">,</span> <span class="n">meshperio</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">L_eff (gyroid) =</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">L_eff</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>WARNING: delete old "_perturbation" problem that is related to another mesh or rigid body constraint
-/home/runner/work/fedoo/fedoo/fedoo/core/problem.py:504: UserWarning: Estimated constraint reduction cache build memory (484.3 MiB) exceeds the configured budget (128 MiB). Using the sparse constraint reduction.
-  cache = (A, mat_cb, self._reduce(A, mat_cb))
 L_eff (gyroid) =
  [[16625.065  7223.75   7223.898     2.528     9.653    -3.876]
  [ 7223.75  16629.488  7218.697    18.301    -0.796    -4.209]
@@ -212,65 +207,64 @@ apparent Young’s modulus is</p>
 <span class="math notranslate nohighlight">\(\mathbf{n} \otimes \mathbf{n}\)</span> is the vector
 <span class="math notranslate nohighlight">\([n_1^2, n_2^2, n_3^2, n_1 n_2, n_1 n_3, n_2 n_3]\)</span>.
 The surface <span class="math notranslate nohighlight">\(E(\mathbf{n})\,\mathbf{n}\)</span> is plotted below.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span>  <span class="c1"># azimuthal angle in the xy-plane</span>
-<span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># polar angle</span>
-
-<span class="n">n_1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span>
-<span class="n">n_2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span>
-<span class="n">n_3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">128</span><span class="p">)</span>
-
-<span class="n">n</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">n_1</span> <span class="o">*</span> <span class="n">n_1</span><span class="p">,</span> <span class="n">n_2</span> <span class="o">*</span> <span class="n">n_2</span><span class="p">,</span> <span class="n">n_3</span> <span class="o">*</span> <span class="n">n_3</span><span class="p">,</span> <span class="n">n_1</span> <span class="o">*</span> <span class="n">n_2</span><span class="p">,</span> <span class="n">n_1</span> <span class="o">*</span> <span class="n">n_3</span><span class="p">,</span> <span class="n">n_2</span> <span class="o">*</span> <span class="n">n_3</span><span class="p">])</span>
-    <span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
-<span class="p">)</span>
-
-<span class="n">S_eff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">L_eff</span><span class="p">)</span>
-<span class="n">E</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">@</span> <span class="n">S_eff</span> <span class="o">@</span> <span class="n">n</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span>
-
-<span class="n">x</span> <span class="o">=</span> <span class="n">E</span> <span class="o">*</span> <span class="n">n_1</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">E</span> <span class="o">*</span> <span class="n">n_2</span>
-<span class="n">z</span> <span class="o">=</span> <span class="n">E</span> <span class="o">*</span> <span class="n">n_3</span>
-
-<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">figaspect</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">"3d"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
-
-<span class="n">Emin</span><span class="p">,</span> <span class="n">Eavg</span><span class="p">,</span> <span class="n">Emax</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">E</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">E</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">E</span><span class="p">)</span>
-<span class="n">norm</span> <span class="o">=</span> <span class="n">colors</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="n">vmin</span><span class="o">=</span><span class="n">Emin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">Emax</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-
-<span class="n">ax</span><span class="o">.</span><span class="n">plot_surface</span><span class="p">(</span>
-    <span class="n">x</span><span class="p">,</span>
-    <span class="n">y</span><span class="p">,</span>
-    <span class="n">z</span><span class="p">,</span>
-    <span class="n">rstride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">cstride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span>
-    <span class="n">facecolors</span><span class="o">=</span><span class="n">cm</span><span class="o">.</span><span class="n">cividis</span><span class="p">(</span><span class="n">norm</span><span class="p">(</span><span class="n">E</span><span class="p">)),</span>
-    <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-    <span class="n">antialiased</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">shade</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">scalarmap</span> <span class="o">=</span> <span class="n">cm</span><span class="o">.</span><span class="n">ScalarMappable</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">cividis</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">)</span>
-<span class="n">cbar</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span>
-    <span class="n">scalarmap</span><span class="p">,</span>
-    <span class="n">orientation</span><span class="o">=</span><span class="s2">"horizontal"</span><span class="p">,</span>
-    <span class="n">fraction</span><span class="o">=</span><span class="mf">0.06</span><span class="p">,</span>
-    <span class="n">pad</span><span class="o">=-</span><span class="mf">0.1</span><span class="p">,</span>
-    <span class="n">ticks</span><span class="o">=</span><span class="p">[</span><span class="n">Emin</span><span class="p">,</span> <span class="n">Eavg</span><span class="p">,</span> <span class="n">Emax</span><span class="p">],</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">cbar</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">labelsize</span><span class="o">=</span><span class="s2">"large"</span><span class="p">)</span>
-<span class="n">cbar</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="sa">r</span><span class="s2">"directional stiffness $E$ (MPa)"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">labelpad</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
-
-<span class="n">ax</span><span class="o">.</span><span class="n">azim</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">elev</span> <span class="o">=</span> <span class="mi">30</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
-<img src="../../_images/sphx_glr_periodic_homogenization_001.png" srcset="../../_images/sphx_glr_periodic_homogenization_001.png" alt="periodic homogenization" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 5.312 seconds)</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span>  <span class="c1"># azimuthal angle in the xy-plane</span><span class="w">
+</span><span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># polar angle</span><span class="w">
+</span><span class="w">
+</span><span class="n">n_1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span><span class="w">
+</span><span class="n">n_2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span><span class="w">
+</span><span class="n">n_3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">128</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">n</span> <span class="o">=</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">n_1</span> <span class="o">*</span> <span class="n">n_1</span><span class="p">,</span> <span class="n">n_2</span> <span class="o">*</span> <span class="n">n_2</span><span class="p">,</span> <span class="n">n_3</span> <span class="o">*</span> <span class="n">n_3</span><span class="p">,</span> <span class="n">n_1</span> <span class="o">*</span> <span class="n">n_2</span><span class="p">,</span> <span class="n">n_1</span> <span class="o">*</span> <span class="n">n_3</span><span class="p">,</span> <span class="n">n_2</span> <span class="o">*</span> <span class="n">n_3</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">S_eff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">L_eff</span><span class="p">)</span><span class="w">
+</span><span class="n">E</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">&#64;</span> <span class="n">S_eff</span> <span class="o">&#64;</span> <span class="n">n</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">x</span> <span class="o">=</span> <span class="n">E</span> <span class="o">*</span> <span class="n">n_1</span><span class="w">
+</span><span class="n">y</span> <span class="o">=</span> <span class="n">E</span> <span class="o">*</span> <span class="n">n_2</span><span class="w">
+</span><span class="n">z</span> <span class="o">=</span> <span class="n">E</span> <span class="o">*</span> <span class="n">n_3</span><span class="w">
+</span><span class="w">
+</span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">figaspect</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">3d</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">Emin</span><span class="p">,</span> <span class="n">Eavg</span><span class="p">,</span> <span class="n">Emax</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">E</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">E</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">E</span><span class="p">)</span><span class="w">
+</span><span class="n">norm</span> <span class="o">=</span> <span class="n">colors</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="n">vmin</span><span class="o">=</span><span class="n">Emin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">Emax</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot_surface</span><span class="p">(</span><span class="w">
+</span>    <span class="n">x</span><span class="p">,</span><span class="w">
+</span>    <span class="n">y</span><span class="p">,</span><span class="w">
+</span>    <span class="n">z</span><span class="p">,</span><span class="w">
+</span>    <span class="n">rstride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">cstride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span><span class="w">
+</span>    <span class="n">facecolors</span><span class="o">=</span><span class="n">cm</span><span class="o">.</span><span class="n">cividis</span><span class="p">(</span><span class="n">norm</span><span class="p">(</span><span class="n">E</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">antialiased</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>    <span class="n">shade</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">scalarmap</span> <span class="o">=</span> <span class="n">cm</span><span class="o">.</span><span class="n">ScalarMappable</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">cividis</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">)</span><span class="w">
+</span><span class="n">cbar</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="w">
+</span>    <span class="n">scalarmap</span><span class="p">,</span><span class="w">
+</span>    <span class="n">orientation</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">horizontal</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">fraction</span><span class="o">=</span><span class="mf">0.06</span><span class="p">,</span><span class="w">
+</span>    <span class="n">pad</span><span class="o">=</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">ticks</span><span class="o">=</span><span class="p">[</span><span class="n">Emin</span><span class="p">,</span> <span class="n">Eavg</span><span class="p">,</span> <span class="n">Emax</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">cbar</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">labelsize</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">large</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">cbar</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;</span><span class="s2">directional stiffness $E$ (MPa)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">labelpad</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">azim</span> <span class="o">=</span> <span class="mi">30</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">elev</span> <span class="o">=</span> <span class="mi">30</span><span class="w">
+</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_periodic_homogenization_001.png" srcset="../../_images/sphx_glr_periodic_homogenization_001.png" alt="periodic homogenization" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.170 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-homogenization-periodic-homogenization-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/4b83d70f75612a9ebe1d9a277b432d24/periodic_homogenization.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">periodic_homogenization.ipynb</span></code></a></p>

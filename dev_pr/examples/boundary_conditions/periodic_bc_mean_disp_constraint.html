@@ -9,22 +9,22 @@
   <title>Periodic BC without node pinning: mean displacement constraint &mdash; Fedoo 1.3.0 (dev)</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=26864b79" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=1f29e9d3"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -67,6 +67,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -124,21 +125,19 @@ Lagrange multipliers (one per displacement component), using
 <a class="reference internal" href="../../generated/fedoo.constraint.MeanValueConstraint.html#fedoo.constraint.MeanValueConstraint" title="fedoo.constraint.MeanValueConstraint"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.constraint.MeanValueConstraint</span></code></a>. The solution is then
 independent of any node choice, and the reaction is distributed over all
 the nodes instead of being concentrated on the pinned node.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span><span class="w">
+</span></pre></div></div>
 <section id="geometry-and-material">
 <h2>Geometry and material<a class="headerlink" href="#geometry-and-material" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"2Dstress"</span><span class="p">)</span>
-<span class="n">mesh</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">hole_plate_mesh</span><span class="p">(</span><span class="n">nr</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">nt</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
-
-<span class="n">material</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span><span class="p">(</span><span class="mf">1e5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span>
-<span class="n">wf</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="n">material</span><span class="p">)</span>
-<span class="n">assemb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">mesh</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class reference internal" href="../../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">2Dstress</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.hole_plate_mesh.html#fedoo.mesh.hole_plate_mesh" title="fedoo.mesh.hole_plate_mesh"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">hole_plate_mesh</span></a><span class="p">(</span><span class="n">nr</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">nt</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">material</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span></a><span class="p">(</span><span class="mf">1e5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">material</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">assemb</span></a> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="problem-solid-assembly-mean-displacement-constraint">
 <h2>Problem: solid assembly + mean displacement constraint<a class="headerlink" href="#problem-solid-assembly-mean-displacement-constraint" title="Link to this heading"></a></h2>
@@ -146,22 +145,20 @@ the nodes instead of being concentrated on the pinned node.</p>
 It enforces <span class="math notranslate nohighlight">\(\sum_i w_i u_d^{(i)} = 0\)</span> for each displacement component
 <span class="math notranslate nohighlight">\(d\)</span>, with one Lagrange multiplier per component (saddle-point system: a
 direct solver is required).</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">constraint</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">MeanValueConstraint</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">)</span>
-<span class="n">pb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">assemb</span> <span class="o">+</span> <span class="n">constraint</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.MeanValueConstraint.html#fedoo.constraint.MeanValueConstraint" title="fedoo.constraint.MeanValueConstraint"><span class="n">constraint</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constraint.MeanValueConstraint.html#fedoo.constraint.MeanValueConstraint" title="fedoo.constraint.MeanValueConstraint"><span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">MeanValueConstraint</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.problem.Linear.html#fedoo.problem.Linear" title="fedoo.problem.Linear"><span class="n">pb</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.problem.Linear.html#fedoo.problem.Linear" title="fedoo.problem.Linear"><span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">Linear</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">assemb</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.MeanValueConstraint.html#fedoo.constraint.MeanValueConstraint" title="fedoo.constraint.MeanValueConstraint"><span class="n">constraint</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="boundary-conditions-periodicity-macroscopic-strain">
 <h2>Boundary conditions: periodicity + macroscopic strain<a class="headerlink" href="#boundary-conditions-periodicity-macroscopic-strain" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">E</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>  <span class="c1"># macroscopic strain tensor [EXX, EYY, EXY]</span>
-
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">PeriodicBC</span><span class="p">(</span><span class="n">periodicity_type</span><span class="o">=</span><span class="s2">"small_strain"</span><span class="p">))</span>
-
-<span class="c1"># No node pinning needed: the rigid body translation is removed by the</span>
-<span class="c1"># mean displacement constraint.</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="s2">"MeanStrain"</span><span class="p">,</span> <span class="n">E</span><span class="p">)</span>  <span class="c1"># apply specified macro strain</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">E</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>  <span class="c1"># macroscopic strain tensor [EXX, EYY, EXY]</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constraint.PeriodicBC.html#fedoo.constraint.PeriodicBC" title="fedoo.constraint.PeriodicBC"><span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">PeriodicBC</span></a><span class="p">(</span><span class="n">periodicity_type</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">small_strain</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># No node pinning needed: the rigid body translation is removed by the</span><span class="w">
+</span><span class="c1"># mean displacement constraint.</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">MeanStrain</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">E</span><span class="p">)</span>  <span class="c1"># apply specified macro strain</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>List of boundary conditions:
 number of bc = 3
 
@@ -173,35 +170,34 @@ number of bc = 3
 </section>
 <section id="solve-and-post-treatment">
 <h2>Solve and post-treatment<a class="headerlink" href="#solve-and-post-treatment" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">pb</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
-
-<span class="n">volume</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">volume</span>
-<span class="n">mean_stress</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_ext_forces</span><span class="p">(</span><span class="s2">"MeanStrain"</span><span class="p">)</span> <span class="o">/</span> <span class="n">volume</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Mean stress, Voigt vector ([Sxx, Syy, Sxy]): "</span><span class="p">,</span> <span class="n">mean_stress</span><span class="p">)</span>
-
-<span class="c1"># The mean displacement is zero (this is the enforced constraint):</span>
-<span class="n">disp</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_disp</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Mean displacement: "</span><span class="p">,</span> <span class="n">disp</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
-<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">disp</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
-
-<span class="c1"># The Lagrange multipliers are close to zero (no resultant force is needed</span>
-<span class="c1"># to maintain the constraint on a self-equilibrated periodic solution):</span>
-<span class="nb">print</span><span class="p">(</span>
-    <span class="s2">"Lagrange multipliers: "</span><span class="p">,</span>
-    <span class="p">[</span><span class="n">pb</span><span class="o">.</span><span class="n">get_dof_solution</span><span class="p">(</span><span class="n">name</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"MeanValue_DispX"</span><span class="p">,</span> <span class="s2">"MeanValue_DispY"</span><span class="p">)],</span>
-<span class="p">)</span>
-
-<span class="n">pb</span><span class="o">.</span><span class="n">get_results</span><span class="p">(</span><span class="n">assemb</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Stress"</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">])</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"Stress"</span><span class="p">,</span> <span class="s2">"XX"</span><span class="p">)</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.Linear.solve.html#fedoo.problem.Linear.solve" title="fedoo.problem.Linear.solve"><span class="n">pb</span><span class="o">.</span><span class="n">solve</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">volume</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-property reference internal" href="../../generated/fedoo.Mesh.bounding_box.html#fedoo.Mesh.bounding_box" title="fedoo.Mesh.bounding_box"><span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">volume</span></a><span class="w">
+</span><span class="n">mean_stress</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.Linear.get_ext_forces.html#fedoo.problem.Linear.get_ext_forces" title="fedoo.problem.Linear.get_ext_forces"><span class="n">pb</span><span class="o">.</span><span class="n">get_ext_forces</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">MeanStrain</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="n">volume</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Mean stress, Voigt vector ([Sxx, Syy, Sxy]): </span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mean_stress</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># The mean displacement is zero (this is the enforced constraint):</span><span class="w">
+</span><span class="n">disp</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.Linear.get_disp.html#fedoo.problem.Linear.get_disp" title="fedoo.problem.Linear.get_disp"><span class="n">pb</span><span class="o">.</span><span class="n">get_disp</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Mean displacement: </span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">disp</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">disp</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># The Lagrange multipliers are close to zero (no resultant force is needed</span><span class="w">
+</span><span class="c1"># to maintain the constraint on a self-equilibrated periodic solution):</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Lagrange multipliers: </span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">[</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.Linear.get_dof_solution.html#fedoo.problem.Linear.get_dof_solution" title="fedoo.problem.Linear.get_dof_solution"><span class="n">pb</span><span class="o">.</span><span class="n">get_dof_solution</span></a><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">MeanValue_DispX</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">MeanValue_DispY</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.Linear.get_results.html#fedoo.problem.Linear.get_results" title="fedoo.problem.Linear.get_results"><span class="n">pb</span><span class="o">.</span><span class="n">get_results</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">assemb</span></a><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">XX</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_periodic_bc_mean_disp_constraint_001.png" srcset="../../_images/sphx_glr_periodic_bc_mean_disp_constraint_001.png" alt="periodic bc mean disp constraint" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Mean stress, Voigt vector ([Sxx, Syy, Sxy]):  [[7.888e+03]
+ [2.253e+03]
+ [5.429e-12]]
+Mean displacement:  [-1.292e-16 -3.230e-17]
+Lagrange multipliers:  [np.float64(-3.538113996359421e-09), np.float64(7.714826318372982e-10)]
 </pre></div>
 </div>
-<img src="../../_images/sphx_glr_periodic_bc_mean_disp_constraint_001.png" srcset="../../_images/sphx_glr_periodic_bc_mean_disp_constraint_001.png" alt="periodic bc mean disp constraint" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Mean stress, Voigt vector ([Sxx, Syy, Sxy]):  [[ 7.888e+03]
- [ 2.253e+03]
- [-2.288e-12]]
-Mean displacement:  [-1.292e-16  3.230e-17]
-Lagrange multipliers:  [np.float64(1.3593682638363747e-09), np.float64(-1.464648172459842e-09)]
-</pre></div>
-</div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.338 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.219 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-boundary-conditions-periodic-bc-mean-disp-constraint-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/5d62359e703db8e630a6e74c32401593/periodic_bc_mean_disp_constraint.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">periodic_bc_mean_disp_constraint.ipynb</span></code></a></p>

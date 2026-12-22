@@ -9,21 +9,21 @@
   <title>Disk-rectangle contact (2D, IPC method) &mdash; Fedoo 1.3.0 (dev)</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=26864b79" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=1f29e9d3"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -66,6 +66,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -118,133 +119,132 @@ using the IPC (Incremental Potential Contact) barrier method.
 The disk is pressed into the rectangle and then unloaded.</p>
 <p>Requires <code class="docutils literal notranslate"><span class="pre">ipctk</span></code> (IPC contact) and <code class="docutils literal notranslate"><span class="pre">simcoon</span></code> (<code class="docutils literal notranslate"><span class="pre">EPICP</span></code> elasto-plastic
 law).</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
-
-<span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"2D"</span><span class="p">)</span>
-
-<span class="n">NLGEOM</span> <span class="o">=</span> <span class="s2">"UL"</span>  <span class="c1"># updated Lagrangian</span>
-
-<span class="c1"># parameters</span>
-<span class="n">h</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="n">L</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="n">E</span> <span class="o">=</span> <span class="mf">200e3</span>
-<span class="n">nu</span> <span class="o">=</span> <span class="mf">0.3</span>
-<span class="n">alpha</span> <span class="o">=</span> <span class="mf">1e-5</span>
-
-<span class="c1"># mesh of the rectangle</span>
-<span class="n">mesh_rect</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">rectangle_mesh</span><span class="p">(</span>
-    <span class="n">nx</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">ny</span><span class="o">=</span><span class="mi">21</span><span class="p">,</span> <span class="n">x_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">x_max</span><span class="o">=</span><span class="n">L</span><span class="p">,</span> <span class="n">y_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y_max</span><span class="o">=</span><span class="n">h</span><span class="p">,</span> <span class="n">elm_type</span><span class="o">=</span><span class="s2">"quad4"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Domain"</span>
-<span class="p">)</span>
-<span class="n">mesh_rect</span><span class="o">.</span><span class="n">element_sets</span><span class="p">[</span><span class="s2">"rect"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">mesh_rect</span><span class="o">.</span><span class="n">n_elements</span><span class="p">)</span>
-
-<span class="c1"># mesh of a disk (small gap for IPC barrier method)</span>
-<span class="n">mesh_disk</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">disk_mesh</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="n">L</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">nr</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">nt</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">elm_type</span><span class="o">=</span><span class="s2">"quad4"</span><span class="p">)</span>
-<span class="n">mesh_disk</span><span class="o">.</span><span class="n">nodes</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
-    <span class="p">[</span><span class="mf">1.51</span><span class="p">,</span> <span class="mf">0.48</span><span class="p">]</span>
-<span class="p">)</span>  <span class="c1"># translate the disk (0.01 gap from rectangle)</span>
-<span class="n">mesh_disk</span><span class="o">.</span><span class="n">element_sets</span><span class="p">[</span><span class="s2">"disk"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">mesh_disk</span><span class="o">.</span><span class="n">n_elements</span><span class="p">)</span>
-
-<span class="c1"># put the two meshes in a single mesh (change the element indices)</span>
-<span class="n">mesh</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">mesh_rect</span><span class="p">,</span> <span class="n">mesh_disk</span><span class="p">)</span>
-
-<span class="c1"># node sets for boundary conditions</span>
-<span class="n">nodes_left</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-
-<span class="n">nodes_bc</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"X&gt;1.5"</span><span class="p">)</span>
-<span class="n">nodes_bc</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">nodes_bc</span><span class="p">)</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">node_sets</span><span class="p">[</span><span class="s2">"boundary"</span><span class="p">]))</span>
-
-<span class="c1"># IPC contact assembly</span>
-<span class="n">surf</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">extract_surface</span><span class="p">(</span><span class="n">mesh</span><span class="p">)</span>
-<span class="n">contact</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">IPCContact</span><span class="p">(</span>
-    <span class="n">mesh</span><span class="p">,</span>
-    <span class="n">surface_mesh</span><span class="o">=</span><span class="n">surf</span><span class="p">,</span>
-    <span class="n">dhat</span><span class="o">=</span><span class="mf">0.005</span><span class="p">,</span>
-    <span class="n">dhat_is_relative</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">use_ccd</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># define material for rectangle (elasto-plastic law)</span>
-<span class="n">Re</span> <span class="o">=</span> <span class="mi">300</span>
-<span class="n">k</span> <span class="o">=</span> <span class="mi">1000</span>
-<span class="n">m</span> <span class="o">=</span> <span class="mf">0.3</span>
-<span class="n">props</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">Re</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">])</span>
-<span class="n">material_rect</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">Simcoon</span><span class="p">(</span><span class="s2">"EPICP"</span><span class="p">,</span> <span class="n">props</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"MaterialRect"</span><span class="p">)</span>
-
-<span class="c1"># define material for disk (elastic isotropic)</span>
-<span class="n">material_disk</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span><span class="p">(</span><span class="mf">50e3</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"MaterialDisk"</span><span class="p">)</span>
-
-<span class="c1"># define a heterogeneous constitutive law</span>
-<span class="n">material</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">Heterogeneous</span><span class="p">(</span>
-    <span class="p">(</span><span class="n">material_rect</span><span class="p">,</span> <span class="n">material_disk</span><span class="p">),</span> <span class="p">(</span><span class="s2">"rect"</span><span class="p">,</span> <span class="s2">"disk"</span><span class="p">)</span>
-<span class="p">)</span>
-
-<span class="c1"># stress equilibrium weak form and related assembly</span>
-<span class="n">wf</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="n">material</span><span class="p">,</span> <span class="n">nlgeom</span><span class="o">=</span><span class="n">NLGEOM</span><span class="p">)</span>
-<span class="n">solid_assembly</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">mesh</span><span class="p">)</span>
-
-<span class="c1"># add contact to the global assembly</span>
-<span class="n">assembly</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">solid_assembly</span><span class="p">,</span> <span class="n">contact</span><span class="p">)</span>
-
-<span class="c1"># define non linear analysis</span>
-<span class="n">pb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">NonLinear</span><span class="p">(</span><span class="n">assembly</span><span class="p">)</span>
-
-<span class="c1"># add some outputs that are automatically saved</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="s2">"contact_example"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Disp"</span><span class="p">,</span> <span class="s2">"Stress"</span><span class="p">,</span> <span class="s2">"Strain"</span><span class="p">,</span> <span class="s2">"P"</span><span class="p">,</span> <span class="s2">"Fext"</span><span class="p">])</span>
-
-<span class="c1"># boundary conditions</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">nodes_left</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">nodes_bc</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.025</span><span class="p">])</span>
-
-<span class="c1"># set newton-raphson convergence criterion</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">set_nr_criterion</span><span class="p">(</span><span class="s2">"Displacement"</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">5e-3</span><span class="p">,</span> <span class="n">max_subiter</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
-
-<span class="c1"># solve load step</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">nlsolve</span><span class="p">(</span>
-    <span class="n">dt</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">tmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">print_info</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">dt_min</span><span class="o">=</span><span class="mf">1e-8</span>
-<span class="p">)</span>
-<span class="n">n_iter_load</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">n_iter</span>
-
-<span class="c1"># change boundary condition (unload)</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># remove last boundary condition</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">nodes_bc</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
-
-<span class="c1"># solve unload step</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">nlsolve</span><span class="p">(</span>
-    <span class="n">dt</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">tmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">print_info</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">dt_min</span><span class="o">=</span><span class="mf">1e-8</span>
-<span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class reference internal" href="../../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">2D</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">NLGEOM</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">UL</span><span class="s2">&quot;</span>  <span class="c1"># updated Lagrangian</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># parameters</span><span class="w">
+</span><span class="n">h</span> <span class="o">=</span> <span class="mi">1</span><span class="w">
+</span><span class="n">L</span> <span class="o">=</span> <span class="mi">1</span><span class="w">
+</span><span class="n">E</span> <span class="o">=</span> <span class="mf">200e3</span><span class="w">
+</span><span class="n">nu</span> <span class="o">=</span> <span class="mf">0.3</span><span class="w">
+</span><span class="n">alpha</span> <span class="o">=</span> <span class="mf">1e-5</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># mesh of the rectangle</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh_rect</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.rectangle_mesh.html#fedoo.mesh.rectangle_mesh" title="fedoo.mesh.rectangle_mesh"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">rectangle_mesh</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">nx</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">ny</span><span class="o">=</span><span class="mi">21</span><span class="p">,</span> <span class="n">x_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">x_max</span><span class="o">=</span><span class="n">L</span><span class="p">,</span> <span class="n">y_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y_max</span><span class="o">=</span><span class="n">h</span><span class="p">,</span> <span class="n">elm_type</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">quad4</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Domain</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh_rect</span></a><span class="o">.</span><span class="n">element_sets</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">rect</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-property reference internal" href="../../generated/fedoo.Mesh.n_elements.html#fedoo.Mesh.n_elements" title="fedoo.Mesh.n_elements"><span class="n">mesh_rect</span><span class="o">.</span><span class="n">n_elements</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># mesh of a disk (small gap for IPC barrier method)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh_disk</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.disk_mesh.html#fedoo.mesh.disk_mesh" title="fedoo.mesh.disk_mesh"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">disk_mesh</span></a><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="n">L</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">nr</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">nt</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">elm_type</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">quad4</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh_disk</span></a><span class="o">.</span><span class="n">nodes</span> <span class="o">+</span><span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><span class="mf">1.51</span><span class="p">,</span> <span class="mf">0.48</span><span class="p">]</span><span class="w">
+</span><span class="p">)</span>  <span class="c1"># translate the disk (0.01 gap from rectangle)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh_disk</span></a><span class="o">.</span><span class="n">element_sets</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">disk</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-property reference internal" href="../../generated/fedoo.Mesh.n_elements.html#fedoo.Mesh.n_elements" title="fedoo.Mesh.n_elements"><span class="n">mesh_disk</span><span class="o">.</span><span class="n">n_elements</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># put the two meshes in a single mesh (change the element indices)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-Mesh sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.stack.html#fedoo.Mesh.stack" title="fedoo.Mesh.stack"><span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">stack</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh_rect</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh_disk</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># node sets for boundary conditions</span><span class="w">
+</span><span class="n">nodes_left</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.find_nodes.html#fedoo.Mesh.find_nodes" title="fedoo.Mesh.find_nodes"><span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">nodes_bc</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.find_nodes.html#fedoo.Mesh.find_nodes" title="fedoo.Mesh.find_nodes"><span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">X&gt;1.5</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">nodes_bc</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">nodes_bc</span><span class="p">)</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">node_sets</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">boundary</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># IPC contact assembly</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">surf</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.extract_surface.html#fedoo.mesh.extract_surface" title="fedoo.mesh.extract_surface"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">extract_surface</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">contact</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">IPCContact</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">surface_mesh</span><span class="o">=</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">surf</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">dhat</span><span class="o">=</span><span class="mf">0.005</span><span class="p">,</span><span class="w">
+</span>    <span class="n">dhat_is_relative</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>    <span class="n">use_ccd</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># define material for rectangle (elasto-plastic law)</span><span class="w">
+</span><span class="n">Re</span> <span class="o">=</span> <span class="mi">300</span><span class="w">
+</span><span class="n">k</span> <span class="o">=</span> <span class="mi">1000</span><span class="w">
+</span><span class="n">m</span> <span class="o">=</span> <span class="mf">0.3</span><span class="w">
+</span><span class="n">props</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">Re</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Simcoon.html#fedoo.constitutivelaw.Simcoon" title="fedoo.constitutivelaw.Simcoon"><span class="n">material_rect</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constitutivelaw.Simcoon.html#fedoo.constitutivelaw.Simcoon" title="fedoo.constitutivelaw.Simcoon"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">Simcoon</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">EPICP</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">props</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">MaterialRect</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># define material for disk (elastic isotropic)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">material_disk</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span></a><span class="p">(</span><span class="mf">50e3</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">MaterialDisk</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># define a heterogeneous constitutive law</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Heterogeneous.html#fedoo.constitutivelaw.Heterogeneous" title="fedoo.constitutivelaw.Heterogeneous"><span class="n">material</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constitutivelaw.Heterogeneous.html#fedoo.constitutivelaw.Heterogeneous" title="fedoo.constitutivelaw.Heterogeneous"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">Heterogeneous</span></a><span class="p">(</span><span class="w">
+</span>    <span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Simcoon.html#fedoo.constitutivelaw.Simcoon" title="fedoo.constitutivelaw.Simcoon"><span class="n">material_rect</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">material_disk</span></a><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">rect</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">disk</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># stress equilibrium weak form and related assembly</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Heterogeneous.html#fedoo.constitutivelaw.Heterogeneous" title="fedoo.constitutivelaw.Heterogeneous"><span class="n">material</span></a><span class="p">,</span> <span class="n">nlgeom</span><span class="o">=</span><span class="n">NLGEOM</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">solid_assembly</span></a> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># add contact to the global assembly</span><span class="w">
+</span><span class="n">assembly</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-Assembly sphx-glr-backref-type-py-method reference internal" href="../../assembly.html#fedoo.Assembly.sum" title="fedoo.Assembly.sum"><span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">sum</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">solid_assembly</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.IPCContact.html#fedoo.constraint.IPCContact" title="fedoo.constraint.IPCContact"><span class="n">contact</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># define non linear analysis</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><span class="n">pb</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">NonLinear</span></a><span class="p">(</span><span class="n">assembly</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># add some outputs that are automatically saved</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.MultiFrameDataSet.html#fedoo.MultiFrameDataSet" title="fedoo.MultiFrameDataSet"><span class="n">results</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.add_output.html#fedoo.problem.NonLinear.add_output" title="fedoo.problem.NonLinear.add_output"><span class="n">pb</span><span class="o">.</span><span class="n">add_output</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">contact_example</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Strain</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">P</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Fext</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># boundary conditions</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes_left</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes_bc</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.025</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># set newton-raphson convergence criterion</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.set_nr_criterion.html#fedoo.problem.NonLinear.set_nr_criterion" title="fedoo.problem.NonLinear.set_nr_criterion"><span class="n">pb</span><span class="o">.</span><span class="n">set_nr_criterion</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Displacement</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">5e-3</span><span class="p">,</span> <span class="n">max_subiter</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># solve load step</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.nlsolve.html#fedoo.problem.NonLinear.nlsolve" title="fedoo.problem.NonLinear.nlsolve"><span class="n">pb</span><span class="o">.</span><span class="n">nlsolve</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">dt</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">tmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">print_info</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">dt_min</span><span class="o">=</span><span class="mf">1e-8</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">n_iter_load</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-property reference internal" href="../../generated/fedoo.MultiFrameDataSet.n_iter.html#fedoo.MultiFrameDataSet.n_iter" title="fedoo.MultiFrameDataSet.n_iter"><span class="n">results</span><span class="o">.</span><span class="n">n_iter</span></a><span class="w">
+</span><span class="w">
+</span><span class="c1"># change boundary condition (unload)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.remove.html#fedoo.ListBC.remove" title="fedoo.ListBC.remove"><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">remove</span></a><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># remove last boundary condition</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nodes_bc</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># solve unload step</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.nlsolve.html#fedoo.problem.NonLinear.nlsolve" title="fedoo.problem.NonLinear.nlsolve"><span class="n">pb</span><span class="o">.</span><span class="n">nlsolve</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">dt</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">tmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">print_info</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">dt_min</span><span class="o">=</span><span class="mf">1e-8</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Iter 1 - Time: 0.05000 - dt 0.05000 - NR iter: 2 - Err: 0.00000
 Iter 2 - Time: 0.10000 - dt 0.06250 - NR iter: 2 - Err: 0.00000
 Iter 3 - Time: 0.16250 - dt 0.06250 - NR iter: 2 - Err: 0.00006
-Iter 4 - Time: 0.20000 - dt 0.07812 - NR iter: 3 - Err: 0.00041
-Iter 5 - Time: 0.27813 - dt 0.07812 - NR iter: 5 - Err: 0.00445
-Iter 6 - Time: 0.30000 - dt 0.09766 - NR iter: 4 - Err: 0.00241
-Iter 7 - Time: 0.39766 - dt 0.09766 - NR iter: 8 - Err: 0.00305
-Iter 8 - Time: 0.40000 - dt 0.09766 - NR iter: 3 - Err: 0.00051
-Iter 9 - Time: 0.49766 - dt 0.09766 - NR iter: 9 - Err: 0.00346
-Iter 10 - Time: 0.50000 - dt 0.09766 - NR iter: 3 - Err: 0.00182
-Iter 11 - Time: 0.59766 - dt 0.09766 - NR iter: 8 - Err: 0.00488
-Iter 12 - Time: 0.60000 - dt 0.09766 - NR iter: 7 - Err: 0.00364
-Iter 13 - Time: 0.69766 - dt 0.09766 - NR iter: 8 - Err: 0.00454
-Iter 14 - Time: 0.70000 - dt 0.09766 - NR iter: 3 - Err: 0.00053
-Iter 15 - Time: 0.79766 - dt 0.09766 - NR iter: 4 - Err: 0.00411
-Iter 16 - Time: 0.80000 - dt 0.12207 - NR iter: 3 - Err: 0.00119
-Iter 17 - Time: 0.90000 - dt 0.12207 - NR iter: 4 - Err: 0.00274
+Iter 4 - Time: 0.20000 - dt 0.07812 - NR iter: 3 - Err: 0.00058
+Iter 5 - Time: 0.27813 - dt 0.07812 - NR iter: 5 - Err: 0.00282
+Iter 6 - Time: 0.30000 - dt 0.09766 - NR iter: 3 - Err: 0.00262
+Iter 7 - Time: 0.39766 - dt 0.09766 - NR iter: 7 - Err: 0.00363
+Iter 8 - Time: 0.40000 - dt 0.09766 - NR iter: 3 - Err: 0.00028
+Iter 9 - Time: 0.49766 - dt 0.09766 - NR iter: 8 - Err: 0.00167
+Iter 10 - Time: 0.50000 - dt 0.09766 - NR iter: 3 - Err: 0.00165
+Iter 11 - Time: 0.59766 - dt 0.09766 - NR iter: 6 - Err: 0.00423
+Iter 12 - Time: 0.60000 - dt 0.09766 - NR iter: 3 - Err: 0.00490
+Iter 13 - Time: 0.69766 - dt 0.09766 - NR iter: 6 - Err: 0.00260
+Iter 14 - Time: 0.70000 - dt 0.09766 - NR iter: 3 - Err: 0.00414
+Iter 15 - Time: 0.79766 - dt 0.09766 - NR iter: 4 - Err: 0.00396
+Iter 16 - Time: 0.80000 - dt 0.12207 - NR iter: 3 - Err: 0.00132
+Iter 17 - Time: 0.90000 - dt 0.12207 - NR iter: 4 - Err: 0.00269
 Iter 18 - Time: 1.00000 - dt 0.12207 - NR iter: 4 - Err: 0.00382
-Convergence Failed - dt 0.05000 - NR iter: 8 - Err: 0.09093
+Convergence Failed - dt 0.05000 - NR iter: 8 - Err: 0.09102
 Iter 19 - Time: 0.01250 - dt 0.01250 - NR iter: 3 - Err: 0.00027
-Iter 20 - Time: 0.02813 - dt 0.01562 - NR iter: 3 - Err: 0.00030
+Iter 20 - Time: 0.02813 - dt 0.01562 - NR iter: 3 - Err: 0.00031
 Iter 21 - Time: 0.04766 - dt 0.01953 - NR iter: 3 - Err: 0.00056
 Iter 22 - Time: 0.07207 - dt 0.02441 - NR iter: 3 - Err: 0.00136
-Iter 23 - Time: 0.10000 - dt 0.03052 - NR iter: 3 - Err: 0.00315
-Iter 24 - Time: 0.13052 - dt 0.03052 - NR iter: 4 - Err: 0.00138
-Iter 25 - Time: 0.16866 - dt 0.03815 - NR iter: 3 - Err: 0.00371
+Iter 23 - Time: 0.10000 - dt 0.03052 - NR iter: 3 - Err: 0.00314
+Iter 24 - Time: 0.13052 - dt 0.03052 - NR iter: 4 - Err: 0.00137
+Iter 25 - Time: 0.16866 - dt 0.03815 - NR iter: 3 - Err: 0.00372
 Iter 26 - Time: 0.20000 - dt 0.04768 - NR iter: 3 - Err: 0.00149
-Iter 27 - Time: 0.24768 - dt 0.04768 - NR iter: 3 - Err: 0.00243
-Iter 28 - Time: 0.30000 - dt 0.05960 - NR iter: 4 - Err: 0.00081
+Iter 27 - Time: 0.24768 - dt 0.04768 - NR iter: 3 - Err: 0.00244
+Iter 28 - Time: 0.30000 - dt 0.05960 - NR iter: 4 - Err: 0.00080
 Iter 29 - Time: 0.35960 - dt 0.05960 - NR iter: 4 - Err: 0.00005
 Iter 30 - Time: 0.40000 - dt 0.07451 - NR iter: 3 - Err: 0.00003
 Iter 31 - Time: 0.47451 - dt 0.07451 - NR iter: 3 - Err: 0.00000
@@ -263,14 +263,13 @@ Iter 38 - Time: 1.00000 - dt 0.11642 - NR iter: 2 - Err: 0.00000
 unloading. With <code class="docutils literal notranslate"><span class="pre">multiplot=True</span></code>, each figure keeps an independent copy of
 its deformed geometry, so loading the second saved state does not update the
 first figure.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">results</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">n_iter_load</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># load state at the end of load</span>
-<span class="n">results</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"Stress"</span><span class="p">,</span> <span class="s2">"vm"</span><span class="p">,</span> <span class="s2">"Node"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">multiplot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="n">results</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># load state at the end of unload</span>
-<span class="n">results</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"Stress"</span><span class="p">,</span> <span class="s2">"XX"</span><span class="p">,</span> <span class="s2">"Node"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">multiplot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</pre></div>
-</div>
-<img src="../../_images/sphx_glr_ipc_disk_rectangle_001.png" srcset="../../_images/sphx_glr_ipc_disk_rectangle_001.png" alt="ipc disk rectangle" class = "sphx-glr-single-img"/><img src="../../_images/sphx_glr_ipc_disk_rectangle_002.png" srcset="../../_images/sphx_glr_ipc_disk_rectangle_002.png" alt="ipc disk rectangle" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.303 seconds)</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.MultiFrameDataSet.load.html#fedoo.MultiFrameDataSet.load" title="fedoo.MultiFrameDataSet.load"><span class="n">results</span><span class="o">.</span><span class="n">load</span></a><span class="p">(</span><span class="n">n_iter_load</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># load state at the end of load</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.MultiFrameDataSet.plot.html#fedoo.MultiFrameDataSet.plot" title="fedoo.MultiFrameDataSet.plot"><span class="n">results</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">vm</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Node</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">multiplot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.MultiFrameDataSet.load.html#fedoo.MultiFrameDataSet.load" title="fedoo.MultiFrameDataSet.load"><span class="n">results</span><span class="o">.</span><span class="n">load</span></a><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># load state at the end of unload</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.MultiFrameDataSet.plot.html#fedoo.MultiFrameDataSet.plot" title="fedoo.MultiFrameDataSet.plot"><span class="n">results</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">XX</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Node</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">multiplot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_ipc_disk_rectangle_001.png" srcset="../../_images/sphx_glr_ipc_disk_rectangle_001.png" alt="ipc disk rectangle" class = "sphx-glr-single-img"/><img src="../../_images/sphx_glr_ipc_disk_rectangle_002.png" srcset="../../_images/sphx_glr_ipc_disk_rectangle_002.png" alt="ipc disk rectangle" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.315 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-contact-ipc-disk-rectangle-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/d6a95faae016eb2a1528d73027de0031/ipc_disk_rectangle.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">ipc_disk_rectangle.ipynb</span></code></a></p>

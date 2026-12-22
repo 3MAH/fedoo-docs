@@ -29,10 +29,11 @@ The first step is to import the fedoo library. Fedoo needs to be :doc:`installed
 Create the modeling space
 ___________________________
 
-In fedoo, most of objects are associated to a modeling space. The modeling space is a space in which the variables and coordinates are created. 
-Use ``'3D'`` for three-dimensional problems, ``'2Dplane'`` (or ``'2D'``)
-for plane strain, ``'2Dstress'`` for plane stress, and ``'2Daxi'`` for
-axisymmetric problems.
+Most Fedoo objects are associated with a :class:`~fedoo.ModelingSpace`, which
+defines the coordinates and variables used in the formulation. The space type
+is ``"3D"`` for three-dimensional problems, ``"2Dplane"`` (or ``"2D"``) for
+plane strain, ``"2Dstress"`` for plane stress, and ``"2Daxi"`` for axisymmetric
+problems.
 
 .. code-block:: python
 
@@ -108,9 +109,9 @@ The solver can be modified as follow:
     pb.set_solver('cg') #for conjugate gradient solver
 
 For direct solver, it is strongly recommended to install one of
-``pypardiso`` (Intel CPUs), ``python-mumps`` (cross-platform) or
-``petsc4py`` (installed by the user, which also brings iterative solvers
-and MPI parallelism) for drastically improved computation performance. See
+``pypardiso`` (Intel CPUs), ``python-mumps`` (cross-platform, also
+required for :meth:`Problem.set_reuse_factorization`) or ``petsc4py``
+for drastically improved computation performance. See
 :doc:`install` for the recommended commands per platform.
 
 Boundary conditions

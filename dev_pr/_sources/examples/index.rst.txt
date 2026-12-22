@@ -122,7 +122,7 @@ user equation from its weak form, and post-process the results.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The edges of a structured box mesh are extracted to build a beam lattice. The left face is clamped and a large transverse displacement is imposed on the right face. The geometrically nonlinear beam problem uses the consistent corotational tangent of :pyfedoo.weakform.BeamEquilibrium.">
+    <div class="sphx-glr-thumbcontainer" tooltip="The edges of a structured box mesh are extracted to build a beam lattice. The left face is clamped and a large transverse displacement is imposed on the right face. The geometrically nonlinear beam problem uses the consistent corotational tangent of fedoo.weakform.BeamEquilibrium.">
 
 .. only:: html
 
@@ -766,7 +766,7 @@ rigid rotations, and nearly incompressible materials.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Companion of the Neo-Hookean cantilever example &lt;sphx_glr_examples_finite_strain_neohookean_cantilever.py&gt;, where a soft cantilever is bent by a force in a plain static analysis. Static force control is enough there because the equilibrium path is monotonic. This example shows the case where it is not: a limit point, beyond which no neighbouring equilibrium exists and the structure jumps. The jump is a dynamic event, and implicit dynamics is then necessary.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Companion of the Neo-Hookean cantilever example, where a soft cantilever is bent by a force in a plain static analysis. Static force control is enough there because the equilibrium path is monotonic. This example shows the case where it is not: a limit point, beyond which no neighbouring equilibrium exists and the structure jumps. The jump is a dynamic event, and implicit dynamics is then necessary.">
 
 .. only:: html
 
@@ -894,7 +894,7 @@ three ways to assign a material to each element set.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Same plane strain bending test as the 2D elastoplastic three-point bending example (Simcoon EPICP law, 5 mm central displacement, then release), but in small strain and without :pyfedoo.problem.NonLinear.nlsolve: the time loop and the Newton-Raphson iterations are written by hand with the low-level methods of the problem and of the assembly (``set_start``, update, apply_boundary_conditions, set_A, set_D, solve). It shows what nlsolve does internally.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Same plane strain bending test as the 2D elastoplastic three-point bending example (Simcoon EPICP law, 5 mm central displacement, then release), but in small strain and without fedoo.problem.NonLinear.nlsolve: the time loop and the Newton-Raphson iterations are written by hand with the low-level methods of the problem and of the assembly (``set_start``, update, apply_boundary_conditions, set_A, set_D, solve). It shows what nlsolve does internally.">
 
 .. only:: html
 
@@ -1262,7 +1262,7 @@ expansion loads on a heterogeneous structure.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A bar is clamped at its left end, kept there at 293.15 K, and its right end is heated to 343.15 K in one second. The temperature diffuses along the bar, which expands. Displacement and temperature are solved together: the weak forms :py~fedoo.weakform.StressEquilibrium and :py~fedoo.weakform.HeatEquation are summed and share the same :py~fedoo.constitutivelaw.SimcoonThermoMechanical material.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A bar is clamped at its left end, kept there at 293.15 K, and its right end is heated to 343.15 K in one second. The temperature diffuses along the bar, which expands. Displacement and temperature are solved together: the weak forms StressEquilibrium and HeatEquation are summed and share the same SimcoonThermoMechanical material.">
 
 .. only:: html
 
@@ -1279,7 +1279,7 @@ expansion loads on a heterogeneous structure.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Staggered (weak) thermo-mechanical coupling on a 3D gyroid lattice: a transient fedoo.weakform.HeatEquation problem and a small-strain fedoo.weakform.StressEquilibrium problem with thermal expansion are advanced increment by increment with :pyfedoo.problem.NonLinear.solve_time_increment. At each increment the converged temperature is copied into the mechanical assembly. The +X face is heated to T = 100 during the first phase and cooled back to T = 0 during the second one; all faces are clamped.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Staggered (weak) thermo-mechanical coupling on a 3D gyroid lattice: a transient fedoo.weakform.HeatEquation problem and a small-strain fedoo.weakform.StressEquilibrium problem with thermal expansion are advanced increment by increment with fedoo.problem.NonLinear.solve_time_increment. At each increment the converged temperature is copied into the mechanical assembly. The +X face is heated to T = 100 during the first phase and cooled back to T = 0 during the second one; all faces are clamped.">
 
 .. only:: html
 

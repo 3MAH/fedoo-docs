@@ -9,21 +9,21 @@
   <title>Non-periodic homogenization with microgen &mdash; Fedoo 1.3.0 (dev)</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=26864b79" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=1f29e9d3"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -66,6 +66,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -130,70 +131,65 @@ method (<code class="docutils literal notranslate"><span class="pre">get_homogen
 <a class="reference internal" href="../../generated/fedoo.constraint.PeriodicBC.html#fedoo.constraint.PeriodicBC" title="fedoo.constraint.PeriodicBC"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.constraint.PeriodicBC</span></code></a> (microgen 1.2 used other names). Only
 the <code class="docutils literal notranslate"><span class="pre">BoxMesh</span></code> submodule is used; with microgen 2, it does not require
 cadquery (microgen 1.x imports cadquery when the package is imported).</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">microgen.box_mesh</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoxMesh</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">microgen</span><span class="nn">.</span><span class="nn">box_mesh</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoxMesh</span><span class="w">
+</span></pre></div></div>
 <section id="load-the-non-periodic-mesh">
 <h2>Load the non-periodic mesh<a class="headerlink" href="#load-the-non-periodic-mesh" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"3D"</span><span class="p">)</span>
-
-<span class="n">dir_meshes</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)),</span> <span class="s2">"../../util/meshes/"</span>
-<span class="p">)</span>
-
-<span class="n">pvmesh</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_meshes</span><span class="p">,</span> <span class="s2">"spinodoid_pd.vtk"</span><span class="p">))</span>
-<span class="n">mesh</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">from_pyvista</span><span class="p">(</span><span class="n">pvmesh</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Domain"</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">3D</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">dir_meshes</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="w">
+</span>    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">../../util/meshes/</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">pvmesh</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_meshes</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">spinodoid_pd.vtk</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">mesh</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-Mesh sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.from_pyvista.html#fedoo.Mesh.from_pyvista" title="fedoo.Mesh.from_pyvista"><span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">from_pyvista</span></a><span class="p">(</span><span class="n">pvmesh</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Domain</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="build-the-boundary-interpolation-dictionary">
 <h2>Build the boundary interpolation dictionary<a class="headerlink" href="#build-the-boundary-interpolation-dictionary" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">BoxMesh</span></code> identifies boundary nodes and computes nearest-neighbour
 interpolation data for non-matching opposite faces.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">box_mesh</span> <span class="o">=</span> <span class="n">BoxMesh</span><span class="o">.</span><span class="n">from_pyvista</span><span class="p">(</span><span class="n">pvmesh</span><span class="p">)</span>
-
-<span class="c1"># Merge all boundary data into a single dictionary.</span>
-<span class="c1"># ``closest_points_on_boundaries`` returns "+" side entries as</span>
-<span class="c1"># ``(indices, distances)`` tuples for interpolation weights.</span>
-<span class="c1"># ``faces`` / ``edges`` / ``corners`` provide the "-" side plain arrays.</span>
-<span class="c1"># The "+" keys from ``closest_points`` overwrite the plain "+" arrays.</span>
-<span class="n">dic</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="n">dic</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">box_mesh</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span>
-<span class="n">dic</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">box_mesh</span><span class="o">.</span><span class="n">edges</span><span class="p">)</span>
-<span class="n">dic</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">box_mesh</span><span class="o">.</span><span class="n">corners</span><span class="p">)</span>
-<span class="n">dic</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">box_mesh</span><span class="o">.</span><span class="n">closest_points_on_boundaries</span><span class="p">(</span><span class="n">k_neighbours</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>
-<span class="n">dic</span><span class="p">[</span><span class="s2">"rve_size"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">box_mesh</span><span class="o">.</span><span class="n">rve</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">box_mesh</span> <span class="o">=</span> <span class="n">BoxMesh</span><span class="o">.</span><span class="n">from_pyvista</span><span class="p">(</span><span class="n">pvmesh</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Merge all boundary data into a single dictionary.</span><span class="w">
+</span><span class="c1"># ``closest_points_on_boundaries`` returns &quot;+&quot; side entries as</span><span class="w">
+</span><span class="c1"># ``(indices, distances)`` tuples for interpolation weights.</span><span class="w">
+</span><span class="c1"># ``faces`` / ``edges`` / ``corners`` provide the &quot;-&quot; side plain arrays.</span><span class="w">
+</span><span class="c1"># The &quot;+&quot; keys from ``closest_points`` overwrite the plain &quot;+&quot; arrays.</span><span class="w">
+</span><span class="n">dic</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="n">dic</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">box_mesh</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span><span class="w">
+</span><span class="n">dic</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">box_mesh</span><span class="o">.</span><span class="n">edges</span><span class="p">)</span><span class="w">
+</span><span class="n">dic</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">box_mesh</span><span class="o">.</span><span class="n">corners</span><span class="p">)</span><span class="w">
+</span><span class="n">dic</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">box_mesh</span><span class="o">.</span><span class="n">closest_points_on_boundaries</span><span class="p">(</span><span class="n">k_neighbours</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">dic</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">rve_size</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">box_mesh</span><span class="o">.</span><span class="n">rve</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="material-weak-formulation-and-assembly">
 <h2>Material, weak formulation and assembly<a class="headerlink" href="#material-weak-formulation-and-assembly" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">material</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span><span class="p">(</span><span class="mf">1e5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span>
-<span class="n">wf</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="n">material</span><span class="p">,</span> <span class="n">nlgeom</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">assemb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elm_type</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Assembly"</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">material</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span></a><span class="p">(</span><span class="mf">1e5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span><span class="w">
+</span><span class="n">wf</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span></a><span class="p">(</span><span class="n">material</span><span class="p">,</span> <span class="n">nlgeom</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">assemb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elm_type</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Assembly</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="compute-the-effective-stiffness-tensor">
 <h2>Compute the effective stiffness tensor<a class="headerlink" href="#compute-the-effective-stiffness-tensor" title="Link to this heading"></a></h2>
 <p>The 6 x 6 stiffness matrix is computed by the perturbation method: one
 linear problem per mean strain component.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">L_eff</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">homogen</span><span class="o">.</span><span class="n">get_homogenized_stiffness</span><span class="p">(</span>
-    <span class="n">assemb</span><span class="p">,</span>
-    <span class="n">meshperio</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">dic_closest_points_on_boundaries</span><span class="o">=</span><span class="n">dic</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">suppress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Effective stiffness tensor:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">L_eff</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">L_eff</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">homogen</span><span class="o">.</span><span class="n">get_homogenized_stiffness</span><span class="p">(</span><span class="w">
+</span>    <span class="n">assemb</span><span class="p">,</span><span class="w">
+</span>    <span class="n">meshperio</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>    <span class="n">dic_closest_points_on_boundaries</span><span class="o">=</span><span class="n">dic</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">suppress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Effective stiffness tensor:</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">L_eff</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-homogenization-non-periodic-homogenization-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/99b1f64e7dee7ed76a3eb49fcfda7f04/non_periodic_homogenization.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">non_periodic_homogenization.ipynb</span></code></a></p>

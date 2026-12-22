@@ -9,22 +9,22 @@
   <title>In-plane periodic boundary conditions on a woven composite ply &mdash; Fedoo 1.3.0 (dev)</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=26864b79" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=1f29e9d3"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -67,6 +67,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -123,17 +124,15 @@ periodic in its plane. The mean in-plane stress is read as the reaction to the
 <code class="docutils literal notranslate"><span class="pre">MeanStrain</span></code> degrees of freedom, and the stress in the fibers is plotted.</p>
 <p>The mesh has about 14,000 <code class="docutils literal notranslate"><span class="pre">hex8</span></code> elements (49,000 degrees of freedom), which
 makes this example heavier than most of the basic ones.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span><span class="w">
+</span></pre></div></div>
 <section id="dimension-of-the-problem">
 <h2>Dimension of the problem<a class="headerlink" href="#dimension-of-the-problem" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"3D"</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;fedoo.core.modelingspace.ModelingSpace object at 0x798d999df7c0&gt;
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class reference internal" href="../../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">3D</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;fedoo.core.modelingspace.ModelingSpace object at 0x7efe4394e9c0&gt;
 </pre></div>
 </div>
 </section>
@@ -142,92 +141,87 @@ makes this example heavier than most of the basic ones.</p>
 <p>A structured mesh guarantees matching nodes on opposite faces. Two elliptical
 masks represent orthogonal fiber bundles at different positions through the
 thickness, similar to the warp and weft bundles of a woven ply.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">mesh</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">box_mesh</span><span class="p">(</span>
-    <span class="n">nx</span><span class="o">=</span><span class="mi">17</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">ny</span><span class="o">=</span><span class="mi">17</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">nz</span><span class="o">=</span><span class="mi">7</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">x_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-    <span class="n">x_max</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">y_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-    <span class="n">y_max</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">z_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-    <span class="n">z_max</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
-    <span class="n">elm_type</span><span class="o">=</span><span class="s2">"hex8"</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">element_centers</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">element_centers</span>
-<span class="n">fiber_semi_width</span> <span class="o">=</span> <span class="mf">0.16</span>
-<span class="n">fiber_semi_thickness</span> <span class="o">=</span> <span class="mf">0.045</span>
-<span class="n">fiber_x</span> <span class="o">=</span> <span class="p">((</span><span class="n">element_centers</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="n">fiber_semi_width</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span>
-    <span class="p">(</span><span class="n">element_centers</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">/</span> <span class="n">fiber_semi_thickness</span>
-<span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">&lt;=</span> <span class="mi">1</span>
-<span class="n">fiber_y</span> <span class="o">=</span> <span class="p">((</span><span class="n">element_centers</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="n">fiber_semi_width</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span>
-    <span class="p">(</span><span class="n">element_centers</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.2</span><span class="p">)</span> <span class="o">/</span> <span class="n">fiber_semi_thickness</span>
-<span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">&lt;=</span> <span class="mi">1</span>
-<span class="n">fiber_elements</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">fiber_x</span> <span class="o">|</span> <span class="n">fiber_y</span><span class="p">)</span>
-<span class="n">matrix_elements</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="o">~</span><span class="p">(</span><span class="n">fiber_x</span> <span class="o">|</span> <span class="n">fiber_y</span><span class="p">))</span>
-<span class="n">mesh</span><span class="o">.</span><span class="n">add_element_set</span><span class="p">(</span><span class="n">fiber_elements</span><span class="p">,</span> <span class="s2">"All_fibers"</span><span class="p">)</span>
-<span class="n">mesh</span><span class="o">.</span><span class="n">add_element_set</span><span class="p">(</span><span class="n">matrix_elements</span><span class="p">,</span> <span class="s2">"All_matrix"</span><span class="p">)</span>
-
-<span class="c1"># Elastic properties of the fibers and matrix (MPa)</span>
-<span class="n">E_fiber</span> <span class="o">=</span> <span class="mf">250e3</span>
-<span class="n">E_matrix</span> <span class="o">=</span> <span class="mf">4e3</span>
-<span class="n">nu_fiber</span> <span class="o">=</span> <span class="mf">0.3</span>
-<span class="n">nu_matrix</span> <span class="o">=</span> <span class="mf">0.33</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.box_mesh.html#fedoo.mesh.box_mesh" title="fedoo.mesh.box_mesh"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">box_mesh</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">nx</span><span class="o">=</span><span class="mi">17</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span><span class="w">
+</span>    <span class="n">ny</span><span class="o">=</span><span class="mi">17</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span><span class="w">
+</span>    <span class="n">nz</span><span class="o">=</span><span class="mi">7</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span><span class="w">
+</span>    <span class="n">x_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">x_max</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">y_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">y_max</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">z_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">z_max</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span><span class="w">
+</span>    <span class="n">elm_type</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">hex8</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">element_centers</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-property reference internal" href="../../generated/fedoo.Mesh.element_centers.html#fedoo.Mesh.element_centers" title="fedoo.Mesh.element_centers"><span class="n">mesh</span><span class="o">.</span><span class="n">element_centers</span></a><span class="w">
+</span><span class="n">fiber_semi_width</span> <span class="o">=</span> <span class="mf">0.16</span><span class="w">
+</span><span class="n">fiber_semi_thickness</span> <span class="o">=</span> <span class="mf">0.045</span><span class="w">
+</span><span class="n">fiber_x</span> <span class="o">=</span> <span class="p">(</span><span class="p">(</span><span class="n">element_centers</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="n">fiber_semi_width</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="w">
+</span>    <span class="p">(</span><span class="n">element_centers</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">/</span> <span class="n">fiber_semi_thickness</span><span class="w">
+</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span> <span class="o">&lt;</span><span class="o">=</span> <span class="mi">1</span><span class="w">
+</span><span class="n">fiber_y</span> <span class="o">=</span> <span class="p">(</span><span class="p">(</span><span class="n">element_centers</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="n">fiber_semi_width</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="w">
+</span>    <span class="p">(</span><span class="n">element_centers</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.2</span><span class="p">)</span> <span class="o">/</span> <span class="n">fiber_semi_thickness</span><span class="w">
+</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span> <span class="o">&lt;</span><span class="o">=</span> <span class="mi">1</span><span class="w">
+</span><span class="n">fiber_elements</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">fiber_x</span> <span class="o">|</span> <span class="n">fiber_y</span><span class="p">)</span><span class="w">
+</span><span class="n">matrix_elements</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="o">~</span><span class="p">(</span><span class="n">fiber_x</span> <span class="o">|</span> <span class="n">fiber_y</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.add_element_set.html#fedoo.Mesh.add_element_set" title="fedoo.Mesh.add_element_set"><span class="n">mesh</span><span class="o">.</span><span class="n">add_element_set</span></a><span class="p">(</span><span class="n">fiber_elements</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">All_fibers</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.add_element_set.html#fedoo.Mesh.add_element_set" title="fedoo.Mesh.add_element_set"><span class="n">mesh</span><span class="o">.</span><span class="n">add_element_set</span></a><span class="p">(</span><span class="n">matrix_elements</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">All_matrix</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Elastic properties of the fibers and matrix (MPa)</span><span class="w">
+</span><span class="n">E_fiber</span> <span class="o">=</span> <span class="mf">250e3</span><span class="w">
+</span><span class="n">E_matrix</span> <span class="o">=</span> <span class="mf">4e3</span><span class="w">
+</span><span class="n">nu_fiber</span> <span class="o">=</span> <span class="mf">0.3</span><span class="w">
+</span><span class="n">nu_matrix</span> <span class="o">=</span> <span class="mf">0.33</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="set-of-nodes-for-boundary-conditions">
 <h2>Set of nodes for boundary conditions<a class="headerlink" href="#set-of-nodes-for-boundary-conditions" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">center</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">nearest_node</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">center</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.nearest_node.html#fedoo.Mesh.nearest_node" title="fedoo.Mesh.nearest_node"><span class="n">mesh</span><span class="o">.</span><span class="n">nearest_node</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-property reference internal" href="../../generated/fedoo.Mesh.bounding_box.html#fedoo.Mesh.bounding_box" title="fedoo.Mesh.bounding_box"><span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">center</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="material-definition">
 <h2>Material definition<a class="headerlink" href="#material-definition" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">young_modulus</span> <span class="o">=</span> <span class="n">E_fiber</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">n_elements</span><span class="p">)</span>
-<span class="n">poisson_ratio</span> <span class="o">=</span> <span class="n">nu_fiber</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">n_elements</span><span class="p">)</span>
-<span class="n">young_modulus</span><span class="p">[</span><span class="n">matrix_elements</span><span class="p">]</span> <span class="o">=</span> <span class="n">E_matrix</span>
-<span class="n">poisson_ratio</span><span class="p">[</span><span class="n">matrix_elements</span><span class="p">]</span> <span class="o">=</span> <span class="n">nu_matrix</span>
-
-<span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span><span class="p">(</span>
-    <span class="n">young_modulus</span><span class="p">,</span>
-    <span class="n">poisson_ratio</span><span class="p">,</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"ElasticLaw"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;fedoo.constitutivelaw.elastic_isotrop.ElasticIsotrop object at 0x798dfe46b370&gt;
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">young_modulus</span> <span class="o">=</span> <span class="n">E_fiber</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-property reference internal" href="../../generated/fedoo.Mesh.n_elements.html#fedoo.Mesh.n_elements" title="fedoo.Mesh.n_elements"><span class="n">mesh</span><span class="o">.</span><span class="n">n_elements</span></a><span class="p">)</span><span class="w">
+</span><span class="n">poisson_ratio</span> <span class="o">=</span> <span class="n">nu_fiber</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-property reference internal" href="../../generated/fedoo.Mesh.n_elements.html#fedoo.Mesh.n_elements" title="fedoo.Mesh.n_elements"><span class="n">mesh</span><span class="o">.</span><span class="n">n_elements</span></a><span class="p">)</span><span class="w">
+</span><span class="n">young_modulus</span><span class="p">[</span><span class="n">matrix_elements</span><span class="p">]</span> <span class="o">=</span> <span class="n">E_matrix</span><span class="w">
+</span><span class="n">poisson_ratio</span><span class="p">[</span><span class="n">matrix_elements</span><span class="p">]</span> <span class="o">=</span> <span class="n">nu_matrix</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">young_modulus</span><span class="p">,</span><span class="w">
+</span>    <span class="n">poisson_ratio</span><span class="p">,</span><span class="w">
+</span>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ElasticLaw</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;fedoo.constitutivelaw.elastic_isotrop.ElasticIsotrop object at 0x7efe4394d670&gt;
 </pre></div>
 </div>
 </section>
 <section id="weak-form-assembly-and-linear-static-problem">
 <h2>Weak form, assembly and linear static problem<a class="headerlink" href="#weak-form-assembly-and-linear-static-problem" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">wf</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="s2">"ElasticLaw"</span><span class="p">)</span>
-<span class="n">assemb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">mesh</span><span class="p">)</span>
-<span class="n">pb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">assemb</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ElasticLaw</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">assemb</span></a> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">wf</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">mesh</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.problem.Linear.html#fedoo.problem.Linear" title="fedoo.problem.Linear"><span class="n">pb</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.problem.Linear.html#fedoo.problem.Linear" title="fedoo.problem.Linear"><span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">Linear</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">assemb</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="boundary-conditions">
 <h2>Boundary conditions<a class="headerlink" href="#boundary-conditions" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">macro_strain</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>  <span class="c1"># [EXX, EYY, EXY], EXY = engineering shear strain</span>
-
-<span class="c1"># Apply in-plane periodic boundary conditions (dim=2): the faces normal to x</span>
-<span class="c1"># and y are periodic, the top and bottom faces (z) remain free. Only the three</span>
-<span class="c1"># in-plane mean strain components EXX, EYY, EXY are added to the problem.</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
-    <span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">PeriodicBC</span><span class="p">(</span>
-        <span class="n">periodicity_type</span><span class="o">=</span><span class="s2">"small_strain"</span><span class="p">,</span>
-        <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-    <span class="p">)</span>
-<span class="p">)</span>
-
-<span class="c1"># Block a node on the center to avoid rigid body motion</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="s2">"MeanStrain"</span><span class="p">,</span> <span class="n">macro_strain</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">macro_strain</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>  <span class="c1"># [EXX, EYY, EXY], EXY = engineering shear strain</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Apply in-plane periodic boundary conditions (dim=2): the faces normal to x</span><span class="w">
+</span><span class="c1"># and y are periodic, the top and bottom faces (z) remain free. Only the three</span><span class="w">
+</span><span class="c1"># in-plane mean strain components EXX, EYY, EXY are added to the problem.</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.constraint.PeriodicBC.html#fedoo.constraint.PeriodicBC" title="fedoo.constraint.PeriodicBC"><span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">PeriodicBC</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">periodicity_type</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">small_strain</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Block a node on the center to avoid rigid body motion</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.ListBC.add.html#fedoo.ListBC.add" title="fedoo.ListBC.add"><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">MeanStrain</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">macro_strain</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>List of boundary conditions:
 number of bc = 3
 
@@ -239,9 +233,8 @@ number of bc = 3
 </section>
 <section id="solve">
 <h2>Solve<a class="headerlink" href="#solve" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">pb</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.Linear.solve.html#fedoo.problem.Linear.solve" title="fedoo.problem.Linear.solve"><span class="n">pb</span><span class="o">.</span><span class="n">solve</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="post-treatment">
 <h2>Post-treatment<a class="headerlink" href="#post-treatment" title="Link to this heading"></a></h2>
@@ -250,26 +243,25 @@ divided by the cell volume. It could also be computed from its definition,
 <code class="docutils literal notranslate"><span class="pre">mesh.integrate_field(res[&quot;Stress&quot;][i])</span> <span class="pre">/</span> <span class="pre">volume</span></code> for <code class="docutils literal notranslate"><span class="pre">i</span></code> in
 <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1,</span> <span class="pre">3]</span></code>. The same holds for the mean strain, as long as the cell has no
 voids (the strain of a void cannot be computed).</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_results</span><span class="p">(</span><span class="n">assemb</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Stress"</span><span class="p">,</span> <span class="s2">"Strain"</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">,</span> <span class="s2">"MeanStrain"</span><span class="p">])</span>
-
-<span class="n">volume</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">volume</span>  <span class="c1"># total volume of the bounding_box</span>
-<span class="c1"># mean in-plane stress [Sxx, Syy, Sxy] (averaged over the ply thickness)</span>
-<span class="n">mean_stress</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_ext_forces</span><span class="p">(</span><span class="s2">"MeanStrain"</span><span class="p">)</span> <span class="o">/</span> <span class="n">volume</span>
-<span class="n">mean_strain</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_disp</span><span class="p">(</span><span class="s2">"MeanStrain"</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Mean strain ([Exx, Eyy, Exy], Exy = 2 eps_xy): "</span><span class="p">,</span> <span class="n">mean_strain</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Mean stress ([Sxx, Syy, Sxy]): "</span><span class="p">,</span> <span class="n">mean_stress</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Elastic Energy: "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">pb</span><span class="o">.</span><span class="n">get_elastic_energy</span><span class="p">()))</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.DataSet.html#fedoo.DataSet" title="fedoo.DataSet"><span class="n">res</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.Linear.get_results.html#fedoo.problem.Linear.get_results" title="fedoo.problem.Linear.get_results"><span class="n">pb</span><span class="o">.</span><span class="n">get_results</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">assemb</span></a><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Strain</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">MeanStrain</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">volume</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-property reference internal" href="../../generated/fedoo.Mesh.bounding_box.html#fedoo.Mesh.bounding_box" title="fedoo.Mesh.bounding_box"><span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">volume</span></a>  <span class="c1"># total volume of the bounding_box</span><span class="w">
+</span><span class="c1"># mean in-plane stress [Sxx, Syy, Sxy] (averaged over the ply thickness)</span><span class="w">
+</span><span class="n">mean_stress</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.Linear.get_ext_forces.html#fedoo.problem.Linear.get_ext_forces" title="fedoo.problem.Linear.get_ext_forces"><span class="n">pb</span><span class="o">.</span><span class="n">get_ext_forces</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">MeanStrain</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="n">volume</span><span class="w">
+</span><span class="n">mean_strain</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.Linear.get_disp.html#fedoo.problem.Linear.get_disp" title="fedoo.problem.Linear.get_disp"><span class="n">pb</span><span class="o">.</span><span class="n">get_disp</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">MeanStrain</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Mean strain ([Exx, Eyy, Exy], Exy = 2 eps_xy): </span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mean_strain</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Mean stress ([Sxx, Syy, Sxy]): </span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mean_stress</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Elastic Energy: </span><span class="s2">&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.Linear.get_elastic_energy.html#fedoo.problem.Linear.get_elastic_energy" title="fedoo.problem.Linear.get_elastic_energy"><span class="n">pb</span><span class="o">.</span><span class="n">get_elastic_energy</span></a><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Mean strain ([Exx, Eyy, Exy], Exy = 2 eps_xy):  [[0.1]
  [0. ]
  [0. ]]
 Mean stress ([Sxx, Syy, Sxy]):  [[ 2.406e+03]
  [ 2.152e+02]
- [-3.771e-13]]
-Elastic Energy: 36.093707235614936
+ [-2.321e-13]]
+Elastic Energy: 36.093707235615014
 </pre></div>
 </div>
 </section>
@@ -278,13 +270,12 @@ Elastic Energy: 36.093707235614936
 <p>Results can be restricted to an element set, here the fibers only. To
 visualize the full results in ParaView, write the nodal results to a vtk file,
 e.g. <code class="docutils literal notranslate"><span class="pre">pb.get_results(assemb,</span> <span class="pre">[&quot;Stress&quot;,</span> <span class="pre">&quot;Disp&quot;],</span> <span class="pre">&quot;Node&quot;).save(...)</span></code>.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">res_fibers</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_results</span><span class="p">(</span>
-    <span class="n">assemb</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Stress"</span><span class="p">,</span> <span class="s2">"Strain"</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">],</span> <span class="n">element_set</span><span class="o">=</span><span class="s2">"All_fibers"</span>
-<span class="p">)</span>
-<span class="n">res_fibers</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"Stress"</span><span class="p">,</span> <span class="s2">"XX"</span><span class="p">)</span>
-</pre></div>
-</div>
-<img src="../../_images/sphx_glr_periodic_bc_composite_ply_001.png" srcset="../../_images/sphx_glr_periodic_bc_composite_ply_001.png" alt="periodic bc composite ply" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 5.776 seconds)</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.DataSet.html#fedoo.DataSet" title="fedoo.DataSet"><span class="n">res_fibers</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.Linear.get_results.html#fedoo.problem.Linear.get_results" title="fedoo.problem.Linear.get_results"><span class="n">pb</span><span class="o">.</span><span class="n">get_results</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../assembly.html#fedoo.Assembly" title="fedoo.Assembly"><span class="n">assemb</span></a><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Strain</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">element_set</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">All_fibers</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.DataSet.plot.html#fedoo.DataSet.plot" title="fedoo.DataSet.plot"><span class="n">res_fibers</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">XX</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_periodic_bc_composite_ply_001.png" srcset="../../_images/sphx_glr_periodic_bc_composite_ply_001.png" alt="periodic bc composite ply" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.349 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-boundary-conditions-periodic-bc-composite-ply-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/61247071aa9c96691adfab947c6a124c/periodic_bc_composite_ply.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">periodic_bc_composite_ply.ipynb</span></code></a></p>

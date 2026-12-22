@@ -9,21 +9,21 @@
   <title>Dynamic crack propagation by node release in a pre-strained strip &mdash; Fedoo 1.3.0 (dev)</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=26864b79" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=1f29e9d3"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -66,6 +66,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -132,175 +133,168 @@ beyond). About 500 linear time steps are solved.</p>
 energies are those of one half: the printed <code class="docutils literal notranslate"><span class="pre">Gqs</span></code> and <code class="docutils literal notranslate"><span class="pre">GId</span></code> are half of
 the energy release rate of the full strip. Their ratio, the quantity of
 interest here, is unaffected.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-
-<span class="n">SCRIPT_DIR</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="w">
+</span><span class="n">SCRIPT_DIR</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <section id="input-parameters">
 <h2>Input parameters<a class="headerlink" href="#input-parameters" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">coeff</span> <span class="o">=</span> <span class="mf">0.2</span>  <span class="c1"># crack velocity / Rayleigh wave speed</span>
-<span class="n">COEFF</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># number of time steps per released node</span>
-<span class="n">MeshSize</span> <span class="o">=</span> <span class="mf">1e-3</span>  <span class="c1"># based on the work of C. Fond</span>
-
-<span class="n">Epsilon</span> <span class="o">=</span> <span class="mf">0.01</span>  <span class="c1"># Initial static strain</span>
-<span class="n">E</span> <span class="o">=</span> <span class="mf">1.5e9</span>  <span class="c1"># Young Modulus</span>
-<span class="n">nu</span> <span class="o">=</span> <span class="mf">0.33</span>  <span class="c1"># Poisson ratio</span>
-<span class="n">rho</span> <span class="o">=</span> <span class="mi">1000</span>  <span class="c1"># Density</span>
-
-<span class="c1"># Newmark parameters: gamma = 1/2 gives no numerical damping, beta = 1/2</span>
-<span class="c1"># is unconditionally stable (the average-acceleration rule is beta = 1/4).</span>
-<span class="n">gamma</span> <span class="o">=</span> <span class="mf">0.5</span>
-<span class="n">beta</span> <span class="o">=</span> <span class="mf">0.5</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">coeff</span> <span class="o">=</span> <span class="mf">0.2</span>  <span class="c1"># crack velocity / Rayleigh wave speed</span><span class="w">
+</span><span class="n">COEFF</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># number of time steps per released node</span><span class="w">
+</span><span class="n">MeshSize</span> <span class="o">=</span> <span class="mf">1e-3</span>  <span class="c1"># based on the work of C. Fond</span><span class="w">
+</span><span class="w">
+</span><span class="n">Epsilon</span> <span class="o">=</span> <span class="mf">0.01</span>  <span class="c1"># Initial static strain</span><span class="w">
+</span><span class="n">E</span> <span class="o">=</span> <span class="mf">1.5e9</span>  <span class="c1"># Young Modulus</span><span class="w">
+</span><span class="n">nu</span> <span class="o">=</span> <span class="mf">0.33</span>  <span class="c1"># Poisson ratio</span><span class="w">
+</span><span class="n">rho</span> <span class="o">=</span> <span class="mi">1000</span>  <span class="c1"># Density</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Newmark parameters: gamma = 1/2 gives no numerical damping, beta = 1/2</span><span class="w">
+</span><span class="c1"># is unconditionally stable (the average-acceleration rule is beta = 1/4).</span><span class="w">
+</span><span class="n">gamma</span> <span class="o">=</span> <span class="mf">0.5</span><span class="w">
+</span><span class="n">beta</span> <span class="o">=</span> <span class="mf">0.5</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="derived-parameters">
 <h2>Derived parameters<a class="headerlink" href="#derived-parameters" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">TransverseWaveSpeed</span> <span class="o">=</span> <span class="p">(</span><span class="n">E</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">rho</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nu</span><span class="p">)))</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
-<span class="c1"># Fit of c_R / c_T as a function of nu (plane strain). In plane stress the</span>
-<span class="c1"># exact ratio corresponds to nu / (1 + nu); kept as is (about 1 % faster).</span>
-<span class="n">RayleighWaveSpeed</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="mf">0.874032</span> <span class="o">+</span> <span class="mf">0.200396</span> <span class="o">*</span> <span class="n">nu</span> <span class="o">-</span> <span class="mf">0.0756704</span> <span class="o">*</span> <span class="p">(</span><span class="n">nu</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-<span class="p">)</span> <span class="o">*</span> <span class="n">TransverseWaveSpeed</span>
-<span class="n">CrackVelocity</span> <span class="o">=</span> <span class="n">RayleighWaveSpeed</span> <span class="o">*</span> <span class="n">coeff</span>
-
-<span class="n">dt</span> <span class="o">=</span> <span class="n">MeshSize</span> <span class="o">/</span> <span class="n">CrackVelocity</span> <span class="o">/</span> <span class="n">COEFF</span>  <span class="c1"># StepTime</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">TransverseWaveSpeed</span> <span class="o">=</span> <span class="p">(</span><span class="n">E</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">rho</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nu</span><span class="p">)</span><span class="p">)</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="c1"># Fit of c_R / c_T as a function of nu (plane strain). In plane stress the</span><span class="w">
+</span><span class="c1"># exact ratio corresponds to nu / (1 + nu); kept as is (about 1 % faster).</span><span class="w">
+</span><span class="n">RayleighWaveSpeed</span> <span class="o">=</span> <span class="p">(</span><span class="w">
+</span>    <span class="mf">0.874032</span> <span class="o">+</span> <span class="mf">0.200396</span> <span class="o">*</span> <span class="n">nu</span> <span class="o">-</span> <span class="mf">0.0756704</span> <span class="o">*</span> <span class="p">(</span><span class="n">nu</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="p">)</span> <span class="o">*</span> <span class="n">TransverseWaveSpeed</span><span class="w">
+</span><span class="n">CrackVelocity</span> <span class="o">=</span> <span class="n">RayleighWaveSpeed</span> <span class="o">*</span> <span class="n">coeff</span><span class="w">
+</span><span class="w">
+</span><span class="n">dt</span> <span class="o">=</span> <span class="n">MeshSize</span> <span class="o">/</span> <span class="n">CrackVelocity</span> <span class="o">/</span> <span class="n">COEFF</span>  <span class="c1"># StepTime</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="mesh-material-and-assembly">
 <h2>Mesh, material and assembly<a class="headerlink" href="#mesh-material-and-assembly" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"2Dstress"</span><span class="p">)</span>
-
-<span class="n">meshID</span> <span class="o">=</span> <span class="s2">"Domain"</span>
-<span class="n">mesh</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">import_file</span><span class="p">(</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SCRIPT_DIR</span><span class="p">,</span> <span class="s2">"Broberg2D_10000_10000.msh"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="n">meshID</span>
-<span class="p">)</span>
-<span class="n">mesh</span><span class="o">.</span><span class="n">nodes</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">nodes</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
-
-<span class="n">material</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ElasticLaw"</span><span class="p">)</span>
-<span class="n">material</span><span class="o">.</span><span class="n">set_density</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span>
-
-<span class="c1"># weak form and assembly</span>
-<span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="s2">"ElasticLaw"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"StressEquilibrium"</span><span class="p">)</span>
-
-<span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="s2">"StressEquilibrium"</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="s2">"tri3"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"StiffAssembling"</span><span class="p">)</span>
-
-<span class="n">length</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">size_x</span>
-<span class="n">height</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">size_y</span>
-
-<span class="n">ImposedDisplacement</span> <span class="o">=</span> <span class="n">Epsilon</span> <span class="o">*</span> <span class="n">height</span>
-
-
-<span class="n">Xmin</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">xmin</span><span class="p">)</span>
-<span class="n">Xmax</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">xmax</span><span class="p">)</span>
-<span class="n">Ymin</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">ymin</span><span class="p">)</span>
-<span class="n">Ymax</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">ymax</span><span class="p">)</span>
-<span class="n">Ymin</span> <span class="o">=</span> <span class="n">Ymin</span><span class="p">[</span>
-    <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">Ymin</span><span class="p">][:,</span> <span class="mi">0</span><span class="p">])</span>
-<span class="p">]</span>  <span class="c1"># to get a list of nodes sorted from xmin to xmax</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">2Dstress</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">meshID</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">Domain</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">mesh</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.import_file.html#fedoo.mesh.import_file" title="fedoo.mesh.import_file"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">import_file</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SCRIPT_DIR</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Broberg2D_10000_10000.msh</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">meshID</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">mesh</span><span class="o">.</span><span class="n">nodes</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="n">material</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span></a><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ElasticLaw</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">material</span><span class="o">.</span><span class="n">set_density</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># weak form and assembly</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ElasticLaw</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">StressEquilibrium</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">StressEquilibrium</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">tri3</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">StiffAssembling</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">length</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">size_x</span><span class="w">
+</span><span class="n">height</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">size_y</span><span class="w">
+</span><span class="w">
+</span><span class="n">ImposedDisplacement</span> <span class="o">=</span> <span class="n">Epsilon</span> <span class="o">*</span> <span class="n">height</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">Xmin</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">xmin</span><span class="p">)</span><span class="w">
+</span><span class="n">Xmax</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">xmax</span><span class="p">)</span><span class="w">
+</span><span class="n">Ymin</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">ymin</span><span class="p">)</span><span class="w">
+</span><span class="n">Ymax</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">bounding_box</span><span class="o">.</span><span class="n">ymax</span><span class="p">)</span><span class="w">
+</span><span class="n">Ymin</span> <span class="o">=</span> <span class="n">Ymin</span><span class="p">[</span><span class="w">
+</span>    <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">Ymin</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="p">]</span>  <span class="c1"># to get a list of nodes sorted from xmin to xmax</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="static-pre-strain">
 <h2>Static pre-strain<a class="headerlink" href="#static-pre-strain" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">pb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="s2">"StiffAssembling"</span><span class="p">)</span>
-
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">Xmax</span><span class="p">,</span> <span class="s2">"DispX"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">Xmin</span><span class="p">,</span> <span class="s2">"DispX"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">Ymax</span><span class="p">,</span> <span class="s2">"DispY"</span><span class="p">,</span> <span class="n">ImposedDisplacement</span><span class="p">)</span>
-
-<span class="n">deb</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">Ymin</span><span class="p">,</span> <span class="s2">"DispY"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"deb"</span><span class="p">)</span>
-
-<span class="n">pb</span><span class="o">.</span><span class="n">apply_boundary_conditions</span><span class="p">()</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
-
-<span class="n">U</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_dof_solution</span><span class="p">()</span>
-<span class="c1"># Static energy release rate (half model: half of the full-strip value)</span>
-<span class="n">Gqs</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_elastic_energy</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">length</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pb</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.problem.Linear.html#fedoo.problem.Linear" title="fedoo.problem.Linear"><span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">Linear</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">StiffAssembling</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">Xmax</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispX</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">Xmin</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispX</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">Ymax</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispY</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ImposedDisplacement</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">deb</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">Ymin</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispY</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">deb</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">apply_boundary_conditions</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">U</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_dof_solution</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="c1"># Static energy release rate (half model: half of the full-strip value)</span><span class="w">
+</span><span class="n">Gqs</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">get_elastic_energy</span><span class="p">(</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">length</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="dynamic-crack-propagation-by-node-release">
 <h2>Dynamic crack propagation by node release<a class="headerlink" href="#dynamic-crack-propagation-by-node-release" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">Ecin</span><span class="p">,</span> <span class="n">Eela</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
-
-<span class="n">pb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">LinearNewmark</span><span class="p">(</span>
-    <span class="n">assembly</span><span class="o">=</span><span class="s2">"StiffAssembling"</span><span class="p">,</span>
-    <span class="n">time_step</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span>
-    <span class="n">integrator</span><span class="o">=</span><span class="n">fd</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Newmark</span><span class="p">(</span><span class="n">beta</span><span class="o">=</span><span class="n">beta</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="n">gamma</span><span class="p">),</span>
-<span class="p">)</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">set_initial_displacement</span><span class="p">(</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">U</span><span class="p">)</span>
-
-<span class="n">pb</span><span class="o">.</span><span class="n">set_initial_velocity</span><span class="p">(</span><span class="s2">"all"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">set_initial_acceleration</span><span class="p">(</span><span class="s2">"all"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
-
-<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SCRIPT_DIR</span><span class="p">,</span> <span class="s2">"results"</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">res</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SCRIPT_DIR</span><span class="p">,</span> <span class="s2">"results"</span><span class="p">,</span> <span class="s2">"Broberg2D_Dynamic"</span><span class="p">),</span>
-    <span class="s2">"StiffAssembling"</span><span class="p">,</span>
-    <span class="p">[</span><span class="s2">"Disp"</span><span class="p">,</span> <span class="s2">"Stress"</span><span class="p">],</span>
-<span class="p">)</span>
-
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">Xmax</span><span class="p">,</span> <span class="s2">"DispX"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">Xmin</span><span class="p">,</span> <span class="s2">"DispX"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">Ymax</span><span class="p">,</span> <span class="s2">"DispY"</span><span class="p">,</span> <span class="n">ImposedDisplacement</span><span class="p">)</span>
-
-<span class="n">deb</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">Ymin</span><span class="p">,</span> <span class="s2">"DispY"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"deb"</span><span class="p">)</span>
-
-<span class="c1"># The crack advances at constant speed only where the crack-plane spacing is</span>
-<span class="c1"># MeshSize (first 500 intervals); beyond, the mesh is graded and GId (divided</span>
-<span class="c1"># by MeshSize) would be meaningless.</span>
-<span class="n">n_release</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">Ymin</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">MeshSize</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)))</span>
-<span class="n">n_steps</span> <span class="o">=</span> <span class="n">n_release</span> <span class="o">*</span> <span class="n">COEFF</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_steps</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\r</span><span class="s2"> v = </span><span class="si">{}</span><span class="s2">cr - </span><span class="si">{:.1f}</span><span class="s2">%"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">coeff</span><span class="p">,</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_steps</span> <span class="o">*</span> <span class="mi">100</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="n">COEFF</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">deb</span><span class="o">.</span><span class="n">node_set</span> <span class="o">=</span> <span class="n">deb</span><span class="o">.</span><span class="n">node_set</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
-
-    <span class="n">pb</span><span class="o">.</span><span class="n">apply_boundary_conditions</span><span class="p">()</span>
-    <span class="n">pb</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
-    <span class="c1"># update_weakform=True refreshes the stress field (otherwise the saved</span>
-    <span class="c1"># Stress stays equal to the static pre-strain); compute="none" keeps the</span>
-    <span class="c1"># cached linear operators.</span>
-    <span class="n">pb</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">compute</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">update_weakform</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">pb</span><span class="o">.</span><span class="n">save_results</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-
-    <span class="n">Ecin</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pb</span><span class="o">.</span><span class="n">get_kinetic_energy</span><span class="p">())</span>
-    <span class="n">Eela</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pb</span><span class="o">.</span><span class="n">get_elastic_energy</span><span class="p">())</span>
-
-<span class="n">Ecin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">Ecin</span><span class="p">)</span>
-<span class="n">Eela</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">Eela</span><span class="p">)</span>
-<span class="c1"># Dynamic energy release rate from the energy balance (half model, like Gqs)</span>
-<span class="n">GId</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">Eela</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">Eela</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="p">(</span><span class="n">Ecin</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">Ecin</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span> <span class="o">/</span> <span class="p">(</span><span class="n">MeshSize</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Gqs (static) ="</span><span class="p">,</span> <span class="n">Gqs</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span>
-    <span class="s2">"mean GId / Gqs over the last half of the propagation ="</span><span class="p">,</span>
-    <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">GId</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">GId</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span> <span class="p">:])</span> <span class="o">/</span> <span class="n">Gqs</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">Ecin</span><span class="p">,</span> <span class="n">Eela</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="n">pb</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-attribute reference internal" href="../../generated/fedoo.problem.LinearNewmark.html#fedoo.problem.LinearNewmark" title="fedoo.problem.LinearNewmark"><span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">LinearNewmark</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">assembly</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">StiffAssembling</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">time_step</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span><span class="w">
+</span>    <span class="n">integrator</span><span class="o">=</span><a class="sphx-glr-backref-module-fedoo-time sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.time.Newmark.html#fedoo.time.Newmark" title="fedoo.time.Newmark"><span class="n">fd</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Newmark</span></a><span class="p">(</span><span class="n">beta</span><span class="o">=</span><span class="n">beta</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="n">gamma</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">set_initial_displacement</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">all</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">U</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">set_initial_velocity</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">all</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">set_initial_acceleration</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">all</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SCRIPT_DIR</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">results</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">res</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="w">
+</span>    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SCRIPT_DIR</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">results</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Broberg2D_Dynamic</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">StiffAssembling</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">Xmax</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispX</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">Xmin</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispX</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">Ymax</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispY</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ImposedDisplacement</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">deb</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">Ymin</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispY</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">deb</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># The crack advances at constant speed only where the crack-plane spacing is</span><span class="w">
+</span><span class="c1"># MeshSize (first 500 intervals); beyond, the mesh is graded and GId (divided</span><span class="w">
+</span><span class="c1"># by MeshSize) would be meaningless.</span><span class="w">
+</span><span class="n">n_release</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">Ymin</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="n">MeshSize</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">n_steps</span> <span class="o">=</span> <span class="n">n_release</span> <span class="o">*</span> <span class="n">COEFF</span><span class="w">
+</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_steps</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\r</span><span class="s2"> v = </span><span class="si">{}</span><span class="s2">cr - </span><span class="si">{:.1f}</span><span class="s2">%</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">coeff</span><span class="p">,</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_steps</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="n">COEFF</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>        <span class="n">deb</span><span class="o">.</span><span class="n">node_set</span> <span class="o">=</span> <span class="n">deb</span><span class="o">.</span><span class="n">node_set</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">pb</span><span class="o">.</span><span class="n">apply_boundary_conditions</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">pb</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># update_weakform=True refreshes the stress field (otherwise the saved</span><span class="w">
+</span>    <span class="c1"># Stress stays equal to the static pre-strain); compute=&quot;none&quot; keeps the</span><span class="w">
+</span>    <span class="c1"># cached linear operators.</span><span class="w">
+</span>    <span class="n">pb</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">compute</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">none</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">update_weakform</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <span class="n">pb</span><span class="o">.</span><span class="n">save_results</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">Ecin</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pb</span><span class="o">.</span><span class="n">get_kinetic_energy</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">Eela</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pb</span><span class="o">.</span><span class="n">get_elastic_energy</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">Ecin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">Ecin</span><span class="p">)</span><span class="w">
+</span><span class="n">Eela</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">Eela</span><span class="p">)</span><span class="w">
+</span><span class="c1"># Dynamic energy release rate from the energy balance (half model, like Gqs)</span><span class="w">
+</span><span class="n">GId</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">Eela</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span> <span class="o">-</span> <span class="n">Eela</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">Ecin</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span> <span class="o">-</span> <span class="n">Ecin</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">MeshSize</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Gqs (static) =</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">Gqs</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">mean GId / Gqs over the last half of the propagation =</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">GId</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">GId</span><span class="p">)</span> <span class="o">/</span><span class="o">/</span> <span class="mi">2</span> <span class="p">:</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="n">Gqs</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="normalized-dynamic-energy-release-rate">
 <h2>Normalized dynamic energy release rate<a class="headerlink" href="#normalized-dynamic-energy-release-rate" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">GId</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">GId</span> <span class="o">/</span> <span class="n">Gqs</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Released node"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$G_</span><span class="si">{Id}</span><span class="s2"> / G_</span><span class="si">{qs}</span><span class="s2">$"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Crack speed </span><span class="si">{</span><span class="n">coeff</span><span class="si">}</span><span class="s2"> $c_R$"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">GId</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span> <span class="n">GId</span> <span class="o">/</span> <span class="n">Gqs</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Released node</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;</span><span class="s2">$G_</span><span class="si">{Id}</span><span class="s2"> / G_</span><span class="si">{qs}</span><span class="s2">$</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Crack speed </span><span class="si">{</span><span class="n">coeff</span><span class="si">}</span><span class="s2"> $c_R$</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-dynamics-broberg-dynamic-crack-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/dac78d9792b4f1fc4bdaf1986e631ae8/broberg_dynamic_crack.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">broberg_dynamic_crack.ipynb</span></code></a></p>

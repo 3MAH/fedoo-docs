@@ -9,21 +9,21 @@
   <title>Rigid-body bounce with IPC contact &mdash; Fedoo 1.3.0 (dev)</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=26864b79" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=1f29e9d3"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -66,6 +66,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -120,103 +121,99 @@ example gallery.</p>
 <p>The longer, higher-resolution demonstration is available in
 <a class="reference internal" href="rigid_body_bounce_ipc.html#sphx-glr-examples-dynamics-rigid-body-bounce-ipc-py"><span class="std std-ref">Rigid sphere bouncing on an analytic plane (IPC, Rayleigh damping)</span></a>.</p>
 <p>This example requires <code class="docutils literal notranslate"><span class="pre">ipctk</span></code>.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span><span class="w">
+</span></pre></div></div>
 <section id="model">
 <h2>Model<a class="headerlink" href="#model" title="Link to this heading"></a></h2>
 <p>Only the rigid body’s six generalized degrees of freedom are integrated;
 the surface meshes describe the contact geometry.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">gravity</span> <span class="o">=</span> <span class="mf">9.81</span>
-<span class="n">mass</span> <span class="o">=</span> <span class="mf">1.0</span>
-<span class="n">radius</span> <span class="o">=</span> <span class="mf">0.1</span>
-<span class="n">initial_height</span> <span class="o">=</span> <span class="mf">0.4</span>
-
-<span class="n">space</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"3D"</span><span class="p">)</span>
-<span class="n">space</span><span class="o">.</span><span class="n">new_variable</span><span class="p">(</span><span class="s2">"DispX"</span><span class="p">)</span>
-<span class="n">space</span><span class="o">.</span><span class="n">new_variable</span><span class="p">(</span><span class="s2">"DispY"</span><span class="p">)</span>
-<span class="n">space</span><span class="o">.</span><span class="n">new_variable</span><span class="p">(</span><span class="s2">"DispZ"</span><span class="p">)</span>
-<span class="n">space</span><span class="o">.</span><span class="n">new_vector</span><span class="p">(</span><span class="s2">"Disp"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"DispX"</span><span class="p">,</span> <span class="s2">"DispY"</span><span class="p">,</span> <span class="s2">"DispZ"</span><span class="p">))</span>
-
-<span class="n">sphere_mesh</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">from_pyvista</span><span class="p">(</span>
-    <span class="n">pv</span><span class="o">.</span><span class="n">Sphere</span><span class="p">(</span>
-        <span class="n">radius</span><span class="o">=</span><span class="n">radius</span><span class="p">,</span>
-        <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">initial_height</span><span class="p">),</span>
-        <span class="n">theta_resolution</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
-        <span class="n">phi_resolution</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
-    <span class="p">)</span>
-<span class="p">)</span>
-<span class="n">floor_mesh</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">from_pyvista</span><span class="p">(</span>
-    <span class="n">pv</span><span class="o">.</span><span class="n">Plane</span><span class="p">(</span>
-        <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
-        <span class="n">direction</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
-        <span class="n">i_size</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-        <span class="n">j_size</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-        <span class="n">i_resolution</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-        <span class="n">j_resolution</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">triangulate</span><span class="p">(),</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"Floor"</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">body</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">RigidBody</span><span class="p">(</span>
-    <span class="n">sphere_mesh</span><span class="p">,</span>
-    <span class="n">mass</span><span class="o">=</span><span class="n">mass</span><span class="p">,</span>
-    <span class="n">inertia_tensor</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="n">mass</span> <span class="o">*</span> <span class="n">radius</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
-    <span class="n">center_of_mass</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">initial_height</span><span class="p">]),</span>
-<span class="p">)</span>
-<span class="n">body</span><span class="o">.</span><span class="n">set_force</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">mass</span> <span class="o">*</span> <span class="n">gravity</span><span class="p">])</span>
-<span class="n">body</span><span class="o">.</span><span class="n">set_rayleigh_damping</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
-<span class="n">body</span><span class="o">.</span><span class="n">set_static_obstacle</span><span class="p">(</span><span class="n">floor_mesh</span><span class="p">,</span> <span class="n">dhat</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">kappa</span><span class="o">=</span><span class="mf">1e8</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">gravity</span> <span class="o">=</span> <span class="mf">9.81</span><span class="w">
+</span><span class="n">mass</span> <span class="o">=</span> <span class="mf">1.0</span><span class="w">
+</span><span class="n">radius</span> <span class="o">=</span> <span class="mf">0.1</span><span class="w">
+</span><span class="n">initial_height</span> <span class="o">=</span> <span class="mf">0.4</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><span class="n">space</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class reference internal" href="../../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">3D</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../user_problems.html#fedoo.ModelingSpace.new_variable" title="fedoo.ModelingSpace.new_variable"><span class="n">space</span><span class="o">.</span><span class="n">new_variable</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">DispX</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../user_problems.html#fedoo.ModelingSpace.new_variable" title="fedoo.ModelingSpace.new_variable"><span class="n">space</span><span class="o">.</span><span class="n">new_variable</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">DispY</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../user_problems.html#fedoo.ModelingSpace.new_variable" title="fedoo.ModelingSpace.new_variable"><span class="n">space</span><span class="o">.</span><span class="n">new_variable</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">DispZ</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../user_problems.html#fedoo.ModelingSpace.new_vector" title="fedoo.ModelingSpace.new_vector"><span class="n">space</span><span class="o">.</span><span class="n">new_vector</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">DispX</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispY</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DispZ</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">sphere_mesh</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-Mesh sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.from_pyvista.html#fedoo.Mesh.from_pyvista" title="fedoo.Mesh.from_pyvista"><span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">from_pyvista</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">pv</span><span class="o">.</span><span class="n">Sphere</span><span class="p">(</span><span class="w">
+</span>        <span class="n">radius</span><span class="o">=</span><span class="n">radius</span><span class="p">,</span><span class="w">
+</span>        <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">initial_height</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">theta_resolution</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span><span class="w">
+</span>        <span class="n">phi_resolution</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">floor_mesh</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-Mesh sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.Mesh.from_pyvista.html#fedoo.Mesh.from_pyvista" title="fedoo.Mesh.from_pyvista"><span class="n">fd</span><span class="o">.</span><span class="n">Mesh</span><span class="o">.</span><span class="n">from_pyvista</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">pv</span><span class="o">.</span><span class="n">Plane</span><span class="p">(</span><span class="w">
+</span>        <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">direction</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">i_size</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="w">
+</span>        <span class="n">j_size</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="w">
+</span>        <span class="n">i_resolution</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="w">
+</span>        <span class="n">j_resolution</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="o">.</span><span class="n">triangulate</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Floor</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">body</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">RigidBody</span><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">sphere_mesh</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">mass</span><span class="o">=</span><span class="n">mass</span><span class="p">,</span><span class="w">
+</span>    <span class="n">inertia_tensor</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="n">mass</span> <span class="o">*</span> <span class="n">radius</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">center_of_mass</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">initial_height</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">body</span><span class="o">.</span><span class="n">set_force</span><span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">mass</span> <span class="o">*</span> <span class="n">gravity</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">body</span><span class="o">.</span><span class="n">set_rayleigh_damping</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="w">
+</span><span class="n">body</span><span class="o">.</span><span class="n">set_static_obstacle</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.Mesh.html#fedoo.Mesh" title="fedoo.Mesh"><span class="n">floor_mesh</span></a><span class="p">,</span> <span class="n">dhat</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">kappa</span><span class="o">=</span><span class="mf">1e8</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="transient-solution">
 <h2>Transient solution<a class="headerlink" href="#transient-solution" title="Link to this heading"></a></h2>
 <p>The output interval limits the trajectory to a small number of animation
 frames.  The time step is also larger than in the standalone demonstration
 to keep documentation builds reasonably short.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">problem</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">NonLinear</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">assembly</span><span class="p">)</span>
-<span class="n">problem</span><span class="o">.</span><span class="n">set_time_integrator</span><span class="p">(</span><span class="n">fd</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">SECOND_ORDER</span><span class="p">,</span> <span class="n">fd</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Newmark</span><span class="p">())</span>
-<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="s2">"results"</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span>
-    <span class="s2">"results/rigid_body_bounce_gallery"</span><span class="p">,</span>
-    <span class="p">[</span><span class="s2">"Disp"</span><span class="p">,</span> <span class="s2">"RigidDisp"</span><span class="p">,</span> <span class="s2">"RigidRot"</span><span class="p">],</span>
-    <span class="n">include_static_obstacles</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">dt</span> <span class="o">=</span> <span class="mf">2e-3</span>
-<span class="n">problem</span><span class="o">.</span><span class="n">nlsolve</span><span class="p">(</span>
-    <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span>
-    <span class="n">dt_max</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span>
-    <span class="n">tmax</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
-    <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">print_info</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-    <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.04</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><span class="n">problem</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">NonLinear</span></a><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">assembly</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.set_time_integrator.html#fedoo.problem.NonLinear.set_time_integrator" title="fedoo.problem.NonLinear.set_time_integrator"><span class="n">problem</span><span class="o">.</span><span class="n">set_time_integrator</span></a><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-core-time_evolution sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.time.TimeEvolution.html#fedoo.time.TimeEvolution" title="fedoo.core.time_evolution.TimeEvolution"><span class="n">fd</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">SECOND_ORDER</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-fedoo-time sphx-glr-backref-type-py-class reference internal" href="../../generated/fedoo.time.Newmark.html#fedoo.time.Newmark" title="fedoo.time.Newmark"><span class="n">fd</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Newmark</span></a><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">results</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.MultiFrameDataSet.html#fedoo.MultiFrameDataSet" title="fedoo.MultiFrameDataSet"><span class="n">results</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.add_output.html#fedoo.problem.NonLinear.add_output" title="fedoo.problem.NonLinear.add_output"><span class="n">problem</span><span class="o">.</span><span class="n">add_output</span></a><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">results/rigid_body_bounce_gallery</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">RigidDisp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">RigidRot</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">include_static_obstacles</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">dt</span> <span class="o">=</span> <span class="mf">2e-3</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.problem.NonLinear.nlsolve.html#fedoo.problem.NonLinear.nlsolve" title="fedoo.problem.NonLinear.nlsolve"><span class="n">problem</span><span class="o">.</span><span class="n">nlsolve</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span><span class="w">
+</span>    <span class="n">dt_max</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span><span class="w">
+</span>    <span class="n">tmax</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span><span class="w">
+</span>    <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="n">print_info</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.04</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="animation">
 <h2>Animation<a class="headerlink" href="#animation" title="Link to this heading"></a></h2>
 <p><a class="reference internal" href="../../generated/fedoo.MultiFrameDataSet.write_movie.html#fedoo.MultiFrameDataSet.write_movie" title="fedoo.MultiFrameDataSet.write_movie"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fedoo.MultiFrameDataSet.write_movie()</span></code></a> loads and plots the saved frames
 automatically.  Since the output includes static obstacles, the floor is
 present in the movie without any additional PyVista animation code.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">plotter</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="n">window_size</span><span class="o">=</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">480</span><span class="p">),</span> <span class="n">off_screen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">plotter</span><span class="o">.</span><span class="n">camera_position</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.8</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
-<span class="n">results</span><span class="o">.</span><span class="n">write_movie</span><span class="p">(</span>
-    <span class="s2">"rigid_body_bounce.gif"</span><span class="p">,</span>
-    <span class="n">framerate</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-    <span class="n">plotter</span><span class="o">=</span><span class="n">plotter</span><span class="p">,</span>
-    <span class="n">show_edges</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img src="../../_images/sphx_glr_rigid_body_bounce_001.gif" srcset="../../_images/sphx_glr_rigid_body_bounce_001.gif" alt="rigid body bounce" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 13.168 seconds)</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plotter</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="n">window_size</span><span class="o">=</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">480</span><span class="p">)</span><span class="p">,</span> <span class="n">off_screen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">camera_position</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-method reference internal" href="../../generated/fedoo.MultiFrameDataSet.write_movie.html#fedoo.MultiFrameDataSet.write_movie" title="fedoo.MultiFrameDataSet.write_movie"><span class="n">results</span><span class="o">.</span><span class="n">write_movie</span></a><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">rigid_body_bounce.gif</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">framerate</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span><span class="w">
+</span>    <span class="n">plotter</span><span class="o">=</span><span class="n">plotter</span><span class="p">,</span><span class="w">
+</span>    <span class="n">show_edges</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_rigid_body_bounce_001.gif" srcset="../../_images/sphx_glr_rigid_body_bounce_001.gif" alt="rigid body bounce" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 7.585 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-dynamics-rigid-body-bounce-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/5ef195d40425f7c21d6504bb0526bc10/rigid_body_bounce.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">rigid_body_bounce.ipynb</span></code></a></p>

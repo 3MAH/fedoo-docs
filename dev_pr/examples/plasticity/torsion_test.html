@@ -9,22 +9,22 @@
   <title>Large torsion of a cube (finite strain, UL) &mdash; Fedoo 1.3.0 (dev)</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=26864b79" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=1f29e9d3"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -67,6 +67,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -129,110 +130,105 @@ formulation (<code class="docutils literal notranslate"><span class="pre">nlgeom
 <code class="docutils literal notranslate"><span class="pre">mat</span> <span class="pre">=</span> <span class="pre">1</span></code> or <code class="docutils literal notranslate"><span class="pre">mat</span> <span class="pre">=</span> <span class="pre">2</span></code> switch to J2 elastoplasticity. The von Mises stress
 at the end of the loading is plotted, and an animation of the twist is written
 in <code class="docutils literal notranslate"><span class="pre">results/torsion_test.mp4</span></code>.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">fedoo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span></pre></div></div>
 <section id="geometry-mesh-and-material">
 <h2>Geometry, mesh and material<a class="headerlink" href="#geometry-mesh-and-material" title="Link to this heading"></a></h2>
 <p>Units: N, mm, MPa. <code class="docutils literal notranslate"><span class="pre">mat</span></code> selects the law: 0 elastic (Simcoon <code class="docutils literal notranslate"><span class="pre">ELISO</span></code>),
 1 Simcoon <code class="docutils literal notranslate"><span class="pre">EPICP</span></code>, 2 native
 <a class="reference internal" href="../../generated/fedoo.constitutivelaw.ElastoPlasticity.html#fedoo.constitutivelaw.ElastoPlasticity" title="fedoo.constitutivelaw.ElastoPlasticity"><code class="xref py py-class docutils literal notranslate"><span class="pre">fedoo.constitutivelaw.ElastoPlasticity</span></code></a>.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"3D"</span><span class="p">)</span>
-
-<span class="n">NLGEOM</span> <span class="o">=</span> <span class="s2">"UL"</span>
-<span class="n">h</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="n">w</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="n">L</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="n">E</span> <span class="o">=</span> <span class="mf">200e3</span>
-<span class="n">nu</span> <span class="o">=</span> <span class="mf">0.3</span>
-<span class="n">alpha</span> <span class="o">=</span> <span class="mf">1e-5</span>  <span class="c1"># thermal expansion coefficient (required by Simcoon, isothermal here)</span>
-
-<span class="n">filename</span> <span class="o">=</span> <span class="s2">"torsion_test"</span>
-<span class="n">res_dir</span> <span class="o">=</span> <span class="s2">"results/"</span>
-
-<span class="n">mesh</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">box_mesh</span><span class="p">(</span>
-    <span class="n">nx</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span>
-    <span class="n">ny</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span>
-    <span class="n">nz</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span>
-    <span class="n">x_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-    <span class="n">x_max</span><span class="o">=</span><span class="n">L</span><span class="p">,</span>
-    <span class="n">y_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-    <span class="n">y_max</span><span class="o">=</span><span class="n">h</span><span class="p">,</span>
-    <span class="n">z_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-    <span class="n">z_max</span><span class="o">=</span><span class="n">w</span><span class="p">,</span>
-    <span class="n">elm_type</span><span class="o">=</span><span class="s2">"hex8"</span><span class="p">,</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"Domain"</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">mat</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">if</span> <span class="n">mat</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-    <span class="n">props</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">alpha</span><span class="p">])</span>
-    <span class="n">material</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">Simcoon</span><span class="p">(</span><span class="s2">"ELISO"</span><span class="p">,</span> <span class="n">props</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ConstitutiveLaw"</span><span class="p">)</span>
-<span class="k">elif</span> <span class="n">mat</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">mat</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-    <span class="n">Re</span> <span class="o">=</span> <span class="mi">300</span>
-    <span class="n">k</span> <span class="o">=</span> <span class="mi">1000</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="mf">0.3</span>
-    <span class="k">if</span> <span class="n">mat</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="n">props</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">Re</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">])</span>
-        <span class="n">material</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">Simcoon</span><span class="p">(</span><span class="s2">"EPICP"</span><span class="p">,</span> <span class="n">props</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ConstitutiveLaw"</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">mat</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="n">material</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElastoPlasticity</span><span class="p">(</span>
-            <span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">Re</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ConstitutiveLaw"</span>
-        <span class="p">)</span>
-        <span class="n">material</span><span class="o">.</span><span class="n">set_hardening_function</span><span class="p">(</span><span class="s2">"power"</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="n">m</span><span class="p">)</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="n">material</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ConstitutiveLaw"</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-fedoo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">3D</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">NLGEOM</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">UL</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">h</span> <span class="o">=</span> <span class="mi">1</span><span class="w">
+</span><span class="n">w</span> <span class="o">=</span> <span class="mi">1</span><span class="w">
+</span><span class="n">L</span> <span class="o">=</span> <span class="mi">1</span><span class="w">
+</span><span class="n">E</span> <span class="o">=</span> <span class="mf">200e3</span><span class="w">
+</span><span class="n">nu</span> <span class="o">=</span> <span class="mf">0.3</span><span class="w">
+</span><span class="n">alpha</span> <span class="o">=</span> <span class="mf">1e-5</span>  <span class="c1"># thermal expansion coefficient (required by Simcoon, isothermal here)</span><span class="w">
+</span><span class="w">
+</span><span class="n">filename</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">torsion_test</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">res_dir</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">results/</span><span class="s2">&quot;</span><span class="w">
+</span><span class="w">
+</span><span class="n">mesh</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-mesh sphx-glr-backref-type-py-function reference internal" href="../../generated/fedoo.mesh.box_mesh.html#fedoo.mesh.box_mesh" title="fedoo.mesh.box_mesh"><span class="n">fd</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">box_mesh</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">nx</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span><span class="w">
+</span>    <span class="n">ny</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span><span class="w">
+</span>    <span class="n">nz</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span><span class="w">
+</span>    <span class="n">x_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">x_max</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w">
+</span>    <span class="n">y_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">y_max</span><span class="o">=</span><span class="n">h</span><span class="p">,</span><span class="w">
+</span>    <span class="n">z_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">z_max</span><span class="o">=</span><span class="n">w</span><span class="p">,</span><span class="w">
+</span>    <span class="n">elm_type</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">hex8</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Domain</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">mat</span> <span class="o">=</span> <span class="mi">0</span><span class="w">
+</span><span class="k">if</span> <span class="n">mat</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>    <span class="n">props</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">alpha</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">material</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Simcoon.html#fedoo.constitutivelaw.Simcoon" title="fedoo.constitutivelaw.Simcoon"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">Simcoon</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ELISO</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">props</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ConstitutiveLaw</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">elif</span> <span class="n">mat</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">mat</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span><span class="w">
+</span>    <span class="n">Re</span> <span class="o">=</span> <span class="mi">300</span><span class="w">
+</span>    <span class="n">k</span> <span class="o">=</span> <span class="mi">1000</span><span class="w">
+</span>    <span class="n">m</span> <span class="o">=</span> <span class="mf">0.3</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">mat</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span><span class="w">
+</span>        <span class="n">props</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">Re</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="n">material</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.Simcoon.html#fedoo.constitutivelaw.Simcoon" title="fedoo.constitutivelaw.Simcoon"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">Simcoon</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">EPICP</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">props</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ConstitutiveLaw</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="k">elif</span> <span class="n">mat</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span><span class="w">
+</span>        <span class="n">material</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.ElastoPlasticity.html#fedoo.constitutivelaw.ElastoPlasticity" title="fedoo.constitutivelaw.ElastoPlasticity"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElastoPlasticity</span></a><span class="p">(</span><span class="w">
+</span>            <span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">Re</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ConstitutiveLaw</span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>        <span class="n">material</span><span class="o">.</span><span class="n">set_hardening_function</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">power</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="n">m</span><span class="p">)</span><span class="w">
+</span><span class="k">else</span><span class="p">:</span><span class="w">
+</span>    <span class="n">material</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-constitutivelaw sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constitutivelaw.ElasticIsotrop.html#fedoo.constitutivelaw.ElasticIsotrop" title="fedoo.constitutivelaw.ElasticIsotrop"><span class="n">fd</span><span class="o">.</span><span class="n">constitutivelaw</span><span class="o">.</span><span class="n">ElasticIsotrop</span></a><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ConstitutiveLaw</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="weak-form-assembly-and-problem">
 <h2>Weak form, assembly and problem<a class="headerlink" href="#weak-form-assembly-and-problem" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">wf</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span><span class="p">(</span><span class="s2">"ConstitutiveLaw"</span><span class="p">,</span> <span class="n">nlgeom</span><span class="o">=</span><span class="n">NLGEOM</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"wf"</span><span class="p">)</span>
-<span class="n">wf</span><span class="o">.</span><span class="n">incompressibility</span> <span class="o">=</span> <span class="s2">"auto"</span>
-
-<span class="n">assemb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="s2">"wf"</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Assembling"</span><span class="p">)</span>
-
-<span class="c1"># node set for boundary conditions</span>
-<span class="n">left</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">right</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-
-<span class="n">pb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">NonLinear</span><span class="p">(</span><span class="s2">"Assembling"</span><span class="p">)</span>
-
-<span class="c1"># create a 'results' folder and set the desired outputs</span>
-<span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">"results"</span><span class="p">)):</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="s2">"results"</span><span class="p">)</span>
-
-<span class="n">results</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span>
-    <span class="n">res_dir</span> <span class="o">+</span> <span class="n">filename</span><span class="p">,</span>
-    <span class="s2">"Assembling"</span><span class="p">,</span>
-    <span class="p">[</span><span class="s2">"Disp"</span><span class="p">,</span> <span class="s2">"Stress"</span><span class="p">,</span> <span class="s2">"Strain"</span><span class="p">],</span>
-<span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">wf</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-weakform sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.weakform.StressEquilibrium.html#fedoo.weakform.StressEquilibrium" title="fedoo.weakform.StressEquilibrium"><span class="n">fd</span><span class="o">.</span><span class="n">weakform</span><span class="o">.</span><span class="n">StressEquilibrium</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ConstitutiveLaw</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nlgeom</span><span class="o">=</span><span class="n">NLGEOM</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">wf</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">wf</span><span class="o">.</span><span class="n">incompressibility</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">auto</span><span class="s2">&quot;</span><span class="w">
+</span><span class="w">
+</span><span class="n">assemb</span> <span class="o">=</span> <span class="n">fd</span><span class="o">.</span><span class="n">Assembly</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">wf</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Assembling</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># node set for boundary conditions</span><span class="w">
+</span><span class="n">left</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">right</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">find_nodes</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">pb</span> <span class="o">=</span> <a class="sphx-glr-backref-module-fedoo-problem sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.problem.NonLinear.html#fedoo.problem.NonLinear" title="fedoo.problem.NonLinear"><span class="n">fd</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">NonLinear</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Assembling</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># create a 'results' folder and set the desired outputs</span><span class="w">
+</span><span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">results</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">results</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">results</span> <span class="o">=</span> <span class="n">pb</span><span class="o">.</span><span class="n">add_output</span><span class="p">(</span><span class="w">
+</span>    <span class="n">res_dir</span> <span class="o">+</span> <span class="n">filename</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Assembling</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Strain</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="rigid-tie-on-the-right-face-and-twist">
 <h2>Rigid tie on the right face and twist<a class="headerlink" href="#rigid-tie-on-the-right-face-and-twist" title="Link to this heading"></a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">RigidTie</span><span class="p">(</span><span class="n">right</span><span class="p">))</span>
-
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="s2">"Disp"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Dirichlet"</span><span class="p">,</span> <span class="s2">"RigidRotX"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>  <span class="c1"># 180 deg twist of the right end</span>
-
-<span class="n">pb</span><span class="o">.</span><span class="n">nlsolve</span><span class="p">(</span><span class="n">dt</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">tmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">print_info</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.025</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><a class="sphx-glr-backref-module-fedoo-constraint sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../generated/fedoo.constraint.RigidTie.html#fedoo.constraint.RigidTie" title="fedoo.constraint.RigidTie"><span class="n">fd</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">RigidTie</span></a><span class="p">(</span><span class="n">right</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Disp</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">bc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Dirichlet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">RigidRotX</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>  <span class="c1"># 180 deg twist of the right end</span><span class="w">
+</span><span class="w">
+</span><span class="n">pb</span><span class="o">.</span><span class="n">nlsolve</span><span class="p">(</span><span class="n">dt</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">tmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">update_dt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">print_info</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interval_output</span><span class="o">=</span><span class="mf">0.025</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 </section>
 <section id="von-mises-stress-and-animation">
 <h2>Von Mises stress and animation<a class="headerlink" href="#von-mises-stress-and-animation" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">write_movie</span></code> also accepts camera options, for instance
 <code class="docutils literal notranslate"><span class="pre">rot_azimuth=-1.5</span></code> to turn the camera around the scene.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">results</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"Stress"</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"vm"</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">"Node"</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="n">results</span><span class="o">.</span><span class="n">write_movie</span><span class="p">(</span><span class="n">res_dir</span> <span class="o">+</span> <span class="n">filename</span><span class="p">,</span> <span class="s2">"Stress"</span><span class="p">,</span> <span class="s2">"vm"</span><span class="p">,</span> <span class="n">framerate</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">results</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">vm</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Node</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">results</span><span class="o">.</span><span class="n">write_movie</span><span class="p">(</span><span class="n">res_dir</span> <span class="o">+</span> <span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Stress</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">vm</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">framerate</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-plasticity-torsion-test-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/6031dd2d63b0166111f7fe9642c21844/torsion_test.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">torsion_test.ipynb</span></code></a></p>

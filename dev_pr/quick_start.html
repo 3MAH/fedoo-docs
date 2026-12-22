@@ -9,21 +9,21 @@
   <title>Quick Start &mdash; Fedoo 1.3.0 (dev)</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=26864b79" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=1f29e9d3"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/sg-tags.js?v=d80f6fa4"></script>
-      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -79,6 +79,7 @@
 <li class="toctree-l1"><a class="reference internal" href="mesh.html">Geometry and Mesh (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.mesh</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="constitutive_law.html">Constitutive Law (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.constitutivelaw</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="weak_form.html">Weak Formulation (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.weakform</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="weak_form.html#custom-weak-forms">Custom weak forms</a></li>
 <li class="toctree-l1"><a class="reference internal" href="assembly.html">Class Assembly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="time.html">Time Integration (<code class="xref py py-mod docutils literal notranslate"><span class="pre">fedoo.time</span></code>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="thermomechanical.html">Thermo-mechanical analysis</a></li>
@@ -143,10 +144,11 @@
 </section>
 <section id="create-the-modeling-space">
 <h2>Create the modeling space<a class="headerlink" href="#create-the-modeling-space" title="Link to this heading"></a></h2>
-<p>In fedoo, most of objects are associated to a modeling space. The modeling space is a space in which the variables and coordinates are created.
-Use <code class="docutils literal notranslate"><span class="pre">'3D'</span></code> for three-dimensional problems, <code class="docutils literal notranslate"><span class="pre">'2Dplane'</span></code> (or <code class="docutils literal notranslate"><span class="pre">'2D'</span></code>)
-for plane strain, <code class="docutils literal notranslate"><span class="pre">'2Dstress'</span></code> for plane stress, and <code class="docutils literal notranslate"><span class="pre">'2Daxi'</span></code> for
-axisymmetric problems.</p>
+<p>Most Fedoo objects are associated with a <a class="reference internal" href="user_problems.html#fedoo.ModelingSpace" title="fedoo.ModelingSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelingSpace</span></code></a>, which
+defines the coordinates and variables used in the formulation. The space type
+is <code class="docutils literal notranslate"><span class="pre">&quot;3D&quot;</span></code> for three-dimensional problems, <code class="docutils literal notranslate"><span class="pre">&quot;2Dplane&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">&quot;2D&quot;</span></code>) for
+plane strain, <code class="docutils literal notranslate"><span class="pre">&quot;2Dstress&quot;</span></code> for plane stress, and <code class="docutils literal notranslate"><span class="pre">&quot;2Daxi&quot;</span></code> for axisymmetric
+problems.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fd</span><span class="o">.</span><span class="n">ModelingSpace</span><span class="p">(</span><span class="s2">"3D"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -200,9 +202,9 @@ in SciPy sparse format when solving. Retrieve the matrix after solving with
 </pre></div>
 </div>
 <p>For direct solver, it is strongly recommended to install one of
-<code class="docutils literal notranslate"><span class="pre">pypardiso</span></code> (Intel CPUs), <code class="docutils literal notranslate"><span class="pre">python-mumps</span></code> (cross-platform) or
-<code class="docutils literal notranslate"><span class="pre">petsc4py</span></code> (installed by the user, which also brings iterative solvers
-and MPI parallelism) for drastically improved computation performance. See
+<code class="docutils literal notranslate"><span class="pre">pypardiso</span></code> (Intel CPUs), <code class="docutils literal notranslate"><span class="pre">python-mumps</span></code> (cross-platform, also
+required for <code class="xref py py-meth docutils literal notranslate"><span class="pre">Problem.set_reuse_factorization()</span></code>) or <code class="docutils literal notranslate"><span class="pre">petsc4py</span></code>
+for drastically improved computation performance. See
 <a class="reference internal" href="install.html"><span class="doc">Installation</span></a> for the recommended commands per platform.</p>
 </section>
 <section id="boundary-conditions">
