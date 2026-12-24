@@ -102,6 +102,7 @@
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.NonLinear.init_bc_start_value.html">fedoo.problem.NonLinear.init_bc_start_value</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.NonLinear.initialize.html">fedoo.problem.NonLinear.initialize</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.NonLinear.invalidate_factorization.html">fedoo.problem.NonLinear.invalidate_factorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fedoo.problem.NonLinear.invalidate_increment_solver.html">fedoo.problem.NonLinear.invalidate_increment_solver</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.NonLinear.make_active.html">fedoo.problem.NonLinear.make_active</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.NonLinear.nlsolve.html">fedoo.problem.NonLinear.nlsolve</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fedoo.problem.NonLinear.remove_line_search.html">fedoo.problem.NonLinear.remove_line_search</a></li>
@@ -277,70 +278,73 @@
 <tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.invalidate_factorization.html#fedoo.problem.NonLinear.invalidate_factorization" title="fedoo.problem.NonLinear.invalidate_factorization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.invalidate_factorization</span></code></a>()</p></td>
 <td><p>Invalidate any cached factorization.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.make_active.html#fedoo.problem.NonLinear.make_active" title="fedoo.problem.NonLinear.make_active"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.make_active</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.invalidate_increment_solver.html#fedoo.problem.NonLinear.invalidate_increment_solver" title="fedoo.problem.NonLinear.invalidate_increment_solver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.invalidate_increment_solver</span></code></a>()</p></td>
+<td><p>Discard the named solver and mark existing resident history stale.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.make_active.html#fedoo.problem.NonLinear.make_active" title="fedoo.problem.NonLinear.make_active"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.make_active</span></code></a>()</p></td>
 <td><p>Define the problem instance as the active Problem.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.nlsolve.html#fedoo.problem.NonLinear.nlsolve" title="fedoo.problem.NonLinear.nlsolve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.nlsolve</span></code></a>([dt, update_dt, tmax, t0, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.nlsolve.html#fedoo.problem.NonLinear.nlsolve" title="fedoo.problem.NonLinear.nlsolve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.nlsolve</span></code></a>([dt, update_dt, tmax, t0, ...])</p></td>
 <td><p>Solve the non linear problem using the newton-raphson algorithm.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.remove_line_search.html#fedoo.problem.NonLinear.remove_line_search" title="fedoo.problem.NonLinear.remove_line_search"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.remove_line_search</span></code></a>([name])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.remove_line_search.html#fedoo.problem.NonLinear.remove_line_search" title="fedoo.problem.NonLinear.remove_line_search"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.remove_line_search</span></code></a>([name])</p></td>
 <td><p>Remove a line search algorithm by its name.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.reset.html#fedoo.problem.NonLinear.reset" title="fedoo.problem.NonLinear.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.reset</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.reset.html#fedoo.problem.NonLinear.reset" title="fedoo.problem.NonLinear.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.reset</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.save_results.html#fedoo.problem.NonLinear.save_results" title="fedoo.problem.NonLinear.save_results"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.save_results</span></code></a>([iterOutput])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.save_results.html#fedoo.problem.NonLinear.save_results" title="fedoo.problem.NonLinear.save_results"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.save_results</span></code></a>([iterOutput])</p></td>
 <td><p>Write the current state to every registered output.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_A.html#fedoo.problem.NonLinear.set_A" title="fedoo.problem.NonLinear.set_A"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_A</span></code></a>(A)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_A.html#fedoo.problem.NonLinear.set_A" title="fedoo.problem.NonLinear.set_A"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_A</span></code></a>(A)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_B.html#fedoo.problem.NonLinear.set_B" title="fedoo.problem.NonLinear.set_B"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_B</span></code></a>(B)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_B.html#fedoo.problem.NonLinear.set_B" title="fedoo.problem.NonLinear.set_B"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_B</span></code></a>(B)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_D.html#fedoo.problem.NonLinear.set_D" title="fedoo.problem.NonLinear.set_D"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_D</span></code></a>(D)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_D.html#fedoo.problem.NonLinear.set_D" title="fedoo.problem.NonLinear.set_D"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_D</span></code></a>(D)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_X.html#fedoo.problem.NonLinear.set_X" title="fedoo.problem.NonLinear.set_X"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_X</span></code></a>(value)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_X.html#fedoo.problem.NonLinear.set_X" title="fedoo.problem.NonLinear.set_X"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_X</span></code></a>(value)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_active.html#fedoo.problem.NonLinear.set_active" title="fedoo.problem.NonLinear.set_active"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_active</span></code></a>(name)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_active.html#fedoo.problem.NonLinear.set_active" title="fedoo.problem.NonLinear.set_active"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_active</span></code></a>(name)</p></td>
 <td><p>Define the active Problem from its name.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_dof.html#fedoo.problem.NonLinear.set_dof" title="fedoo.problem.NonLinear.set_dof"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_dof</span></code></a>(name, value)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_dof.html#fedoo.problem.NonLinear.set_dof" title="fedoo.problem.NonLinear.set_dof"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_dof</span></code></a>(name, value)</p></td>
 <td><p>Set the initial converged degree-of-freedom field.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_nr_criterion.html#fedoo.problem.NonLinear.set_nr_criterion" title="fedoo.problem.NonLinear.set_nr_criterion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_nr_criterion</span></code></a>([criterion])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_nr_criterion.html#fedoo.problem.NonLinear.set_nr_criterion" title="fedoo.problem.NonLinear.set_nr_criterion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_nr_criterion</span></code></a>([criterion])</p></td>
 <td><p>Define the convergence criterion of the newton raphson algorithm.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_reuse_factorization.html#fedoo.problem.NonLinear.set_reuse_factorization" title="fedoo.problem.NonLinear.set_reuse_factorization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_reuse_factorization</span></code></a>([reuse])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_reuse_factorization.html#fedoo.problem.NonLinear.set_reuse_factorization" title="fedoo.problem.NonLinear.set_reuse_factorization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_reuse_factorization</span></code></a>([reuse])</p></td>
 <td><p>Enable or disable factorization reuse for repeated solves.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_solver.html#fedoo.problem.NonLinear.set_solver" title="fedoo.problem.NonLinear.set_solver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_solver</span></code></a>([solver, symmetric])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_solver.html#fedoo.problem.NonLinear.set_solver" title="fedoo.problem.NonLinear.set_solver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_solver</span></code></a>([solver, symmetric])</p></td>
 <td><p>Define the solver for the linear system resolution.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_start.html#fedoo.problem.NonLinear.set_start" title="fedoo.problem.NonLinear.set_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_start</span></code></a>([save_results, callback])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_start.html#fedoo.problem.NonLinear.set_start" title="fedoo.problem.NonLinear.set_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_start</span></code></a>([save_results, callback])</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_time_integrator.html#fedoo.problem.NonLinear.set_time_integrator" title="fedoo.problem.NonLinear.set_time_integrator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_time_integrator</span></code></a>(evolution, ...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.set_time_integrator.html#fedoo.problem.NonLinear.set_time_integrator" title="fedoo.problem.NonLinear.set_time_integrator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.set_time_integrator</span></code></a>(evolution, ...)</p></td>
 <td><p>Attach or remove a problem-level time integrator.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.solve.html#fedoo.problem.NonLinear.solve" title="fedoo.problem.NonLinear.solve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.solve</span></code></a>(**kargs)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.solve.html#fedoo.problem.NonLinear.solve" title="fedoo.problem.NonLinear.solve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.solve</span></code></a>(**kargs)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.solve_nr_increment.html#fedoo.problem.NonLinear.solve_nr_increment" title="fedoo.problem.NonLinear.solve_nr_increment"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.solve_nr_increment</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.solve_nr_increment.html#fedoo.problem.NonLinear.solve_nr_increment" title="fedoo.problem.NonLinear.solve_nr_increment"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.solve_nr_increment</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.solve_time_increment.html#fedoo.problem.NonLinear.solve_time_increment" title="fedoo.problem.NonLinear.solve_time_increment"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.solve_time_increment</span></code></a>([...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.solve_time_increment.html#fedoo.problem.NonLinear.solve_time_increment" title="fedoo.problem.NonLinear.solve_time_increment"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.solve_time_increment</span></code></a>([...])</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.to_start.html#fedoo.problem.NonLinear.to_start" title="fedoo.problem.NonLinear.to_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.to_start</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.to_start.html#fedoo.problem.NonLinear.to_start" title="fedoo.problem.NonLinear.to_start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.to_start</span></code></a>()</p></td>
 <td><p>Restore the state of the last converged increment.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.update.html#fedoo.problem.NonLinear.update" title="fedoo.problem.NonLinear.update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.update</span></code></a>([compute, updateWeakForm])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.update.html#fedoo.problem.NonLinear.update" title="fedoo.problem.NonLinear.update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.update</span></code></a>([compute, updateWeakForm])</p></td>
 <td><p>Assemble the matrix including the following modification:</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.update_boundary_conditions.html#fedoo.problem.NonLinear.update_boundary_conditions" title="fedoo.problem.NonLinear.update_boundary_conditions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.update_boundary_conditions</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="fedoo.problem.NonLinear.update_boundary_conditions.html#fedoo.problem.NonLinear.update_boundary_conditions" title="fedoo.problem.NonLinear.update_boundary_conditions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLinear.update_boundary_conditions</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
 </tbody>
