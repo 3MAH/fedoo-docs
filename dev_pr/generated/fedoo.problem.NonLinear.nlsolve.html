@@ -279,6 +279,8 @@ Fedoo’s committed state untouched.</p>
 <p>A name selects a factory from the <code class="docutils literal notranslate"><span class="pre">fedoo.increment_solvers</span></code>
 entry point group. Fedoo calls the factory before initialization
 and reuses the solver for the same name and options across stages.
+Return an unattached IncrementAssembly for Fedoo to validate and
+install, another callable, or None to decline the model.
 Strings, booleans, integers and floats match by type and value.
 Other option values must be the same objects. Keep model inputs
 and options fixed or call <a class="reference internal" href="fedoo.problem.NonLinear.invalidate_increment_solver.html#fedoo.problem.NonLinear.invalidate_increment_solver" title="fedoo.problem.NonLinear.invalidate_increment_solver"><code class="xref py py-meth docutils literal notranslate"><span class="pre">invalidate_increment_solver()</span></code></a>
